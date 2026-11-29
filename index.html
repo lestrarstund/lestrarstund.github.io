@@ -835,6 +835,9 @@ body.onstart{background-image:radial-gradient(520px 420px at 0% 0%,rgba(150,195,
 .bimg{position:absolute;left:0;right:0;top:0;height:68%}
 .bimg svg{display:block;width:100%;height:100%}
 .btb{position:absolute;left:0;right:0;bottom:0;height:32%;background:var(--c);display:flex;align-items:center;justify-content:center;padding:4px 8px 4px 14px;box-sizing:border-box;text-align:center}
+.btb>b{min-width:0;max-width:100%}
+.btb b.tfit{hyphens:manual;-webkit-hyphens:manual}
+.btb b.tbrk{overflow-wrap:anywhere}
 .btb b,.btb .ctitle{color:#fff;font-family:Nunito,"SF Pro Rounded",var(--f-display);font-weight:900;font-size:clamp(.82rem,.7rem + .4vw,1.02rem);line-height:1.08;letter-spacing:-.01em;text-shadow:0 1px 0 rgba(0,0,0,.2);text-wrap:balance}
 .brib{position:absolute;z-index:3;top:-2px;right:12px;width:20px;height:32px;background:#E0322C;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
 .card.bkc .cbody{padding:2px 2px 0;gap:3px}
@@ -1490,6 +1493,13 @@ body.rl-C .choice .ch-ic,body.rl-C .choice::after{display:none}
 body.rl-C .choice:hover{transform:translateX(4px)}
 body.rl-C .endbox,body.rl-C .task,body.rl-C .wordtip{color:#1C1C1E}
 
+/* Dökkt þema: útlit A, C og D eru með ljósa síðu (eins og bók). Inni á lesskjánum gilda þá ljósu litirnir
+   svo kassar, hnappar og spurningar verði ekki dökkir á ljósri síðu. Útlit B og Upprunalegt verða dökk. */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body:is(.rl-A,.rl-C,.rl-D) #read{--bg:#F2F2F7;--surface:#FFFFFF;--surface-2:#F2F2F7;--ink:#1C1C1E;--muted:#636366;--line:#E3E3E8;--accent:#0A60D6;--accent-deep:#0848A8;--on-accent:#FFFFFF;--star:#F2A900;--sky-soft:#E8F0FE;--leaf-soft:#E3F7EA;--sun-soft:#FFF4D6;--coral-deep:#D93B2B;--leaf-deep:#1F9D55;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);--shadow-lg:0 10px 34px rgba(0,0,0,.12);color-scheme:light;color:#1C1C1E}
+  :root:not([data-theme="light"]) body:is(.rl-A,.rl-C,.rl-D) #read .qopt.wrong{background:#FFE5E2;border-color:#FF3B30;color:#1C1C1E}}
+:root[data-theme="dark"] body:is(.rl-A,.rl-C,.rl-D) #read{--bg:#F2F2F7;--surface:#FFFFFF;--surface-2:#F2F2F7;--ink:#1C1C1E;--muted:#636366;--line:#E3E3E8;--accent:#0A60D6;--accent-deep:#0848A8;--on-accent:#FFFFFF;--star:#F2A900;--sky-soft:#E8F0FE;--leaf-soft:#E3F7EA;--sun-soft:#FFF4D6;--coral-deep:#D93B2B;--leaf-deep:#1F9D55;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);--shadow-lg:0 10px 34px rgba(0,0,0,.12);color-scheme:light;color:#1C1C1E}
+:root[data-theme="dark"] body:is(.rl-A,.rl-C,.rl-D) #read .qopt.wrong{background:#FFE5E2;border-color:#FF3B30;color:#1C1C1E}
+
 /* Tölfræðisíða: notendur og notkun á dag */
 .ushd{font-size:1.25rem;letter-spacing:-.02em;margin:22px 0 10px}
 .ushd:first-child{margin-top:4px}
@@ -1642,6 +1652,52 @@ body.rl-D .choice .ch-ic{order:2;margin-left:auto;background:#34A867;color:#fff}
 body.rl-D .choice::after{display:none}
 body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
 </style>
+<style id="motion">
+/* ---------- Hreyfingar (útgáfa 43) ---------- */
+.motfx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+.motspark{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9999;box-shadow:0 0 8px currentColor}
+.motfloat{position:fixed;z-index:9999;pointer-events:none;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:0 8px 24px rgba(10,30,70,.22);font:800 1rem var(--f-display,inherit);white-space:nowrap}
+.motfloat svg{width:24px;height:24px;color:var(--star,#FFB800)}
+.motstar{position:fixed;z-index:9999;pointer-events:none;color:var(--star,#FFB800)}.motstar svg{width:100%;height:100%;animation:none!important}
+.motunlock{position:fixed!important;z-index:9999;pointer-events:none;transform:none!important;margin:0!important}
+/* hnappar sem þrýstast inn */
+.card,.chip,.qopt,.door,.whob,.tool,.ptab,.key,.avopt,.wopt{transition:transform .14s ease,box-shadow .2s ease,opacity .2s ease}
+.card:active,.whob:active,.avopt:active{transform:scale(.97)}
+.chip:active,.tool:active,.ptab:active,.wopt:active:not(:disabled){transform:scale(.95)}
+.qopt:active:not(:disabled),.door:active:not(:disabled){transform:scale(.96)}
+.key:active{transform:scale(.92)}
+/* valhnappar: valið skiptir máli */
+#choices .choice{transition:transform .16s ease,opacity .18s ease,box-shadow .16s ease}
+#choices .choice.mpick{transform:scale(.97) translateY(2px)}
+#choices .choice.mfade{opacity:.35;transform:scale(.98)}
+/* rétt svar: grænt flæðir inn og hak teiknast */
+.qopt{position:relative;overflow:hidden}
+.qopt.right{animation:mOk .42s cubic-bezier(.2,1.5,.4,1)}
+.qopt.right::after{content:"";flex:none;margin-left:auto;width:22px;height:11px;border-left:4px solid currentColor;border-bottom:4px solid currentColor;transform:translateY(-3px) rotate(-45deg) scale(0);animation:mChk .34s .12s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes mOk{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:none}}
+@keyframes mChk{to{transform:translateY(-3px) rotate(-45deg) scale(1)}}
+/* orðskýringin sprettur upp frá orðinu */
+#wordTip{transform-origin:20% 0}
+/* gluggi í jóladagatalinu opnast eins og hurð */
+.door{position:relative;perspective:600px}
+.door .dback{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:#FFF7E6;overflow:hidden}
+.door .dback svg{width:80%;height:80%}
+.door .dleaf{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:linear-gradient(#C9262C,#9A1A22);color:#fff;font-style:normal;font-weight:800;font-size:1.3rem;transform-origin:left center;backface-visibility:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.door.swing{animation:none}
+/* súlurnar í leshraðaritinu vaxa upp */
+.mchart .bar{transform-box:fill-box;transform-origin:50% 100%;animation:mBar .6s cubic-bezier(.2,.8,.2,1) both}
+.mchart .cval{animation:mFade .4s .45s both}
+@keyframes mBar{from{transform:scaleY(0)}to{transform:none}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+/* hæg ský í myndunum á lestrarsíðunni, aldrei í textanum */
+#read .illus .amb{animation:mDrift 18s ease-in-out infinite alternate}
+#read .illus .amb:nth-of-type(2n){animation-duration:24s;animation-direction:alternate-reverse}
+@keyframes mDrift{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
+/* tíminn búinn: toastið ljómar */
+.toast.done:not(.out){animation-name:tin,mGlow;animation-duration:.6s,1.6s;animation-delay:0s,.3s;animation-timing-function:ease-out,ease-in-out}
+@keyframes mGlow{0%,100%{box-shadow:var(--shadow-lg,0 10px 30px rgba(0,0,0,.15))}50%{box-shadow:0 0 0 6px rgba(255,201,60,.45),0 10px 30px rgba(0,0,0,.15)}}
+@media (prefers-reduced-motion:reduce){.motfx,.motspark,.motfloat,.motstar,.motunlock{display:none!important}#choices .choice.mfade{opacity:1}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1736,6 +1792,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
 <linearGradient id="gProNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070C2E"/><stop offset=".6" stop-color="#1B2A7A"/><stop offset="1" stop-color="#2E3F9E"/></linearGradient>
 <linearGradient id="gTitleGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8C4"/><stop offset=".45" stop-color="#FFD43A"/><stop offset="1" stop-color="#E08A00"/></linearGradient>
 <radialGradient id="gVig" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#0B1030" stop-opacity="0"/><stop offset="1" stop-color="#0B1030" stop-opacity=".38"/></radialGradient>
+<filter id="jpS" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="2.4" stdDeviation="1.8" flood-color="#0b1020" flood-opacity=".32"/></filter><pattern id="jpG" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#fff" opacity=".12"/><circle cx="4" cy="3.5" r=".5" fill="#000" opacity=".07"/><circle cx="2.5" cy="5" r=".35" fill="#000" opacity=".05"/></pattern>
 </defs>
 </svg>
 
@@ -1767,7 +1824,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
         <p class="wllead">Íslenskt lestrarapp fyrir krakka 7–10 ára. Barnið les, velur hvernig sagan fer og safnar stjörnum.</p>
         <ul class="wlft"><li><i style="background:#0A60D6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><div><b>Sögur þar sem barnið velur leiðina</b><span>Yfir 50 sögur á tveimur þyngdarstigum</span></div></li><li><i style="background:#AF52DE"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0012 3z"/></svg></i><div><b>Byggir upp lesskilning</b><span>Spurningar í lok hverrar sögu dýpka skilning á textanum</span></div></li><li><i style="background:#1E8E3E"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b>Yfirlit fyrir foreldra</b><span>Lestrardagar, mínútur og leshraði</span></div></li><li><i style="background:#C25E00"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r="1"/></svg></i><div><b>Virkar líka án nets</b><span>Í spjaldtölvu og síma</span></div></li></ul>
         <div class="wlacts"><button class="obbtn primary" id="wlNew" type="button">Stofna aðgang</button><button class="obbtn soft" id="wlLogin" type="button">Ég er með aðgang: skrá inn</button><button class="obbtn plain" id="wlLocal" type="button">Prófa fyrst án aðgangs</button><button class="obbtn plain wlguide" id="wlGuide" type="button">Hvernig virkar appið?</button></div>
-        <p class="wlfoot"><button type="button" class="oblink" data-legal="privacy">Persónuvernd</button> · <button type="button" class="oblink" data-legal="terms">Skilmálar</button><span class="wlver">Útgáfa 42</span></p>
+        <p class="wlfoot"><button type="button" class="oblink" data-legal="privacy">Persónuvernd</button> · <button type="button" class="oblink" data-legal="terms">Skilmálar</button><span class="wlver">Útgáfa 61</span></p>
       </div>
     </div>
   </section>
@@ -1835,6 +1892,8 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
       <div class="trialbar" id="trialBar" hidden></div>
       <div class="catseg" id="catSeg" role="tablist" aria-label="Flokkar"></div>
       <div class="feat" id="featCard" hidden></div>
+      <h3 class="grouphead" id="headK">Jólasögur</h3>
+      <div class="cards" id="cardsK"></div>
       <h3 class="grouphead first" id="headP">Þú ert hetjan</h3>
       <div class="cards" id="cardsP"></div>
       <h3 class="grouphead" id="headH">Bækur heima</h3>
@@ -2100,7 +2159,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
         <div class="ngh">Sameiginlegt</div><div class="ngrp" id="pNavShared"></div>
         <div class="ngh">Gögn</div><div class="ngrp" id="pNavData"></div>
         <div class="ngh">Hjálp</div><div class="ngrp" id="pNavHelp"></div>
-        <p class="pver" id="pVer">Lestrarstund · útgáfa 59</p>
+        <p class="pver" id="pVer">Lestrarstund · útgáfa 61</p>
       </nav>
       <div class="pmain">
         <button class="pback pback2" id="pBack2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stillingar</button>
@@ -7473,7 +7532,7 @@ Object.assign(STORIES,{
   he_e3:P('Þú ferð aftur á bak Blesu og ríður heim að bænum með Gunnari. Þar bíða pönnukökur með sykri og heitt kakó. Gunnar sýnir þér gamla mynd af sjálfum sér á hestbaki þegar hann var strákur. „Einn daginn verður þú líka frábær knapi,“ segir hann.','he_home',
     null,['Hvað beið ykkar heima á bænum?',['Pönnukökur og kakó','Pítsa','Hafragrautur']],'Pönnukökur á bænum',{end:'Pönnukökur á bænum'}),
  }},
- bakstur9:{id:'bakstur9',age:9,group:'p',pro:true,title:'Jólabaksturskeppnin',label:'Þú ert hetjan',thumb:'ba_kitchen',start:'ba1',pages:{
+ bakstur9:{id:'bakstur9',age:9,group:'p',pro:true,xmas:true,title:'Jólabaksturskeppnin',label:'Þú ert hetjan',thumb:'ba_kitchen',start:'ba1',pages:{
   ba1:P('Það er aðventa og skólinn heldur jólabaksturskeppni, {NAFN}! Hver nemandi bakar eina sort af smákökum heima og kemur með tólf kökur. Dómararnir eru skólastjórinn, kokkurinn í mötuneytinu og gamall bakari úr bænum. Þú og amma setjist við eldhúsborðið til að ákveða hvað þið ætlið að baka.','ba_kitchen',
     [['Baka hálfmána eftir uppskrift ömmu','ba2a'],['Finna upp nýja smáköku','ba2b']],['Hvað á hver nemandi að koma með margar kökur?',['Tólf','Tvær','Hundrað']],'Jólabaksturskeppnin'),
   ba2a:P('Amma nær í gamla uppskriftabók með fitublettum á síðunum. „Hálfmánar,“ les hún. Þú hnoðar deigið, flettir því út og skerð út hringi með glasi. Í miðjuna setur þú {rabarbarasultu|sultu úr rabarbara, súrri plöntu sem vex í mörgum görðum}. Svo leggur þú hringinn saman svo hann verði eins og hálft tungl.','ba_book',
@@ -7497,6 +7556,543 @@ Object.assign(STORIES,{
  }},
 });
 })();
+
+/* ================= Jólasögur (v44): myndir í pappírsklippistíl ================= */
+const JP={navy:'#1F2B4D',navy2:'#2F4170',navy3:'#3C5487',navy4:'#536BA0',cream:'#F6EFE2',snow:'#FBF7EF',snow2:'#E6EDF5',red:'#C8452F',red2:'#8C3324',
+  gold:'#E7B94A',lit:'#FFD36B',green:'#2E5E4E',green2:'#3E8E5E',green3:'#5FA77A',brown:'#9C7A52',brown2:'#5E4630',dark:'#3A2F35',skin:'#F0B99A',skin2:'#C98C6A',
+  skin3:'#8E5A3C',blue:'#3E6FA8',blue2:'#7FA6D4',day:'#CFE0EE',day2:'#A9C6DF',wall:'#EADFCB',wall2:'#D9C8AA',wood:'#B98A5E',wood2:'#8A6240',ink:'#2A2422',pink:'#E9A0A0',
+  grey:'#8C8F96',grey2:'#5C5F66',ging:'#B86F3A',ging2:'#93552A',rd:'#8C7B6B',rd2:'#6E5F52',mane:'#E3D9CA',lava:'#3A3438',lava2:'#4E474C',ice:'#D7E6EF',ice2:'#B9D0DF'};
+const jl=(s,f='jpS')=>`<g filter="url(#${f})">${s}</g>`;
+const jEnd=`<rect width="400" height="240" fill="url(#jpG)" pointer-events="none"/>`;
+const jR=(x,y,w,h,c,r=0,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"${ex}/>`;
+const jC=(x,y,r,c,ex='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${ex}/>`;
+const jE=(x,y,rx,ry,c,ex='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"${ex}/>`;
+const jP=(d,c,ex='')=>`<path d="${d}" fill="${c}"${ex}/>`;
+const jS=(d,c,w=2,ex='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${ex}/>`;
+const jT=(x,y,t,sz=11,c=JP.ink,a='middle',w=800)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Baloo 2, sans-serif" font-weight="${w}" font-size="${sz}" fill="${c}">${t}</text>`;
+const jAt=(x,y,s,inner,flip,rot)=>`<g transform="translate(${x} ${y})${rot?` rotate(${rot})`:''} scale(${flip?-s:s} ${s})">${inner}</g>`;
+const jStar4=(x,y,r,c)=>`<path d="M${x} ${y-r} L${f1(x+r*.28)} ${f1(y-r*.28)} L${x+r} ${y} L${f1(x+r*.28)} ${f1(y+r*.28)} L${x} ${y+r} L${f1(x-r*.28)} ${f1(y+r*.28)} L${x-r} ${y} L${f1(x-r*.28)} ${f1(y-r*.28)}Z" fill="${c}"/>`;
+const jStar5=(x,y,r,c)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;d+=(i?'L':'M')+f1(x+q*Math.cos(a))+' '+f1(y+q*Math.sin(a))}return `<path d="${d}Z" fill="${c}"/>`};
+
+/* bakgrunnar */
+function jNight(seed=7,o={}){const r=rng(seed);let s=jR(0,0,400,240,o.c||JP.navy);
+  for(let i=0;i<(o.n||22);i++){const x=f1(r()*400),y=f1(r()*(o.ymax||130));s+=i%4?jC(x,y,f1(.7+r()*.9),JP.cream,' opacity=".85"'):jStar4(x,y,f1(2.5+r()*2),JP.cream)}
+  if(o.moon!==false){const mx=o.mx||340,my=o.my||42;s+=jl(jC(mx,my,17,JP.cream))+jC(mx+8,my-4,15,o.c||JP.navy)}
+  if(o.aurora)s+=`<path d="M-10 70 C80 30 170 80 250 46 C300 26 350 40 410 22" stroke="#5FD3A6" stroke-width="16" fill="none" opacity=".28" stroke-linecap="round"/><path d="M-10 84 C90 50 180 96 260 64 C310 44 360 58 410 40" stroke="#7FE0B8" stroke-width="7" fill="none" opacity=".25" stroke-linecap="round"/>`;
+  return s}
+function jDay(o={}){let s=jR(0,0,400,240,o.c||JP.day);if(o.sun!==false)s+=jC(o.sx||330,o.sy||46,o.sr||18,o.sc||'#F6E3B4');
+  if(o.clouds!==false)s+=jCloud(70,40,1)+jCloud(230,28,.8);return s}
+const jCloud=(x,y,k=1)=>jAt(x,y,k,jl(jP('M-30 6 Q-30 -6 -18 -6 Q-14 -18 0 -16 Q10 -26 22 -14 Q34 -14 32 6Z',JP.snow)));
+const MT_A='M0 150 L40 112 L70 128 L120 84 L170 124 L210 104 L260 140 L305 96 L350 126 L400 104 V240 H0Z';
+const MT_A_SNOW=['M120 84 L106 98 L114 96 L121 102 L128 95 L136 99Z','M305 96 L291 110 L299 108 L306 114 L313 106 L320 110Z','M40 112 L30 122 L37 121 L42 125 L48 120Z','M210 104 L201 113 L207 112 L211 116 L216 111Z'];
+const MT_F='M0 172 C50 152 90 165 130 157 C180 145 225 167 280 152 C325 142 360 156 400 149 V240 H0Z';
+function jMts(o={}){return jl(jP(MT_A,o.back||JP.navy2)+MT_A_SNOW.map(d=>jP(d,JP.cream)).join(''))+(o.front===false?'':jl(jP(MT_F,o.front||JP.navy3)))}
+const jGround=(y=196,c=JP.snow)=>jl(jP(`M0 ${y} C75 ${y-10} 150 ${y+5} 215 ${y-3} C280 ${y-11} 340 ${y+2} 400 ${y-5} V240 H0Z`,c));
+const jFlakes=(seed=3,n=26,c=JP.snow)=>{const r=rng(seed);let s='';for(let i=0;i<n;i++)s+=jC(f1(r()*400),f1(r()*230),f1(.9+r()*1.4),c,' opacity=".8"');return s};
+
+/* hús og tré */
+function jHouse(x,y,w,h,wall,o={}){const rh=o.rh||h*.62,cx=x+w/2,ov=8,lit=o.lit||JP.lit;
+  let s=o.chim!==false?jR(x+w*.68,y-h-rh*.75,w*.12,rh*.6,o.chimc||JP.red2):'';
+  s+=jR(x,y-h,w,h,wall)+jP(`M${x-ov} ${y-h+2} L${cx} ${y-h-rh} L${x+w+ov} ${y-h+2}Z`,o.roof||JP.dark)
+   +jP(`M${x-ov-3} ${y-h+3} L${cx} ${y-h-rh-3} L${x+w+ov+3} ${y-h+3} Q${x+w+ov-4} ${y-h+9} ${x+w+ov-9} ${y-h+3} L${cx} ${y-h-rh+14} L${x+12} ${y-h+3} Q${x+5} ${y-h+9} ${x-ov-3} ${y-h+3}Z`,JP.snow);
+  for(const [dx,dy,ww,wh] of (o.win||[[w*.18,h*.28,w*.24,h*.3]]))s+=jR(x+dx,y-h+dy,ww,wh,lit,1.5)+jS(`M${f1(x+dx+ww/2)} ${f1(y-h+dy)} V${f1(y-h+dy+wh)} M${x+dx} ${f1(y-h+dy+wh/2)} H${f1(x+dx+ww)}`,o.frame||JP.cream,1.6);
+  if(o.door!==false)s+=jR(x+w*(o.dx||.66),y-h*.48,w*.18,h*.48,o.doorc||JP.dark,1.5);
+  if(o.lights){const n=Math.max(5,Math.round(w/14));for(let i=0;i<=n;i++){const t=i/n;s+=jC(f1(x-ov+t*(w+2*ov)),f1(y-h+5+(i%2)*2),2,['#FFD36B','#F6EFE2','#F08A6E'][i%3])}}
+  return s}
+const jPine=(x,y,k=1,c=JP.green)=>jAt(x,y,k,jP('M-16 -8 L0 -34 L16 -8Z',c)+jP('M-13 -24 L0 -46 L13 -24Z',c)+jP('M-10 -38 L0 -56 L10 -38Z',c)
+  +jP('M-16 -8 Q-8 -13 0 -9 Q8 -13 16 -8 Q8 -10 0 -6 Q-8 -10 -16 -8Z',JP.snow)+jP('M-13 -24 Q-6 -28 0 -25 Q6 -28 13 -24 Q6 -26 0 -22 Q-6 -26 -13 -24Z',JP.snow)+jR(-3,-8,6,8,JP.brown2));
+function jXTree(x,y,k=1,o={}){const b=['#C8452F','#E7B94A','#3E6FA8','#F6EFE2','#C8452F','#E7B94A'];
+  let s=jP('M-34 -6 L0 -58 L34 -6Z',JP.green)+jP('M-28 -40 L0 -88 L28 -40Z',JP.green)+jP('M-20 -70 L0 -110 L20 -70Z',JP.green)+jR(-5,-6,10,8,JP.brown2)+jR(-14,2,28,8,JP.red,2);
+  s+=jS('M-26 -22 Q0 -12 26 -28 M-20 -52 Q0 -44 20 -58 M-13 -82 Q0 -76 13 -86',JP.gold,1.6);
+  [[-18,-16],[8,-14],[22,-26],[-8,-30],[-14,-48],[12,-50],[2,-64],[-8,-78],[8,-90],[-24,-26],[16,-70]].forEach(([a,c],i)=>s+=jC(a,c,3.4,b[i%b.length]));
+  const st=jStar5(0,-114,10,JP.gold);s+=o.starHit?hit('goal','Gyllta stjarnan',st,0,-114,16):st;
+  if(o.ging)s+=jS('M-22 -60 L-22 -50',JP.red,1.4)+(o.gingHit?hit('goal','Piparkökukarlinn á trénu',jAt(-22,-34,.6,jGing()),-22,-44,12):jAt(-22,-34,.6,jGing()));
+  return jAt(x,y,k,s)}
+
+/* persónur: fætur í (0,0) */
+function jFace(o){const e=JP.ink;let s=jC(-4,-1,1.7,e)+jC(4,-1,1.7,e);
+  const f=o.face||'smile';
+  if(f==='o')s+=jC(0,5,2.2,e);else if(f==='yuck')s+=jS('M-4 5 q2 -2 4 0 q2 2 4 0',e,1.3);else if(f==='sad')s+=jS('M-3.5 6 Q0 3.5 3.5 6',e,1.3);
+  else if(f==='wink')s=jC(-4,-1,1.7,e)+jS('M2 -1 h4',e,1.4)+jS('M-3.5 4 Q0 7 3.5 4',e,1.3);else s+=jS('M-3.5 4 Q0 7 3.5 4',e,1.3);
+  return s+jC(-7,3,2.2,'#EE9A92',' opacity=".75"')+jC(7,3,2.2,'#EE9A92',' opacity=".75"')}
+function jHair(st,c,r=12){switch(st){
+  case 'long':return jP(`M-${r} -1 Q-${r+3} 14 -${r-3} 18 L-${r-5} 2Z`,c)+jP(`M${r} -1 Q${r+3} 14 ${r-3} 18 L${r-5} 2Z`,c)+jP(`M-${r} 1 Q-${r+1} -${r+2} 0 -${r+2} Q${r+1} -${r+2} ${r} 1 Q${r-4} -6 0 -6 Q-${r-4} -6 -${r} 1Z`,c);
+  case 'pony':return jC(r+1,-6,5,c)+jP(`M-${r} 1 Q-${r+1} -${r+2} 0 -${r+2} Q${r+1} -${r+2} ${r} 1 Q${r-4} -6 0 -6 Q-${r-4} -6 -${r} 1Z`,c);
+  case 'bun':return jC(0,-r-4,5.5,c)+jP(`M-${r} 1 Q-${r+1} -${r+2} 0 -${r+2} Q${r+1} -${r+2} ${r} 1 Q${r-4} -7 0 -7 Q-${r-4} -7 -${r} 1Z`,c);
+  case 'curly':return [-9,-4,2,8,10,-11].map((a,i)=>jC(a,-r+[2,-2,-3,-1,3,4][i],5,c)).join('');
+  case 'bald':return jP(`M-${r} 2 Q-${r} -4 -${r-3} -6 L-${r-4} 2Z`,c)+jP(`M${r} 2 Q${r} -4 ${r-3} -6 L${r-4} 2Z`,c);
+  default:return jP(`M-${r} 0 Q-${r+1} -${r+2} 0 -${r+2} Q${r+1} -${r+2} ${r} 0 Q${r-3} -6 0 -5 Q-${r-4} -6 -${r} 0Z`,c)}}
+function jKid(o={}){const sk=o.skin||JP.skin,hr=o.hair||'#7A4A2A',tp=o.top||JP.red,lg=o.legs||'#3E4A6A',sh=o.shoe||JP.ink,p=o.pose||'stand';
+  let s='';
+  if(p==='sit')s+=jR(-9,-14,26,8,lg,4)+jR(-9,-7,26,7,lg,3.5)+jR(14,-15,7,15,lg,3)+jR(12,-4,11,5,sh,2.5);
+  else if(p==='walk')s+=jP('M-8 -24 L-1 -24 L-6 -2 L-13 -2Z',lg)+jP('M1 -24 L8 -24 L13 -2 L6 -2Z',lg)+jR(-15,-4,10,5,sh,2.5)+jR(5,-4,10,5,sh,2.5);
+  else s+=jR(-8,-24,7,22,lg,2)+jR(1,-24,7,22,lg,2)+jR(-10,-4,10,5,sh,2.5)+jR(0,-4,10,5,sh,2.5);
+  const arm={stand:['M-11 -42 Q-17 -32 -15 -25','M11 -42 Q17 -32 15 -25'],wave:['M-11 -42 Q-17 -32 -15 -25','M11 -42 Q22 -50 21 -62'],point:['M-11 -42 Q-17 -32 -15 -25','M11 -42 L29 -44'],
+    carry:['M-11 -42 Q-6 -32 2 -32','M11 -42 Q14 -32 8 -30'],up:['M-11 -42 Q-22 -50 -20 -62','M11 -42 Q22 -50 21 -62'],reach:['M-11 -42 Q-2 -40 6 -36','M11 -42 Q22 -40 26 -34'],
+    pull:['M-11 -42 Q-24 -40 -30 -34','M11 -42 Q-10 -36 -28 -32'],nose:['M-11 -42 Q-14 -50 -3 -54','M11 -42 Q17 -32 15 -25'],hips:['M-11 -42 Q-22 -34 -12 -28','M11 -42 Q22 -34 12 -28']}[p==='sit'||p==='walk'?(o.arms||'stand'):p]||['M-11 -42 Q-17 -32 -15 -25','M11 -42 Q17 -32 15 -25'];
+  const end=d=>{const m=d.match(/(-?[\d.]+) (-?[\d.]+)$/);return [+m[1],+m[2]]};
+  const by=p==='sit'?6:0;
+  s+=jAt(0,by,1,jP('M-13 -24 Q-14 -44 -9 -46 L9 -46 Q14 -44 13 -24Z',tp)+(o.stripe?jR(-13,-38,26,4,o.stripe):'')+arm.map(d=>jS(d,o.sleeve||tp,6)+jC(...end(d),3.6,o.mitt||sk)).join('')
+    +(o.scarf?jR(-9,-48,18,5,o.scarf,2)+jR(3,-46,5,13,o.scarf,2):'')
+    +jAt(0,-57,1,jC(0,0,12,sk)+jHair(o.hs||'short',hr)+jFace(o)
+      +(o.hat?jP('M-12.5 -2 Q-12 -17 0 -17 Q12 -17 12.5 -2Z',o.hat)+jR(-13,-4,26,5,o.hatb||JP.snow,2)+jC(0,-18,3.6,o.hatb||JP.snow):'')
+      +(o.det?jP('M-13 -3 Q-12 -16 0 -16 Q12 -16 13 -3Z','#8A6A44')+jP('M-16 -3 Q0 -7 16 -3 L14 0 Q0 -3 -14 0Z','#6E5232')+jS('M-6 -14 L6 -6 M6 -14 L-6 -6',JP.cream,.9,' opacity=".6"'):'')));
+  return s}
+function jAdult(o={}){const sk=o.skin||JP.skin,hr=o.hair||'#5B4636',tp=o.top||JP.blue,lg=o.legs||'#3A3F52',sh=o.shoe||JP.ink,p=o.pose||'stand';
+  let s=p==='sit'?jR(-10,-18,32,10,lg,5)+jR(18,-18,8,18,lg,3)+jR(16,-4,13,5,sh,2.5):jR(-10,-34,8,32,lg,2)+jR(2,-34,8,32,lg,2)+jR(-12,-4,12,5,sh,2.5)+jR(0,-4,12,5,sh,2.5);
+  const arm={stand:['M-14 -60 Q-21 -46 -18 -36','M14 -60 Q21 -46 18 -36'],point:['M-14 -60 Q-21 -46 -18 -36','M14 -60 L36 -64'],give:['M-14 -60 Q-21 -46 -18 -36','M14 -60 Q26 -52 34 -50'],
+    wave:['M-14 -60 Q-21 -46 -18 -36','M14 -60 Q28 -70 26 -84'],hold:['M-14 -60 Q-8 -46 0 -46','M14 -60 Q12 -48 4 -46'],up:['M-14 -60 Q-28 -70 -26 -84','M14 -60 Q28 -70 26 -84'],
+    torch:['M-14 -60 Q-21 -46 -18 -36','M14 -60 Q26 -56 28 -66'],roll:['M-14 -60 Q-6 -48 4 -44','M14 -60 Q24 -50 30 -44'],paper:['M-14 -60 Q-4 -54 2 -56','M14 -60 Q20 -54 16 -56']}[p==='sit'?(o.arms||'paper'):p]||['M-14 -60 Q-21 -46 -18 -36','M14 -60 Q21 -46 18 -36'];
+  const end=d=>{const m=d.match(/(-?[\d.]+) (-?[\d.]+)$/);return [+m[1],+m[2]]};const by=p==='sit'?14:0;
+  s+=jAt(0,by,1,jP('M-16 -34 Q-18 -60 -12 -64 L12 -64 Q18 -60 16 -34Z',tp)+(o.apron?jP('M-10 -50 L10 -50 L12 -30 L-12 -30Z',o.apron):'')+(o.yoke?jP('M-14 -64 L14 -64 L15 -55 Q0 -50 -15 -55Z',o.yoke)+[-9,-3,3,9].map(a=>jS(`M${a-2.5} -61 l2.5 3.5 l2.5 -3.5`,JP.cream,1.2)).join(''):'')
+    +(o.bag?jP('M-16 -62 L18 -38',o.bag,' stroke="'+o.bag+'" stroke-width="3"')+jR(12,-42,16,14,o.bag,2):'')
+    +arm.map(d=>jS(d,o.sleeve||tp,7)+jC(...end(d),4.2,o.mitt||sk)).join('')
+    +jAt(0,-77,1,jC(0,0,13,sk)+jHair(o.hs||'short',hr,13)+jFace(o)
+      +(o.beard?jP('M-12 2 Q-12 22 0 26 Q12 22 12 2 Q6 8 0 8 Q-6 8 -12 2Z',o.beard)+jP('M-6 5 Q0 2 6 5 Q0 8 -6 5Z',o.beard):'')
+      +(o.glasses?jS('M-8 -1 h-0.1 M-1 -1 h2',JP.ink,1)+`<circle cx="-4.5" cy="-1" r="3.6" fill="none" stroke="${JP.ink}" stroke-width="1.1"/><circle cx="4.5" cy="-1" r="3.6" fill="none" stroke="${JP.ink}" stroke-width="1.1"/>`:'')
+      +(o.hat?jP('M-13.5 -3 Q-13 -18 0 -18 Q13 -18 13.5 -3Z',o.hat)+jR(-14,-5,28,5,o.hatb||JP.snow,2)+jC(0,-19,3.8,o.hatb||JP.snow):'')
+      +(o.chef?jR(-10,-20,20,12,JP.snow,3)+jC(-7,-21,6,JP.snow)+jC(0,-24,7,JP.snow)+jC(7,-21,6,JP.snow):'')
+      +(o.cap?jP('M-13 -4 Q-12 -17 0 -17 Q12 -17 13 -4Z',o.cap)+jP('M4 -6 Q16 -8 20 -4 L4 -3Z',o.cap):'')));
+  return s}
+/* jólasveinn (lopapeysa, rauð húfa, sítt skegg) */
+function jSanta(o={}){const p=o.pose||'stand',pants=o.pants||'#5A4A40',boot=o.boot||'#2E2622',sw=o.sweater||'#ECE3D2',yk=o.yoke||JP.red,cap=o.cap||JP.red,beard=o.beard||JP.snow;
+  let s='';
+  if(p==='sit')s+=jS('M4 -10 L46 -4',pants,11)+jS('M2 -18 L44 -16',o.pants2||'#6A574B',11)+jP('M42 -10 Q56 -12 58 -2 Q56 3 43 2Z',boot)+jP('M40 -22 Q54 -24 56 -14 Q54 -9 41 -10Z',boot);
+  else if(p==='sled')s+=jS('M2 -12 L34 -10',pants,10)+jP('M32 -16 Q44 -18 46 -9 Q44 -5 33 -6Z',boot);
+  else s+=jR(-10,-30,8,28,pants,2)+jR(2,-30,8,28,pants,2)+jR(-13,-5,12,6,boot,3)+jR(1,-5,12,6,boot,3);
+  const by=p==='stand'?0:24;
+  const arms=p==='sit'?['M-12 -56 Q-26 -60 -24 -76','M12 -52 Q26 -40 30 -26']:p==='sled'?['M-12 -54 Q-6 -40 4 -40','M12 -54 Q16 -42 8 -40']:p==='pull'?['M-12 -56 Q-26 -50 -32 -44','M12 -56 Q-6 -50 -28 -42']:p==='wave'?['M-12 -56 Q-20 -44 -18 -34','M12 -56 Q26 -66 24 -80']:['M-12 -56 Q-20 -44 -18 -34','M12 -56 Q20 -44 18 -34'];
+  const end=d=>{const m=d.match(/(-?[\d.]+) (-?[\d.]+)$/);return [+m[1],+m[2]]};
+  s+=jAt(0,by,1,jP('M-17 -28 Q-19 -58 -10 -62 L10 -62 Q19 -58 17 -28Z',sw)+jP('M-15 -62 L15 -62 L16 -52 Q0 -46 -16 -52Z',yk)+[-10,-4,2,8].map(a=>jS(`M${a} -59 l3 4 l3 -4`,sw,1.3)).join('')
+    +arms.map(d=>jS(d,sw,7)+jC(...end(d),4.4,o.mitt||JP.red)).join('')
+    +jAt(0,-74,1,jC(0,0,13,o.skin||JP.skin)+jP('M-13 2 Q-12 26 0 32 Q12 26 13 2 Q7 10 0 9 Q-7 10 -13 2Z',beard)+jP('M-7 4 Q0 1 7 4 Q0 8 -7 4Z',beard)
+      +jC(0,1,3.6,o.nose||'#E08B76')+jC(-5,-3,1.6,JP.ink)+jC(5,-3,1.6,JP.ink)+jS('M-8 -7 l4 -1 M4 -8 l4 1',beard,1.8)
+      +jP(`M-14 -4 Q-14 -22 2 -24 Q${o.capL||26} -24 ${(o.capL||26)+4} -6 Q${(o.capL||26)+4} 2 ${(o.capL||26)-2} 4 Q${(o.capL||26)-4} -8 12 -10 Q4 -10 14 -4Z`,cap)
+      +jR(-15,-6,30,6,o.band||JP.snow,3)+jC((o.capL||26)+1,6,4.6,o.band||JP.snow)));
+  return s}
+/* piparkökukarl */
+const jGing=(o={})=>{const c=o.c||JP.ging,leg=o.run?'M-6 -11 L-12 -2 Q-12 3 -7 2 L0 -5 L7 2 Q12 3 12 -2 L6 -11':'M-6 -11 L-8 -2 Q-8 3 -4 3 L0 -4 L4 3 Q8 3 8 -2 L6 -11';
+  return jP(`M-6 -19 L-14 -16 Q-17 -12 -13 -10 L-6 -12 ${leg.replace('M-6 -11','L-6 -11')} L12 -10 Q16 -12 14 -16 L6 -19Z`,c)+jC(0,-25,7.5,c)
+   +jS('M-12 -15 l0 3 M12 -15 l0 3',JP.snow,1.4)+jC(0,-16,1.2,JP.snow)+jC(0,-12.5,1.2,JP.snow)+jC(-2.6,-26.5,1.3,JP.ink)+jC(2.6,-26.5,1.3,JP.ink)+jS('M-2.8 -22.6 Q0 -20.5 2.8 -22.6',JP.snow,1.2)};
+/* hreindýr sem snýr til hægri */
+function jRd(o={}){const c=o.c||JP.rd,c2=o.c2||JP.rd2,m=o.mane||JP.mane,run=o.run,dig=o.dig;
+  let legs=run?jP('M-20 -26 L-30 -8 L-26 -6 L-15 -24Z',c2)+jP('M-12 -26 L-14 -2 L-9 -2 L-7 -24Z',c2)+jP('M12 -26 L26 -10 L30 -13 L18 -27Z',c2)+jP('M18 -26 L22 -2 L27 -3 L23 -26Z',c2)
+    :[-18,-10,12,19].map(x=>jR(x-2,-26,4.5,25,c2,1.5)+jR(x-3,-3,6.5,3.5,JP.ink,1)).join('');
+  const neck=jP('M10 -42 Q22 -50 26 -62 L34 -56 Q30 -42 22 -32Z',m);
+  let head=jP('M24 -64 Q30 -70 38 -66 L48 -60 Q51 -56 46 -54 L35 -55 Q27 -55 24 -64Z',c)+jC(48,-57,2.2,JP.ink)+jC(34,-62,1.5,JP.ink)+jP('M28 -66 L24 -73 L31 -68Z',c2);
+  let ant='';if(o.antlers!==false){const a=o.calf?'M30 -67 l-2 -7 M33 -67 l2 -6':'M30 -67 Q24 -82 30 -94 M27 -79 l-8 -4 M29 -88 l7 -4 M34 -67 Q38 -82 46 -90 M37 -78 l7 -2';ant=jS(a,o.ac||'#D9C3A0',o.calf?2.4:2.6)}
+  let top=neck+head+ant;if(dig)top=`<g transform="rotate(62 18 -40)">${top}</g>`;
+  return legs+jP('M-26 -30 Q-28 -46 -10 -47 L14 -47 Q27 -45 27 -32 Q25 -24 14 -24 L-16 -24 Q-26 -24 -26 -30Z',c)+jP('M-26 -36 q-6 -2 -6 4 q4 2 6 -1Z',m)+top}
+const jDog=(o={})=>{const c=o.c||'#E9D3AE',c2=o.c2||'#B5874F';if(o.pose==='lie')return jP('M-24 0 Q-26 -14 -6 -15 L12 -14 Q22 -12 22 0Z',c)+jS('M-24 -8 q-10 -10 -2 -16',c2,4.5)+jC(24,-9,10,c)+jP('M18 -17 L22 -25 L26 -17Z',c2)+jP('M27 -16 L32 -23 L33 -14Z',c2)+jR(18,-6,18,6,c2,3)+jC(34,-12,2.2,JP.ink)+jS('M17 -11 h3',JP.ink,1.2)+jP('M-6 -15 Q4 -20 12 -14 Q4 -11 -6 -15Z',c2);
+  return [-16,-8,8,16].map(x=>jR(x-2.5,-14,5,14,c,2)).join('')+jP('M-22 -12 Q-24 -26 -6 -26 L12 -26 Q22 -24 22 -12Z',c)+jS('M-22 -20 q-12 -6 -6 -16',c2,4.5)+jC(24,-30,10,c)+jP('M18 -38 L22 -46 L26 -38Z',c2)+jP('M27 -37 L32 -44 L33 -35Z',c2)+jE(32,-27,5,4,c)+jC(36,-28,2,JP.ink)+jC(25,-32,1.6,JP.ink)+jP('M-6 -26 Q4 -30 12 -26 Q4 -22 -6 -26Z',c2)};
+const jCat=(o={})=>{const c=o.c||'#E3A25A',e=o.eye||'#3A7A3A';return jP('M-14 0 Q-16 -22 0 -26 Q16 -22 14 0Z',c)+jS('M12 -4 q16 0 12 -16',c,4.5)+jC(0,-30,10,c)+jP('M-9 -36 L-8 -46 L-2 -39Z',c)+jP('M9 -36 L8 -46 L2 -39Z',c)
+  +jE(-4,-31,2.3,o.big?2.8:2.3,e)+jE(4,-31,2.3,o.big?2.8:2.3,e)+(o.big?jR(-4.5,-33.5,1,5,JP.ink)+jR(3.5,-33.5,1,5,JP.ink):'')+jP('M-1.5 -27 h3 l-1.5 2Z','#F0A0A0')};
+/* Grýla: risastór tröllkona */
+function jGryla(o={}){const sk='#8E9A7E',d='#5A4636';return jP('M-44 0 L-36 -100 Q-30 -118 0 -120 Q30 -118 36 -100 L44 0 L34 -8 L26 2 L16 -8 L6 2 L-4 -8 L-14 2 L-24 -8 L-34 2Z',d)
+  +jR(-22,-60,14,12,'#7A5C44',2,' transform="rotate(-8 -15 -54)"')+jR(12,-34,12,10,'#6B5A3E',2,' transform="rotate(10 18 -29)"')
+  +jS(o.arms==='up'?'M-30 -108 Q-56 -126 -52 -150':'M-30 -108 Q-56 -86 -52 -62',d,16)+jS(o.arms==='up'?'M30 -108 Q56 -126 52 -150':'M30 -108 Q56 -86 52 -62',d,16)
+  +jC(o.arms==='up'?-52:-52,o.arms==='up'?-154:-58,10,sk)+jC(52,o.arms==='up'?-154:-58,10,sk)
+  +jC(0,-146,30,sk)+[[-28,-160],[-18,-176],[-4,-180],[12,-178],[26,-166],[32,-150],[-32,-146]].map(([x,y],i)=>jS(`M${x} ${y} q${i%2?8:-8} -10 ${i%2?2:-3} -18`,'#7D7468',5)).join('')
+  +jE(0,-140,9,8,'#A3AD8E')+jC(-4,-142,1.6,'#7D866E')+jC(-11,-152,2.8,JP.ink)+jC(11,-152,2.8,JP.ink)+jS('M-17 -159 l10 3 M7 -156 l10 -3',JP.ink,2.6)
+  +jP('M-14 -126 Q0 -118 14 -126 Q0 -122 -14 -126Z',JP.ink)+jR(-4,-126,4,5,JP.snow,1)+jC(19,-134,2,'#6E785F')}
+const jPot=(o={})=>jP('M-30 -40 Q-34 -6 0 0 Q34 -6 30 -40Z',o.c||'#2A2A30')+jR(-35,-45,70,9,o.c2||'#3E3E46',4.5)+jS('M-29 -44 Q0 -78 29 -44',o.h||'#55555E',3)
+  +jR(-24,-4,6,8,'#2A2A30')+jR(18,-4,6,8,'#2A2A30')+jP('M-22 -34 Q-24 -16 -10 -10 Q-18 -20 -16 -34Z','#55555E',' opacity=".7"')+(o.food?jE(0,-42,30,4,o.food):'');
+const jElf=(o={})=>{const c=o.c||JP.green2,h=o.hat||JP.red;return jR(-3,-6,2.5,6,JP.ink)+jR(0.5,-6,2.5,6,JP.ink)+jP('M-5 -6 L-4 -16 L4 -16 L5 -6Z',c)+jC(0,-19,4,JP.skin)+jP('M-4.5 -20 L0 -32 L4.5 -20Z',h)+jC(-1.3,-19,.6,JP.ink)+jC(1.3,-19,.6,JP.ink)
+  +(o.lantern!==false?jS('M4 -13 L9 -15',JP.ink,1)+jC(10,-11,7,JP.lit,' opacity=".35"')+jR(8,-14,4.5,6,JP.lit,1)+jR(8,-15,4.5,1.6,JP.ink):'')};
+const jLant=(x,y,k=1)=>jAt(x,y,k,jC(0,0,9,JP.lit,' opacity=".3"')+jC(0,0,5,'#FFE7A0',' opacity=".6"')+jR(-2.5,-3.5,5,7,JP.lit,1)+jR(-2.5,-4.5,5,1.5,JP.ink));
+function jFire(x,y,k=1,seed=5){const r=rng(seed);let sp='';for(let i=0;i<14;i++)sp+=jC(f1((r()-.5)*70),f1(-50-r()*90),f1(.8+r()*1.6),i%2?JP.lit:'#F08A3E');
+  return jAt(x,y,k,jS('M-34 0 L30 -14 M-30 -14 L34 0 M-8 2 L4 -22',JP.brown2,7)+jl(jP('M-34 -4 Q-40 -40 -16 -64 Q-18 -40 -4 -50 Q-8 -78 10 -96 Q12 -62 26 -66 Q24 -44 36 -34 Q40 -14 30 -4Z','#D94A2E')
+   +jP('M-22 -6 Q-26 -32 -8 -46 Q-8 -28 4 -36 Q4 -58 16 -70 Q18 -44 26 -40 Q30 -18 20 -6Z','#F08A3E')+jP('M-10 -6 Q-12 -22 0 -32 Q2 -20 8 -24 Q12 -14 10 -6Z',JP.lit))+sp)}
+const jPkg=(x,y,w,h,c,rib,rot=0,bow=true)=>`<g transform="rotate(${rot} ${x+w/2} ${y+h/2})">${jR(x,y,w,h,c,1.5)+jR(x+w/2-1.6,y,3.2,h,rib)+jR(x,y+h/2-1.6,w,3.2,rib)+(bow?jP(`M${x+w/2} ${y} q-6 -7 -9 -1 q3 4 9 1 q6 -7 9 -1 q-3 4 -9 1Z`,rib):'')}</g>`;
+const jSled=(o={})=>jR(-26,-12,52,5,o.c||JP.red,2)+jS('M-22 -7 L-22 -2 M22 -7 L22 -2',JP.ink,2)+jS('M-30 -1 L28 -1 Q36 -1 36 -8',JP.ink,2.2);
+const jShoe=(c='#B5462F')=>jP('M-10 0 L-10 -8 Q-10 -11 -6 -11 L-1 -11 L-1 -6 Q8 -6 10 -2 L10 0Z',c)+jR(-11,-1,22,2,JP.ink,1);
+const jPrints=(pts,c='#D9CFC0',rx=3.6)=>pts.map(([x,y])=>jE(x,y,rx,rx*.5,c)).join('');
+/* innanhúss */
+const jRoom=(wall=JP.wall,floor=JP.wood,fy=178)=>jR(0,0,400,240,wall)+jR(0,fy,400,240-fy,floor)+jR(0,fy-4,400,5,JP.wood2);
+function jWin(x,y,w,h,o={}){let s=jR(x,y,w,h,o.sky||JP.navy)+(o.snow!==false?jFlakes(o.seed||5,Math.round(w*h/700)).replace(/cx="([\d.]+)" cy="([\d.]+)"/g,(m,a,b)=>`cx="${f1(x+(+a)*w/400)}" cy="${f1(y+(+b)*h/240)}"`):'')
+  +(o.view||'')+jR(x-4,y-4,w+8,5,JP.cream,2)+jR(x-4,y+h-1,w+8,7,JP.cream,2)+jR(x-4,y,5,h,JP.cream)+jR(x+w-1,y,5,h,JP.cream)+jR(x+w/2-2,y,4,h,JP.cream);
+  return jl(s)}
+const jTable=(x,y,w,c=JP.wood)=>jl(jR(x,y,w,8,c,2)+jR(x+8,y+8,6,44,JP.wood2)+jR(x+w-14,y+8,6,44,JP.wood2));
+const jStove=(x,y,o={})=>jl(jR(x,y,70,62,'#E8E4DD',3)+jR(x,y,70,8,'#C9C3BA',2)+[12,26,44,58].map(a=>jC(x+a,y+4,2.4,JP.grey2)).join('')+(o.open?jP(`M${x+6} ${y+60} L${x-10} ${y+78} L${x+56} ${y+78} L${x+64} ${y+60}Z`,'#CFC9C0')+jR(x+8,y+16,54,40,'#3A2F35',3):jR(x+8,y+18,54,36,'#3A2F35',3)+jR(x+12,y+22,46,28,'#6B5A4A',2)+jR(x+16,y+12,38,3,JP.grey2,1.5)));
+const jRoll=(x,y,k=1,rot=-10)=>jAt(x,y,k,jR(-20,-4,40,8,'#D8B58A',4)+jR(-30,-2,11,4,JP.wood2,2)+jR(19,-2,11,4,JP.wood2,2),false,rot);
+const jHeart=(x,y,k=1,c=JP.ging)=>jAt(x,y,k,jP('M0 4 Q-8 -1 -7 -5 Q-6 -9 0 -6 Q6 -9 7 -5 Q8 -1 0 4Z',c));
+const jSteam=(x,y,c='#FFFFFF',op=.75)=>jS(`M${x} ${y} q-6 -8 0 -16 q6 -8 0 -16 M${x+10} ${y+4} q-6 -8 0 -16 q6 -8 0 -16`,c,2.4,` opacity="${op}"`);
+const jStink=(x,y)=>jS(`M${x} ${y} q-5 -6 0 -12 q5 -6 0 -12 q-5 -6 0 -12`,'#8FB04A',2.2,' opacity=".85"');
+const jLava=(x,y,w,h,c=JP.lava,seed=1)=>{const r=rng(seed),a=f1(r()*6);return jl(jP(`M${x} ${y} Q${x-3} ${y-h*.6} ${x+w*.2} ${y-h} Q${x+w*.5} ${y-h-6-a} ${x+w*.8} ${y-h+2} Q${x+w+3} ${y-h*.5} ${x+w} ${y}Z`,c)+jP(`M${x+w*.15} ${y-h+3} Q${x+w*.5} ${y-h-8-a} ${x+w*.85} ${y-h+3} Q${x+w*.5} ${y-h+6} ${x+w*.15} ${y-h+3}Z`,JP.snow))};
+const jBirch=(x,y,k=1)=>jAt(x,y,k,jS('M0 0 Q-4 -14 2 -24 Q6 -32 0 -42 M1 -22 Q10 -28 14 -38 M0 -34 Q-8 -40 -10 -48',JP.brown2,2.2));
+/* prjónaband úr lopapeysu (fyrir kápur) */
+function jKnit(y,h=20){let s=jR(0,y,400,h,'#E9E1D1');const m=y+h/2,a=h*.36;
+  for(let i=-10;i<410;i+=20)s+=jP(`M${i} ${m} L${i+10} ${f1(m-a)} L${i+20} ${m} L${i+10} ${f1(m+a)}Z`,'#8C3324')+jP(`M${i+10} ${f1(m-a*.4)} L${i+13} ${m} L${i+10} ${f1(m+a*.4)} L${i+7} ${m}Z`,'#E9E1D1');
+  for(let i=0;i<400;i+=6)s+=jR(i,y+1.5,3,3,'#4B4F57')+jR(i+3,y+h-4.5,3,3,'#4B4F57');
+  return s}
+const jCover=base=>()=>SC[base]().replace(jEnd,'')+jKnit(0,20)+jKnit(220,20)+jEnd;
+
+/* --- myndir: sögur fyrir 7–8 ára --- */
+const KID_A={hair:'#7A4A2A',top:'#2E7D5B',hat:JP.red,scarf:JP.gold};
+const KID_PJ={hair:'#7A4A2A',top:'#7FA6D4',legs:'#5C7BB0',hs:'short'};
+const nightOut=(seed=7,o={})=>jNight(seed,o)+jMts()+jGround(o.gy||196);
+Object.assign(SC,{
+ /* Stekkjastaur svaf yfir sig */
+ jx_ss1:()=>jR(0,0,400,240,'#33406A')+jR(0,200,400,40,'#4A3B33')+jR(0,197,400,4,'#2E2622')
+   +jWin(130,34,140,96,{seed:9,view:jP('M130 112 L170 92 L200 104 L236 84 L270 100 V130 H130Z',JP.navy3)+jP('M130 122 Q200 112 270 120 V130 H130Z',JP.snow)+jT(230,62,'BOMM!',13,JP.lit)})
+   +jl(jR(122,130,156,8,JP.cream,2))+hit('goal','Skórinn í glugganum',jAt(200,130,1.25,jShoe()),200,124,20)
+   +jl(jR(20,170,130,34,'#C8452F',8)+jR(20,160,36,20,JP.cream,7)+jR(14,150,10,58,JP.wood2,3))+jAt(70,186,1.2,jKid({...KID_PJ,pose:'sit',face:'o',arms:'stand'}))
+   +jl(jR(300,150,70,52,JP.wood,3)+jR(306,160,58,4,JP.wood2)+jR(306,176,58,4,JP.wood2))+jC(335,146,10,JP.lit,' opacity=".25"')+jEnd,
+ jx_ss2:()=>nightOut(7)+jl(jHouse(26,206,104,66,JP.red,{lights:true,win:[[16,16,30,26]]}))+jPine(160,206,1,JP.green)
+   +jPrints([[392,222],[372,228],[352,221],[332,227]])+jl(jAt(176,214,1,jP('M-22 0 Q-28 -40 6 -46 Q24 -48 32 -36 Q42 -16 32 0Z',JP.brown)+jS('M-6 -44 Q6 -52 18 -44',JP.brown2,2.4)))
+   +jl(jPkg(196,204,20,15,JP.red,JP.gold,-12)+jPkg(128,212,18,14,JP.blue,JP.cream,8,false)+jPkg(222,220,9,8,JP.green2,JP.gold,16,false))
+   +jl(jAt(260,218,1.15,jSanta({pose:'sit'})))+jEnd,
+ jx_ss3:()=>nightOut(11)+jl(jHouse(18,206,96,62,JP.red,{lights:true}))
+   +jl(jAt(176,214,.9,jP('M-22 0 Q-28 -40 6 -46 Q24 -48 32 -36 Q42 -16 32 0Z',JP.brown)))+jl(jPkg(206,218,16,12,JP.blue,JP.cream,-6,false))
+   +hit('goal','Litli græni pakkinn',jl(jPkg(122,222,9,8,JP.green2,JP.gold,10,false)),126,226,16)
+   +jl(jAt(150,222,1.15,jKid({...KID_A,pose:'carry'}))+jAt(156,184,1,jPkg(-11,0,22,16,JP.red,JP.gold,0)))
+   +jl(jAt(290,218,1.1,jSanta({pose:'sit'})))+jEnd,
+ jx_ss4:()=>jNight(15,{mx:60,my:36})+jl(jHouse(10,180,70,48,'#3E6FA8',{chim:false,lights:true,win:[[10,12,18,16]]})+jHouse(100,176,64,46,JP.gold,{chim:false,win:[[10,12,18,16]]})+jHouse(300,180,80,52,JP.red,{lights:true,win:[[12,14,20,18]]}))
+   +jGround(184)+jS('M188 200 L262 190',JP.ink,1.6)
+   +jl(jAt(150,214,1.15,jAt(-30,-8,.55,jP('M-22 0 Q-28 -40 6 -46 Q24 -48 32 -36 Q42 -16 32 0Z',JP.brown))+jSled()+jAt(-4,-6,.9,jSanta({pose:'sled'}))))
+   +jl(jAt(290,214,1.1,jKid({...KID_A,pose:'pull'})))+jEnd,
+ jx_ss5:()=>jR(0,0,400,240,JP.wall)+jWin(110,26,180,120,{sky:'#F2C9B6',snow:false,view:jC(250,120,22,'#F6E3B4')+jP('M110 112 L150 84 L190 100 L230 76 L290 96 V146 H110Z','#9CB3D4')+jP('M110 126 Q200 116 290 124 V146 H110Z',JP.snow)+jPrints([[150,134],[170,138],[190,133],[210,137],[230,132]],'#C9D5E6',3)})
+   +jl(jR(96,146,208,10,JP.cream,2))+jl(jAt(200,146,1.6,jShoe()))+jl(jPkg(196,124,12,10,JP.green2,JP.gold,8))
+   +jl(jR(226,118,54,28,JP.snow,2,' transform="rotate(6 253 132)"'))+`<g transform="rotate(6 253 132)">${jT(253,129,'Til besta',7.5,JP.ink)+jT(253,139,'jólasveina-',7.5,JP.ink)}</g>`+jR(0,200,400,40,JP.wood)+jEnd,
+ jx_ss6:()=>jNight(21,{mx:340})+jP('M0 120 L400 230 V240 H0Z',JP.snow2)+jl(jP('M0 92 Q120 110 260 170 Q320 196 400 214 V240 H0Z',JP.snow))
+   +jl(jHouse(250,236,70,46,'#3E6FA8',{chim:false,win:[[10,10,20,16]]})+jHouse(330,240,66,44,JP.red,{chim:false,win:[[10,10,20,16]]}))
+   +jAt(270,205,.7,jShoe())+jAt(348,207,.7,jShoe())
+   +jl(jAt(126,150,1.4,`<g transform="rotate(22)">${jSled()+jAt(-4,-6,.8,jSanta({pose:'sled'}))+jAt(16,-8,.75,jKid({...KID_A,pose:'up'}))}</g>`))
+   +jS('M90 132 l-18 -6 M96 144 l-20 -4 M100 156 l-18 -2',JP.snow,2,' opacity=".8"')
+   +jl(jPkg(190,92,14,11,JP.red,JP.gold,-20)+jPkg(222,120,13,10,JP.blue,JP.cream,14,false))+jS('M170 112 Q190 80 200 92 M200 140 Q220 108 230 120',JP.cream,1.2,' stroke-dasharray="2 4" opacity=".8"')
+   +hit('goal','Pakkinn sem lendir í skónum',jl(jPkg(262,184,12,10,JP.green2,JP.gold,10)),268,190,16)+jEnd,
+
+ /* Piparkökukarlinn hennar ömmu */
+ jx_pk1:()=>jRoom('#F3E3C8',JP.wood,186)+jWin(270,30,96,70,{seed:3})+jl(jR(0,96,140,8,JP.wood2,2)+[10,40,70,100].map(x=>jC(x+10,90,7,['#C8452F','#3E6FA8','#E7B94A','#3E8E5E'][x/30|0])).join(''))
+   +jl(jAt(120,214,1.2,jKid({hair:'#C9893A',hs:'long',top:'#C8452F',pose:'reach'})))+jl(jAt(320,214,1.2,jKid({hair:'#4A3020',top:JP.green2,pose:'reach'},true),true))
+   +jTable(80,150,240)+jl(jP('M140 150 Q200 142 262 150 L256 156 Q200 152 146 156Z','#D49A62'))
+   +jl(jAt(214,214,1.15,jAdult({hair:'#C9C3BA',hs:'bun',top:'#7A5C9E',apron:JP.cream,glasses:true,pose:'roll'})))
+   +hit('goal','Kökukeflið',jl(jRoll(220,148,1,0)),220,148,26)
+   +jl(jHeart(150,146,1.2)+jAt(176,146,.9,jStar5(0,0,7,JP.ging))+jAt(276,152,1.1,jGing()))+jEnd,
+ jx_pk2:()=>jRoom('#F3E3C8',JP.wood,186)+jStove(40,124,{open:true})+jl(jR(28,198,92,6,'#9C9690',2)+[44,62,80,98].map(x=>jHeart(x,196,1)).join(''))
+   +jl(jAt(110,216,1.15,jAdult({hair:'#C9C3BA',hs:'bun',top:'#7A5C9E',apron:JP.cream,glasses:true,face:'o',pose:'up'})))
+   +jl(jAt(200,226,1.2,`<g transform="rotate(-10)">${jGing({run:true})}</g>`))+jS('M176 200 l-14 0 M178 210 l-16 0 M176 220 l-12 0',JP.wood2,2)
+   +jl(jAt(256,226,.95,jCat({})))+jl(jAt(320,214,1.15,jKid({hair:'#C9893A',hs:'long',top:'#C8452F',pose:'up',face:'o'})))+jl(jAt(362,214,1.1,jKid({hair:'#4A3020',top:JP.green2,pose:'point',face:'o'},true),true))+jEnd,
+ jx_pk3:()=>jRoom('#E3D3BA','#9C7A52',190)+jl(jR(40,40,300,8,JP.wood2,2)+[70,130,190,250,310].map(x=>jR(x,48,4,10,JP.ink)).join(''))
+   +jl(jP('M66 56 Q72 92 60 110 L84 110 Q76 90 80 56Z',JP.gold)+jAt(132,90,1.2,jP('M-13 0 Q-12 -15 0 -15 Q12 -15 13 0Z',JP.red)+jR(-14,-2,28,5,JP.snow,2))+jP('M186 58 Q180 100 196 122 L206 120 Q194 98 200 58Z','#3E6FA8')+jAt(254,92,1.2,jP('M-13 0 Q-12 -15 0 -15 Q12 -15 13 0Z','#3E8E5E')+jR(-14,-2,28,5,JP.snow,2)))
+   +jl(jE(200,214,120,12,'#B5462F')+jE(200,214,104,8,'#D9784F'))+jl(jR(330,150,34,40,'#C8452F',4)+jP('M347 150 Q330 110 338 100 Q348 120 347 150 Q356 112 368 108 Q360 130 347 150Z',JP.green2))
+   +jl([[60,'#2E3A52'],[96,'#7A2E26']].map(([x,c])=>jP(`M${x} 210 L${x} 168 L${x+14} 168 L${x+14} 198 Q${x+30} 198 ${x+30} 210Z`,c)+jP(`M${x+18} 212 L${x+18} 170 L${x+32} 170 L${x+32} 200 Q${x+48} 200 ${x+48} 212Z`,c)).join(''))
+   +hit('goal','Stígvélið með piparkökufætinum',jl(jP('M150 212 L150 166 L166 166 L166 200 Q184 200 184 212Z','#3A5A3A')+jP('M154 166 L152 154 Q156 150 160 154 L160 166Z',JP.ging)),165,186,24)
+   +jl(jAt(250,226,1.1,jKid({hair:'#C9893A',hs:'long',top:'#C8452F',pose:'reach'})))+jl(jAt(300,226,1.1,jKid({hair:'#4A3020',top:JP.green2,pose:'stand'})))+jEnd,
+ jx_pk4:()=>jRoom('#F3E3C8',JP.wood,186)+jWin(40,34,96,70,{seed:8})+jStove(300,124)
+   +jl(jAt(196,216,1.3,jAdult({hair:'#C9C3BA',hs:'bun',top:'#7A5C9E',apron:JP.cream,glasses:true,face:'wink',pose:'give'})))+jl(jAt(238,150,1,jE(0,0,14,6,JP.snow)+jP('M-14 0 Q0 14 14 0Z','#3E6FA8')))
+   +jl(jAt(110,216,1.15,jKid({hair:'#4A3020',top:JP.green2,pose:'point'})))+jl(jAt(280,216,1.15,jKid({hair:'#C9893A',hs:'long',top:'#C8452F',pose:'reach'},true),true))+jEnd,
+ jx_pk5:()=>jRoom('#F3E3C8',JP.wood,190)+jWin(160,24,96,64,{seed:4})+jTable(60,150,280)
+   +jl(jAt(120,150,1,[0,30,60,90,120,150].map((x,i)=>i%2?jAt(x,-6,1.1,jStar5(0,0,8,JP.ging)+jS('M-4 -2 h8',JP.snow,1.2)):jHeart(x,-6,1.6)+jC(x-3,-8,1,JP.snow)+jC(x+3,-7,1,JP.snow)+jC(x,-4,1,JP.snow)).join('')))
+   +jl(jAt(250,146,1.4,jGing())+jS('M262 120 L276 112',JP.snow,2.4))+jl(jAt(250,120,1,jE(26,30,9,4,JP.snow)))
+   +jl(jAt(70,226,1.2,jKid({hair:'#C9893A',hs:'long',top:'#C8452F',pose:'stand'})))+jl(jAt(350,226,1.2,jKid({hair:'#4A3020',top:JP.green2,pose:'wave'})))+jEnd,
+ jx_pk6:()=>jRoom('#E6D2B5','#8A6240',196)+jWin(30,30,90,80,{seed:12})+jXTree(250,206,1.25,{ging:true,gingHit:true})
+   +jl(jR(330,180,48,22,JP.red,3)+jR(354,180,4,22,JP.gold)+jR(130,188,30,16,'#3E6FA8',3))
+   +jl(jAt(120,226,1.1,jKid({hair:'#C9893A',hs:'long',top:'#C8452F',pose:'wave'})))+jl(jAt(160,226,1.1,jKid({hair:'#4A3020',top:JP.green2,pose:'stand'})))
+   +jl(jAt(360,226,1.1,jAdult({hair:'#C9C3BA',hs:'bun',top:'#7A5C9E',glasses:true,pose:'stand'},true)))+jEnd,
+
+ /* Hreindýrskálfurinn í snjónum */
+ jx_hr1:()=>jDay({sx:320,sy:44})+jMts({back:'#9CB3D4',front:'#BFD0E6'})+jGround(182,JP.snow)+jl(jHouse(30,150,46,30,JP.red,{chim:false,door:false,win:[[8,8,10,8]]}))
+   +jl(jS('M0 206 L400 196',JP.wood2,2.4)+[20,70,120,170,220,270,320,370].map(x=>jR(x,186,4,24,JP.wood2,1)).join(''))
+   +jl(jAt(150,176,.75,jRd({}))+jAt(205,172,.75,jRd({}))+jAt(255,178,.7,jRd({dig:true}))+jAt(100,180,.7,jRd({})))
+   +hit('goal','Litli kálfurinn aftast',jl(jAt(52,184,.42,jRd({calf:true}))),58,170,16)
+   +jl(jAt(330,232,1.15,jKid({hair:'#E2B35A',hs:'pony',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream,pose:'point'},true),true))+jEnd,
+ jx_hr2:()=>jDay({sun:false})+jMts({back:'#9CB3D4',front:'#BFD0E6'})+jGround(186)+jl(jAt(150,216,1.5,jRd({})))+jl(jAt(240,214,.95,jRd({calf:true})))
+   +jl(jAt(320,226,1.25,jAdult({hair:'#4A3020',beard:'#5A4030',top:'#3E6FA8',hat:'#2E5E4E',pose:'point'},true),true))+jl(jAt(366,228,1.1,jKid({hair:'#E2B35A',hs:'pony',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream,face:'o'},true),true))+jEnd,
+ jx_hr3:()=>jDay({sx:80})+jMts({back:'#9CB3D4',front:'#BFD0E6'})+jGround(180)
+   +jl(jAt(110,204,.9,jRd({}))+jAt(330,200,.85,jRd({})))
+   +jl(jE(214,210,30,7,'#7C8E6A')+jC(204,208,3,'#A9B98A')+jC(222,210,3,'#A9B98A'))+jS('M196 200 l-8 -8 M232 200 l8 -10 M214 196 l0 -10',JP.snow,2.4)
+   +hit('goal','Hreindýrið sem krafsar',jl(jAt(200,214,1,jRd({dig:true}))),210,186,34)+jEnd,
+ jx_hr4:()=>jDay({sun:false,c:'#C3D6E8'})+jl(jP('M0 120 Q120 96 240 70 Q320 54 400 60 V240 H0Z','#E6EEF6'))+jl(jAt(250,92,.42,jRd({}))+jAt(290,82,.42,jRd({}))+jAt(330,76,.4,jRd({})))
+   +jl(jS('M0 214 L240 198',JP.wood2,2.4)+[20,80,140,200].map(x=>jR(x,192,4,26,JP.wood2,1)).join(''))
+   +jl(jP('M90 230 Q100 176 150 172 Q200 170 212 230Z',JP.snow))+jl(jAt(150,204,.55,jRd({calf:true})))+jl(jP('M96 232 Q112 192 150 190 Q190 190 206 232Z',JP.snow))+jS('M136 186 q-4 -6 0 -10 M168 184 q4 -6 0 -10',JP.blue2,1.4)
+   +jl(jAt(320,226,1.2,jAdult({hair:'#4A3020',beard:'#5A4030',top:'#3E6FA8',hat:'#2E5E4E'},true),true))+jl(jAt(360,228,1.05,jKid({hair:'#E2B35A',hs:'pony',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream,face:'sad'},true),true))+jEnd,
+ jx_hr5:()=>jDay({sx:340})+jMts({back:'#9CB3D4',front:'#BFD0E6'})+jGround(180)+jl(jP('M40 232 Q60 186 120 182 Q170 180 180 232Z',JP.snow))+jP('M96 232 L104 196 L130 196 L140 232Z','#DCE6F0')
+   +jl(jAt(210,206,.6,jRd({calf:true,run:true})))+jl(jAt(270,204,1,jRd({},true),true))
+   +jl(jAt(340,226,1.15,jAdult({hair:'#4A3020',beard:'#5A4030',top:'#3E6FA8',hat:'#2E5E4E'},true),true)+jS('M318 176 L300 222',JP.wood2,3)+jR(292,218,16,8,JP.grey2,2))
+   +jl(jAt(376,228,1,jKid({hair:'#E2B35A',hs:'pony',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream},true),true))+jEnd,
+ jx_hr6:()=>jDay({sun:false,c:'#C3D6E8'})+jl(jP('M0 150 Q160 110 260 70 Q330 46 400 50 V240 H0Z','#E6EEF6'))
+   +hit('goal','Hreindýrskýrin sem kemur hlaupandi',jl(jAt(250,128,.8,jRd({run:true},true),true)),232,104,34)
+   +jl(jP('M80 232 Q92 190 140 186 Q186 184 196 232Z',JP.snow))+jl(jAt(140,210,.5,jRd({calf:true})))
+   +jl(jAt(320,228,1.15,jAdult({hair:'#4A3020',beard:'#5A4030',top:'#3E6FA8',hat:'#2E5E4E'},true),true))+jl(jAt(356,230,1,jKid({hair:'#E2B35A',hs:'pony',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream,face:'o',pose:'point'},true),true))+jEnd,
+
+ /* Ráðgátan um skrýtnu lyktina */
+ jx_sk1:()=>jRoom('#E8D9C0',JP.wood,188)+jWin(250,26,110,76,{sky:'#9FB8D6',snow:true,seed:2})+jStink(120,90)+jStink(200,70)+jStink(320,120)
+   +jTable(150,146,140)+hit('goal','Snati undir borðinu',jl(jAt(206,202,1.15,jDog({pose:'lie'}))),222,194,30)
+   +jl(jAt(80,222,1.3,jKid({hair:'#7A4A2A',top:'#3E6FA8',det:true,pose:'nose',face:'yuck'})))+jEnd,
+ jx_sk2:()=>jRoom('#D8E2E6','#9AA7AE',190)+jl(jR(30,110,70,82,'#F3F3F0',4)+jC(65,150,22,'#C9D5DB')+jC(65,150,15,'#9FB4C0')+jR(38,116,30,6,JP.grey,2))
+   +jl(jP('M120 192 L124 160 L176 160 L180 192Z','#C9A46A')+[132,146,160,170].map((x,i)=>jP(`M${x} 160 q4 -16 10 -10 q-2 6 -6 10Z`,['#C8452F','#3E6FA8','#E7B94A','#3E8E5E'][i])).join(''))
+   +jl(jR(330,148,36,44,JP.grey2,4)+jR(326,144,44,7,JP.grey,2))+jStink(250,70)
+   +jl(jAt(250,214,1,jDog({})))+jl(jAt(206,222,1.25,jKid({hair:'#7A4A2A',top:'#3E6FA8',det:true,pose:'reach',face:'yuck'})))+jEnd,
+ jx_sk3:()=>jRoom('#F0E2C6',JP.wood,190)+jStove(130,128)+jR(232,128,120,62,'#D9C8AA')
+   +hit('goal','Potturinn sem gufan stígur upp úr',jl(jAt(166,128,.8,jPot({c:'#9AA3AB',c2:'#B8C0C6',h:'#7D868E'})))+jl(jP('M150 92 Q166 80 186 90 L194 86 L192 96 Q170 100 150 92Z','#9AA3AB'))+jStink(156,80)+jStink(176,70)+jSteam(160,96),166,110,32)
+   +jl(jR(206,160,46,8,JP.wood2,2)+jR(210,168,6,38,JP.wood2)+jR(242,168,6,38,JP.wood2))+jl(jAt(228,160,1.15,jKid({hair:'#7A4A2A',top:'#3E6FA8',det:true,pose:'nose',face:'yuck'})))
+   +jl(jAt(350,214,.9,jDog({},true),true))+jS('M372 196 l12 0 M372 204 l14 0',JP.wood2,2)+jEnd,
+ jx_sk4:()=>jRoom('#E8D9C0',JP.wood,190)+jl(jR(300,80,70,56,JP.snow,3)+jP('M314 120 Q320 92 340 96 Q352 88 360 104 L356 126 Q336 130 314 120Z','#9FBF8A')+jC(320,104,4,JP.red))+jT(335,148,'Vestfirðir',10,JP.ink)
+   +jStink(60,60)+jl(jAt(170,222,1.35,jAdult({hair:'#D8D4CC',beard:'#E8E4DC',glasses:true,top:'#6E8E4E',yoke:'#3A4A2A',pose:'up',face:'smile'})))
+   +jl(jAt(260,224,1.2,jKid({hair:'#7A4A2A',top:'#3E6FA8',det:true,pose:'hips',face:'sad'})))+jEnd,
+ jx_sk5:()=>jRoom('#E8D9C0',JP.wood,196)+jWin(160,20,90,60,{seed:6})+jTable(50,150,300,'#C9A46A')
+   +jl([90,170,250].map(x=>jE(x,148,24,7,JP.snow)+jE(x,146,14,4,'#C9CCC4')+jC(x+10,144,4,'#E2C48A')).join(''))+jl(jR(318,128,16,22,'#F0E2A0',2))
+   +jl(jAt(80,214,1.05,jAdult({hair:'#4A3020',top:JP.red,pose:'up',face:'smile'})))+jl(jAt(360,214,1.05,jAdult({hair:'#D8D4CC',beard:'#E8E4DC',glasses:true,top:'#6E8E4E',pose:'up'},true),true))
+   +jl(jAt(214,224,1.15,jKid({hair:'#7A4A2A',top:'#3E6FA8',pose:'nose',face:'yuck'})))+jl(jR(194,150,10,18,'#F6F6F2',2))+jEnd,
+ jx_sk6:()=>jRoom('#E6D2B5','#8A6240',196)+jWin(30,30,90,80,{seed:14})+jXTree(240,206,1.25,{starHit:true})
+   +jl(jR(300,178,30,24,JP.wood2,2))+jl(jAt(316,180,1.15,jKid({hair:'#7A4A2A',top:'#3E6FA8',pose:'up'})))
+   +jl(jAt(120,220,1.1,jDog({pose:'lie'})))+jStink(360,60)+jEnd,
+});
+
+/* --- myndir: sögur fyrir 9–10 ára --- */
+const AMMA_P={hair:'#C9C3BA',hs:'bun',top:'#C8452F',cap:'#2E3A52',bag:'#8A6240',glasses:true};
+const KID_B={hair:'#4A3020',top:'#3E6FA8',hat:'#E7B94A',scarf:JP.red};
+const sigluBg=(snowing)=>jDay({c:'#B9CCE0',sun:false,clouds:false})+jl(jP('M0 150 L30 40 L80 20 L130 70 L170 30 L220 90 L270 26 L330 56 L370 20 L400 40 V240 H0Z','#8EA6C4'))
+  +jP('M30 40 L22 70 L40 62 L50 76 L60 56 L80 20Z',JP.snow)+jP('M270 26 L258 60 L276 52 L288 64 L300 44Z',JP.snow)+jP('M370 20 L360 46 L376 40 L388 50 L400 40Z',JP.snow)
+  +(snowing?jFlakes(17,40):'');
+const sigluHouses=()=>jl(jHouse(6,176,62,40,'#E7B94A',{chim:false,win:[[10,10,14,12]]})+jHouse(78,180,58,44,'#3E6FA8',{chim:false,win:[[10,12,14,12]]})+jHouse(146,176,60,40,'#3E8E5E',{chim:false,win:[[10,10,14,12]]})
+  +jHouse(216,180,64,46,JP.red,{chim:false,win:[[10,12,16,12]]})+jHouse(290,176,56,40,'#F6EFE2',{chim:false,frame:JP.ink,win:[[10,10,14,12]]})+jHouse(354,180,56,46,'#7A5C9E',{chim:false,win:[[10,12,14,12]]}));
+const gusti={hair:'#E8E4DC',beard:'#F4F1EC',top:'#5C6E86',yoke:'#2E3A52',glasses:false,hs:'bald'};
+const dimmu=(seed=1)=>jDay({c:'#B9C9DC',sun:false,clouds:false})+jl(jP('M0 120 Q100 104 200 112 Q300 120 400 106 V240 H0Z','#DDE6EF'))
+  +jLava(10,170,40,90,JP.lava,seed)+jLava(60,150,26,60,JP.lava2,seed+1)+jLava(300,160,44,96,JP.lava,seed+2)+jLava(352,150,34,70,JP.lava2,seed+3)+jBirch(110,176,1.1)+jBirch(270,170,1)+jGround(186);
+const lakeBg=()=>jDay({c:'#B9C9DC',sun:false,clouds:false})+jl(jP('M0 110 Q40 92 80 104 Q120 86 160 102 L180 110 V120 H0Z','#8E9AB0')+jP('M220 112 Q260 92 300 106 Q340 90 400 100 V120 H220Z','#8E9AB0'))
+  +jR(0,118,400,70,JP.ice)+jS('M40 140 L90 150 L120 142 M200 132 L240 146 L300 136 M300 160 L350 170',JP.ice2,1.6)+jl(jP('M0 176 Q120 168 220 180 Q320 190 400 178 V240 H0Z',JP.snow));
+const yuleLads=()=>{const C=[['#C8452F','#ECE3D2'],['#8C3324','#D9CFC0'],['#3E6FA8','#E9E1D1'],['#C8452F','#BFA88A'],['#5E7F5B','#ECE3D2'],['#C8452F','#D9CFC0'],['#7A5C9E','#E9E1D1']];
+  let s='';for(let i=0;i<13;i++){const x=40+i*24,y=176-i*4+((i%2)*6),k=i===2?.45:(.6+((i*7)%3)*.04);s+=jAt(x,y,k,jSanta({pose:'pull',cap:C[i%7][0],sweater:C[i%7][1],capL:20+(i%3)*6,nose:i===10?'#D9785E':undefined}))}
+  return s};
+Object.assign(SC,{
+ /* Týndi jólapakkinn */
+ jx_pp1:()=>sigluBg()+sigluHouses()+jGround(200)+jl(jAt(150,226,1.3,jAdult({...AMMA_P,pose:'give'})))
+   +hit('goal','Listinn með heimilisföngunum',jl(jR(190,148,22,28,JP.snow,1.5,' transform="rotate(-8 201 162)"')+jS('M194 156 h12 M194 162 h14 M194 168 h10',JP.grey,1.2,' transform="rotate(-8 201 162)"')),200,162,22)
+   +jl(jAt(250,228,1.2,jKid({...KID_B,pose:'reach'},true),true))+jEnd,
+ jx_pp2:()=>sigluBg()+jl(jHouse(30,200,150,100,'#3E6FA8',{win:[[20,26,34,26],[80,26,34,26]],dx:.42}))+jl(jR(74,196,40,8,JP.snow,2)+jPkg(80,184,16,12,JP.red,JP.gold,0)+jPkg(98,186,12,10,JP.green2,JP.cream,0,false))+jGround(204)
+   +jl(jAt(230,228,1.25,jAdult({...AMMA_P,pose:'point'})))+jl(jAt(310,228,1.2,jKid({...KID_B,pose:'carry'})))
+   +jl(jAt(318,190,1,jR(-14,-12,28,22,'#B08E62',2)+jR(-10,-8,18,10,JP.snow,1)+jS('M-8 -5 q3 2 6 0 q3 -2 6 1 M-8 -1 q4 2 8 0',JP.blue2,1.2)))+jEnd,
+ jx_pp3:()=>jR(0,0,400,240,'#E9DCC6')+jl(jR(70,30,260,180,'#B08E62',6)+jR(70,108,260,10,'#8A6A44')+jR(195,30,10,180,'#8A6A44'))
+   +jl(jR(96,52,96,46,JP.snow,3))+jT(144,72,'Til G...',15,'#3A4A7A')+jT(144,90,'...vegur 12',13,'#3A4A7A')+jS('M104 80 q20 6 34 -2 q14 -8 40 4',JP.blue2,3,' opacity=".55"')+jS('M110 94 q30 4 70 -4',JP.blue2,2.4,' opacity=".5"')
+   +hit('goal','Frímerkið með síldarbátnum',jl(jR(250,128,58,66,JP.snow,2)+jR(256,134,46,54,'#7FA6D4')+jP('M262 170 L298 170 L292 178 L268 178Z',JP.red2)+jR(278,154,3,16,JP.ink)+jP('M281 156 L294 166 L281 166Z',JP.cream)+jS('M258 182 q8 -3 16 0 q8 3 16 0 q8 -3 12 0',JP.cream,1.6)),279,161,36)
+   +`<circle cx="236" cy="150" r="24" fill="none" stroke="#3A4A7A" stroke-width="2" opacity=".7"/>`+jT(236,147,'KØBEN-',7,'#3A4A7A')+jT(236,157,'HAVN',7,'#3A4A7A')+jEnd,
+ jx_pp4:()=>jRoom('#F0E2C6','#A68A66',192)+jl(jR(20,40,360,10,JP.wood2,2)+jR(20,90,360,10,JP.wood2,2))
+   +jl([40,80,120,160,240,280,320].map((x,i)=>jE(x,34,16,8,i%2?'#C98E52':'#E0B070')+jS(`M${x-8} 32 l4 -3 M${x} 32 l4 -3`,'#8A5A2A',1.2)).join('')+[60,110,170,260,330].map(x=>jE(x,84,18,7,'#B5763F')).join(''))
+   +jl(jAt(150,170,1.25,jAdult({hair:'#E2B35A',hs:'pony',top:JP.snow,chef:true,pose:'hold'})))+jl(jR(30,140,240,52,'#C8452F',4)+jR(30,136,240,8,JP.wood2,2))
+   +jl(jAt(310,224,1.15,jKid({...KID_B,pose:'carry'})))+jl(jAt(316,182,.8,jR(-14,-12,28,22,'#B08E62',2)))+jl(jAt(360,226,1.15,jAdult({...AMMA_P},true),true))+jEnd,
+ jx_pp5:()=>sigluBg()+jl(jR(150,60,190,150,'#F6EFE2'))+jl(jR(200,96,62,114,'#7A5C44',2))+jR(208,104,46,106,'#F6D69A')+jGround(212)
+   +jl(jAt(232,214,1.35,jAdult({...gusti,pose:'hold'})))
+   +hit('goal','Líkanið af síldarbátnum',jl(jAt(232,148,1,jP('M-22 0 L22 0 L16 10 L-16 10Z',JP.red2)+jR(-2,-22,3,22,JP.ink)+jP('M1 -20 L16 -4 L1 -4Z',JP.cream)+jR(-14,-6,10,6,JP.snow))),232,144,26)
+   +jl(jR(270,170,22,16,JP.snow,1,' transform="rotate(10 281 178)"'))+jl(jAt(110,226,1.2,jKid({...KID_B,face:'o'})))+jl(jAt(60,228,1.15,jAdult({...AMMA_P})))+jEnd,
+ jx_pp6:()=>jRoom('#DCE3E8','#7E8C96',192)+jWin(30,30,120,80,{sky:'#8FA6C2',seed:22})+jl(jR(170,30,120,22,'#C8452F',3))+jT(230,46,'PÓSTHÚS',13,JP.snow)
+   +jl(jR(150,120,240,72,'#B08E62',3)+jR(150,116,240,8,JP.wood2,2))+jl(jPkg(300,96,24,20,JP.red,JP.gold,0)+jPkg(330,100,20,16,'#B08E62',JP.cream,0,false)+jPkg(356,104,16,12,JP.green2,JP.gold,0,false))
+   +jl(jR(40,64,48,30,JP.snow,2))+jT(64,77,'Pakki fyrir',6.5,JP.ink)+jT(64,86,'G... 12',6.5,JP.ink)
+   +jl(jAt(80,222,1.3,jAdult({...gusti,hat:'#2E3A52',pose:'wave'})))+jFlakes(5,6).replace(/r="[\d.]+"/g,'r="1.4"')
+   +jl(jAt(220,222,1.15,jKid({...KID_B,hat:null,scarf:null,face:'o',pose:'point'})))+jl(jAt(270,224,1.2,jAdult({...AMMA_P,face:'smile'})))+jEnd,
+
+ /* Potturinn hennar Grýlu */
+ jx_gr1:()=>dimmu(1)+jl(jAt(120,206,.9,jKid({...KID_B,hs:'long',hair:'#C9893A',top:'#C8452F',pose:'up',face:'o'}))+jS('M98 208 L146 204 M100 212 L150 208',JP.ink,2))
+   +jl(jAt(80,208,.85,jKid({hair:'#4A3020',top:'#3E6FA8',hat:'#2E5E4E',pose:'point',face:'o'})))
+   +hit('goal','Risastóri potturinn',jl(jAt(240,210,1.15,`<g transform="rotate(18)">${jPot()}</g>`))+jS('M190 190 l-20 -4 M192 202 l-24 0 M194 214 l-20 4',JP.ink,2,' opacity=".5"'),240,188,40)+jEnd,
+ jx_gr2:()=>dimmu(5)+jl(jAt(250,214,.95,jGryla({})))+jl(jAt(330,214,1.4,jCat({c:'#1E1C22',eye:'#F2C230',big:true})))
+   +jLava(40,214,60,96,JP.lava,9)+jl(jAt(76,170,.75,jKid({...KID_B,hs:'long',hair:'#C9893A',top:'#C8452F',face:'o'}))+jAt(110,172,.75,jKid({hair:'#4A3020',top:'#3E6FA8',hat:'#2E5E4E',face:'o'})))+jEnd,
+ jx_gr3:()=>dimmu(3)+jl(jAt(270,214,.95,jGryla({})))+jl(jAt(350,214,1.1,jCat({c:'#1E1C22',eye:'#F2C230',big:true})))
+   +jl(jAt(150,222,1.25,jKid({...KID_B,hs:'long',hair:'#C9893A',top:'#C8452F',pose:'reach'})))+jl(jAt(96,224,1.1,jKid({hair:'#4A3020',top:'#3E6FA8',hat:'#2E5E4E',face:'o'})))+jEnd,
+ jx_gr4:()=>lakeBg()+hit('goal','Potturinn á ísnum',jl(jAt(230,150,.75,jPot()))+jS('M262 144 l18 -2 M262 152 l20 0',JP.ink,1.6,' opacity=".5"'),230,134,30)
+   +jl(jAt(110,214,1.15,jKid({hair:'#4A3020',top:'#3E6FA8',hat:'#2E5E4E',scarf:JP.red,pose:'stand',face:'o'}))+jS('M80 218 L140 214 M82 222 L142 218',JP.ink,2))+jBirch(40,190,1.2)+jEnd,
+ jx_gr5:()=>dimmu(7)+jLava(130,206,50,120,JP.lava,11)+jLava(222,206,50,116,JP.lava2,12)
+   +jl(jAt(200,150,1,jPot({food:'#8FBF5A'}))+jSteam(190,104,'#DDE6EF',.8))+jl(jAt(330,214,.85,jGryla({arms:'up'})))
+   +jl(jAt(70,224,1.1,jKid({...KID_B,hs:'long',hair:'#C9893A',top:'#C8452F',pose:'up'}))+jAt(110,226,1.05,jKid({hair:'#4A3020',top:'#3E6FA8',hat:'#2E5E4E',pose:'wave'})))+jEnd,
+ jx_gr6:()=>jDay({c:'#B9C9DC',sun:false,clouds:false})+jl(jP('M0 220 L400 120 V240 H0Z',JP.snow))+jS('M38 214 L360 132',JP.brown2,2)
+   +yuleLads()+jl(jAt(380,150,.8,jPot()))+jl(jAt(40,232,.9,jKid({...KID_B,hs:'long',hair:'#C9893A',top:'#C8452F',pose:'up'})))+jl(jAt(70,234,.9,jKid({hair:'#4A3020',top:'#3E6FA8',hat:'#2E5E4E',pose:'wave'})))+jEnd,
+ jx_gr7:()=>lakeBg()+jl(jAt(250,150,.7,jPot()))+jS('M226 128 Q190 160 150 196',JP.red,3.2)
+   +jl(jAt(130,214,1.15,jKid({hair:'#4A3020',top:'#3E6FA8',hat:'#2E5E4E',pose:'pull'})))
+   +hit('goal','Jólakötturinn sem togar í trefilinn',jl(jAt(186,206,1.2,jCat({c:'#1E1C22',eye:'#F2C230',big:true}))),186,176,26)
+   +jl(jAt(60,214,.7,jGryla({arms:'up'})))+jEnd,
+
+ /* Dimmasti dagur ársins */
+ jx_so1:()=>jR(0,0,400,240,'#2B3A63')+jR(0,120,400,40,'#4A5A86')+jR(0,150,400,30,'#7C6E92')
+   +jl(jP('M0 180 L60 140 L110 162 L170 130 L230 168 L290 150 L350 170 L400 150 V240 H0Z','#3C4E7E'))+jC(316,162,32,'#F2B880',' opacity=".25"')+hit('goal','Sólin sem gægist upp',jP('M294 162 A22 22 0 0 1 338 166 L316 164Z','#F2B880'),316,154,26)+jl(jHouse(20,214,70,44,JP.red,{chim:false,win:[[10,10,16,14],[40,10,16,14]],door:false})+jHouse(320,214,70,46,'#3E6FA8',{chim:false,win:[[10,10,16,14],[40,10,16,14]],door:false}))
+   +jGround(214,'#E6EDF5')+jl(jR(140,120,4,94,JP.grey2)+jR(132,116,20,6,JP.grey2,2))+jC(142,126,14,JP.lit,' opacity=".3"')
+   +jl(jAt(200,228,1.2,jAdult({hair:'#D8D4CC',beard:'#E8E4DC',glasses:true,top:'#6E8E4E',hat:'#2E3A52'})))+jl(jAt(244,230,1.05,jKid({hair:'#1E1A18',hs:'long',top:'#E7B94A',hat:'#C8452F',scarf:'#3E6FA8',face:'o'})))+jEnd,
+ jx_so2:()=>jR(0,0,400,240,'#2B3A63')+jR(0,190,400,50,'#4A3B33')+jP('M110 112 L300 60 L300 180Z','#FFE7A0',' opacity=".35"')
+   +jl(jAt(100,112,1,jR(-30,-12,40,24,JP.grey2,4)+jR(8,-14,6,28,JP.grey,2)))+jl(jAt(300,120,1,jC(0,0,40,'#F08A3E')+jP('M-30 -24 Q0 -44 30 -24 Q0 -34 -30 -24Z','#F6A55E',' opacity=".8"')+jS('M-12 -60 L12 60',JP.gold,4)+jR(-14,-66,6,10,JP.pink,1,' transform="rotate(12 -11 -61)"')))
+   +jl(jAt(250,234,1.25,jAdult({hair:'#D8D4CC',beard:'#E8E4DC',glasses:true,top:'#6E8E4E',pose:'hold'})))+jl(jAt(360,236,1.1,jKid({hair:'#1E1A18',hs:'long',top:'#E7B94A',face:'o'},true),true))+jEnd,
+ jx_so3:()=>jR(0,0,400,240,'#22305A')+jC(200,120,26,'#FFE7A0')+jC(200,120,40,'#FFE7A0',' opacity=".25"')+jS('M200 120 L70 120 M200 120 L330 120',JP.lit,1.6,' stroke-dasharray="3 5" opacity=".6"')
+   +`<ellipse cx="200" cy="124" rx="150" ry="58" fill="none" stroke="${JP.cream}" stroke-width="1.4" stroke-dasharray="4 6" opacity=".5"/>`
+   +jl(jAt(64,124,1,jC(0,0,30,'#F08A3E')+jP('M0 -30 A30 30 0 0 1 0 30Z','#5A3A2A',' opacity=".55"')+jS('M-10 -42 L10 42',JP.gold,3)+jP('M-12 -22 q6 -6 12 0 q-6 6 -12 0Z','#3E8E5E')))
+   +hit('goal','Ísland á appelsínunni',jl(jAt(336,124,1,jC(0,0,30,'#F08A3E')+jP('M0 -30 A30 30 0 0 0 0 30Z','#5A3A2A',' opacity=".55"')+jS('M-10 -42 L10 42',JP.gold,3)+jP('M-12 -22 q6 -6 12 0 q-6 6 -12 0Z','#3E8E5E'))),330,102,18)
+   +jT(64,186,'VETUR',13,JP.cream)+jT(336,186,'SUMAR',13,JP.lit)+jEnd,
+ jx_so4:()=>jR(0,0,400,240,'#22305A')+jP('M0 40 L120 70 L120 170 L0 200Z','#FFE7A0',' opacity=".18"')+jC(10,120,40,'#FFE7A0')
+   +jl(jAt(220,120,1,`<g transform="rotate(-23)">${jC(0,0,80,'#3E8EC8')+jP('M-30 -60 Q-10 -70 10 -56 Q0 -40 -24 -44Z',JP.green3)+jP('M-6 30 Q20 24 30 40 Q18 56 -2 50Z',JP.green3)+jP('M30 -20 Q50 -24 56 -6 Q44 6 30 -4Z',JP.green3)
+     +jP('M0 -80 A80 80 0 0 1 0 80Z','#0E1630',' opacity=".55"')+`<ellipse cx="0" cy="-58" rx="55" ry="8" fill="none" stroke="${JP.cream}" stroke-width="1.6" stroke-dasharray="3 3"/>`+jS('M0 -100 L0 100',JP.gold,2.4)}</g>`))
+   +jC(184,58,4,JP.red)+jT(186,48,'Ísland',10,JP.cream)+jC(205,62,2.6,JP.lit)+jT(232,74,'Grímsey',9,JP.lit,'start')+jC(262,170,4,JP.red)+jT(300,190,'Ástralía',10,JP.cream)
+   +jl(jAt(350,150,.9,jS('M0 0 L0 -26',JP.ink,1.6)+jP('M-14 -24 Q0 -36 14 -24Z',JP.red)+jR(-16,0,32,4,JP.gold,2)+jC(16,-30,6,JP.lit)))+jEnd,
+ jx_so5:()=>jR(0,0,400,240,'#3A4E86')+jR(0,0,400,80,'#2B3A63')+[[40,'21. des.',JP.cream],[90,'mars','#F2C9B6'],[140,'júní',JP.lit]].map(([h,l,c],i)=>`<path d="M${200-60-i*50} 196 Q200 ${196-h*1.4} ${200+60+i*50} 196" fill="none" stroke="${c}" stroke-width="2.4" stroke-dasharray="${i?'5 5':''}"/>`+jT(200,f1(196-h*.7-6),l,11,c)).join('')
+   +jC(200,186,10,'#F2B880')+jl(jP('M0 196 L400 196 V240 H0Z','#E6EDF5'))+jl(jHouse(30,212,60,40,JP.red,{chim:false,win:[[10,10,14,12]],door:false})+jHouse(320,212,60,40,'#3E6FA8',{chim:false,win:[[10,10,14,12]],door:false}))
+   +jl(jAt(150,232,1,jAdult({hair:'#D8D4CC',beard:'#E8E4DC',glasses:true,top:'#6E8E4E',hat:'#2E3A52',pose:'point'})))+jl(jAt(250,232,.95,jKid({hair:'#1E1A18',hs:'long',top:'#E7B94A',hat:'#C8452F',scarf:'#3E6FA8'})))+jEnd,
+ jx_so6:()=>jR(0,0,400,240,'#3B3046')+jR(0,186,400,54,'#5A4636')
+   +jWin(120,26,170,120,{sky:'#1F2B4D',seed:31,view:jHouse(130,146,50,34,'#3E6FA8',{chim:false,win:[[8,8,12,10],[30,8,12,10]],door:false})+jHouse(196,146,44,30,JP.red,{chim:false,win:[[8,8,12,10]],door:false})+jHouse(250,146,40,34,JP.gold,{chim:false,win:[[8,8,12,10]],door:false})})
+   +hit('goal','Ljósaserían í glugganum',jS('M120 36 Q205 56 290 36',JP.ink,1.2)+[0,1,2,3,4,5,6,7,8].map(i=>{const t=i/8,x=f1(120+t*170),y=f1(36+Math.sin(t*Math.PI)*18);return jC(x,y,6,JP.lit,' opacity=".3"')+jC(x,y,3,['#FFD36B','#F08A6E','#F6EFE2'][i%3])}).join(''),205,46,26)
+   +jl(jR(150,160,110,8,JP.wood,2))+[170,205,240].map((x,i)=>jl(jR(x-5,138-i*4,10,22+i*4,JP.cream,2))+jC(x,134-i*4,7,JP.lit,' opacity=".35"')+jP(`M${x} ${126-i*4} q4 6 0 9 q-4 -3 0 -9Z`,JP.lit)).join('')
+   +jl(jAt(70,226,1.25,jAdult({hair:'#D8D4CC',beard:'#E8E4DC',glasses:true,top:'#6E8E4E'})))+jl(jAt(340,228,1.1,jKid({hair:'#1E1A18',hs:'long',top:'#E7B94A',pose:'point'},true),true))+jEnd,
+
+ /* Álfarnir á þrettándanum */
+ jx_th1:()=>jNight(41,{moon:false})+jl(jP('M0 170 Q100 150 200 160 Q300 170 400 154 V240 H0Z',JP.navy3))+jGround(200)+jFire(200,206,1)
+   +jl([30,60,330,360].map((x,i)=>jAt(x,214,.9+(i%2)*.1,jAdult({top:['#5C6E86','#7A5C44','#3E6FA8','#8C3324'][i],hair:'#2A2422',hat:i%2?'#C8452F':null}))).join(''))
+   +hit('goal','Blysið sem pabbi heldur á',jl(jR(292,118,4,40,JP.wood2,1))+jC(294,114,12,JP.lit,' opacity=".35"')+jP('M294 102 q8 8 0 16 q-8 -8 0 -16Z','#F08A3E')+jP('M294 108 q4 4 0 9 q-4 -5 0 -9Z',JP.lit),294,126,22)
+   +jl(jAt(270,224,1.3,jAdult({hair:'#4A3020',beard:'#5A4030',top:'#2E5E4E',hat:'#E7B94A',pose:'torch'})))+jl(jAt(236,228,1.05,jKid({hair:'#E2B35A',hs:'long',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream})))+jEnd,
+ jx_th2:()=>jNight(43,{moon:false})+jl(jP('M220 150 Q300 90 400 110 V240 H200Z',JP.lava2))+jLava(300,150,30,40,JP.lava,4)+jLava(350,140,26,34,JP.lava,6)+jGround(204)+jFire(110,210,.9)
+   +jS('M140 120 Q220 80 300 112',JP.lit,1.4,' stroke-dasharray="2 5" opacity=".7"')+jLant(306,112,.9)
+   +jl(jAt(200,228,1.2,jKid({hair:'#E2B35A',hs:'long',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream,pose:'point'})))+jl(jAt(160,226,1.25,jAdult({hair:'#4A3020',beard:'#5A4030',top:'#2E5E4E',hat:'#E7B94A'})))+jEnd,
+ jx_th3:()=>jNight(45)+jl(jP('M0 150 Q120 120 240 136 Q320 146 400 130 V240 H0Z',JP.lava2))+jLava(40,190,40,60,JP.lava,2)+jLava(300,196,50,70,JP.lava,3)+jl(jP('M0 200 Q200 190 400 204 V240 H0Z','#5E6A5A'))
+   +jP('M110 120 L250 190 L180 214Z','#FFE7A0',' opacity=".25"')
+   +hit('goal','Álfkonan með sleðann',jl(jAt(220,204,1,jElf({c:'#7A5C9E',hat:'#3E8E5E'})+jR(-30,-4,22,3,JP.wood2,1)+jR(-28,-10,6,6,JP.red,1)+jR(-20,-12,8,8,'#3E6FA8',1)+jS('M-8 -3 L-4 -10',JP.ink,.8))),212,194,20)
+   +jl(jAt(100,228,1.25,jAdult({hair:'#4A3020',beard:'#5A4030',top:'#2E5E4E',hat:'#E7B94A',pose:'point'})))+jl(jAt(150,230,1.05,jKid({hair:'#E2B35A',hs:'long',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream,face:'o'})))+jEnd,
+ jx_th4:()=>jNight(47,{aurora:true})+jl(jP('M0 140 Q120 110 240 120 Q320 128 400 110 V240 H0Z',JP.lava2))+jl(jP('M300 120 Q290 80 330 74 Q370 72 372 120Z',JP.lava))+jP('M322 120 L322 98 Q332 90 342 98 L342 120Z','#FFD36B',' opacity=".7"')
+   +[[120,190],[150,178],[180,170],[210,160],[236,150],[262,140],[286,132],[306,126]].map(([x,y],i)=>jLant(x,y,.6+i*.02)).join('')+jGround(206,'#E6EDF5')
+   +jl(jAt(100,214,1.4,jElf({c:'#3E6FA8',hat:'#C8452F'})))+jFire(30,214,.6)
+   +jl(jAt(200,230,1.15,jKid({hair:'#E2B35A',hs:'long',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream,face:'o'})))+jEnd,
+ jx_th5:()=>jNight(49)+jl(jP('M0 150 Q120 120 240 136 Q320 146 400 130 V240 H0Z',JP.lava2))+jl(jP('M220 200 Q200 110 280 100 Q360 96 366 200Z',JP.lava))
+   +jl(jP('M266 200 L266 140 Q284 124 302 140 L302 200Z','#FFD36B'))+jP('M302 200 L302 140 L316 132 L316 196Z','#4A4248')+jC(284,170,40,JP.lit,' opacity=".2"')+jGround(206,'#E6EDF5')
+   +jl(jAt(250,204,1.2,jElf({c:'#7A5C9E',hat:'#3E8E5E'})))+jS('M120 204 q10 -10 22 -12 M132 194 l4 -6',JP.brown2,2)+jC(138,206,3,'#E8EEF6')+jStar4(138,206,7,JP.snow)
+   +jl(jAt(80,230,1.15,jKid({hair:'#E2B35A',hs:'long',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream,pose:'reach'})))+jC(110,188,4,'#B9E0FF')+jStar4(110,188,6,'#E9F6FF')+jEnd,
+ jx_th6:()=>jNight(51,{aurora:true})+jl(jP('M0 150 Q120 126 240 136 Q320 142 400 126 V240 H0Z',JP.lava2))+jl(jP('M240 160 Q230 100 290 96 Q350 94 352 160Z',JP.lava))+jGround(170,'#E6EDF5')
+   +[0,1,2,3,4,5,6,7].map(i=>{const a=i/8*Math.PI*2,x=f1(296+Math.cos(a)*70),y=f1(196+Math.sin(a)*18);return jl(jAt(x,y,1.1,jElf({c:['#3E6FA8','#7A5C9E','#3E8E5E','#C8452F'][i%4],hat:['#C8452F','#3E8E5E','#E7B94A','#3E6FA8'][i%4]})))}).join('')
+   +hit('goal','Pínulitlu sporin í snjónum',jPrints([[120,222],[136,218],[152,222],[168,216],[184,220],[200,214],[216,218]],'#AFC2D8',2.4),168,218,30)
+   +jl(jAt(60,230,1.25,jAdult({hair:'#4A3020',beard:'#5A4030',top:'#2E5E4E',hat:'#E7B94A'})))+jl(jAt(96,232,1.05,jKid({hair:'#E2B35A',hs:'long',top:'#C8452F',hat:'#3E6FA8',scarf:JP.cream,pose:'up'})))+jEnd,
+});
+/* kápur jólasagnanna: mynd úr sögunni með prjónabandi úr lopapeysu efst og neðst */
+Object.assign(SC,{jx_cv_stekkjastaur7:jCover('jx_ss2'),jx_cv_piparkokur7:jCover('jx_pk1'),jx_cv_hreindyr7:jCover('jx_hr2'),jx_cv_skata7:jCover('jx_sk3'),
+ jx_cv_jolapakki9:jCover('jx_pp1'),jx_cv_gryla9:jCover('jx_gr2'),jx_cv_solstodur9:jCover('jx_so5'),jx_cv_threttandi9:jCover('jx_th4')});
+
+/* --- jólasögurnar (v44): flag xmas:true, í desember birtast þær saman undir „Jólasögur“ --- */
+const XT=(prompt,hint,good)=>({task:{type:'tap',prompt,answer:'goal',hint,good}});
+Object.assign(STORIES,{
+ stekkjastaur7:{id:'stekkjastaur7',age:7,group:'p',xmas:true,title:'Stekkjastaur svaf yfir sig',label:'Jólasaga',thumb:'jx_cv_stekkjastaur7',start:'ss1',pages:{
+  ss1:P('Það er ellefti desember, {NAFN}. Þú setur skóinn út í gluggann áður en þú ferð að sofa. Í nótt kemur fyrsti jólasveinninn {til byggða|niður úr fjöllunum, þangað sem fólkið býr}. Hann heitir Stekkjastaur og er með stífa fætur eins og staura. En um miðja nótt vaknar þú við skrýtið hljóð úti í garðinum. Bomm! Og svo: „Æ, æ, æ!“','jx_ss1',
+    [['Kíkja út um gluggann','ss2']],['Hvað heitir fyrsti jólasveinninn sem kemur til byggða?',['Stekkjastaur','Kertasníkir','Stúfur']],'Þú setur skóinn út í gluggann',
+    XT('Ýttu á skóinn í glugganum.','Lestu aftur. Hvar settir þú skóinn?','Rétt! Skórinn bíður í glugganum.')),
+  ss2:P('Úti í snjónum situr jólasveinn með langt, grátt skegg. Hann reynir að standa upp en fæturnir eru svo stífir að hann dettur aftur á rassinn. „Ég svaf yfir mig uppi í fjöllunum,“ stynur hann. „Nú er ég svo seinn að ég næ ekki að setja í alla skóna!“ Pokinn hans liggur í snjónum og litlir pakkar hafa oltið út úr honum.','jx_ss2',
+    [['Hjálpa honum að tína upp pakkana','ss3'],['Sækja sleðann','ss4']],['Af hverju er Stekkjastaur svona seinn?',['Hann svaf yfir sig','Hann villtist í búðinni','Hann var að baka']],'Stekkjastaur dettur í snjónum'),
+  ss3:P('Þú klæðir þig í úlpu og stígvél og hleypur út. Saman tínið þið pakkana upp úr snjónum. Einn pakki er rauður með gylltri slaufu, annar er blár og sá þriðji er pínulítill og grænn. „Þú ert algjör {hjálparhella|sá sem er alltaf til í að hjálpa öðrum},“ segir Stekkjastaur og brosir svo skeggið lyftist.','jx_ss3',
+    [['Bera pokann með honum','ss5']],['Hvernig var slaufan á rauða pakkanum á litinn?',['Gyllt','Silfruð','Svört']],'Þú tínir pakkana upp úr snjónum',
+    XT('Ýttu á litla græna pakkann.','Leitaðu vel á myndinni. Hvaða pakki er minnstur?','Rétt! Þarna er litli græni pakkinn.')),
+  ss4:P('Þú sækir sleðann inn í bílskúr. „Sestu hér,“ segir þú. „Ég skal draga þig.“ Stekkjastaur sest á sleðann með pokann í fanginu. Snjórinn marrar og stjörnurnar blika á himninum. Þið rennið á milli húsanna í hverfinu og jólasveinninn hlær svo mikið að skeggið hristist.','jx_ss4',
+    [['Fara að næsta húsi','ss5'],['Renna niður stóru brekkuna','ss6']],['Hvar sat Stekkjastaur á meðan þú dróst hann?',['Á sleðanum','Á hreindýri','Í bíl']],'Þú dregur Stekkjastaur á sleða'),
+  ss5:P('Hús eftir hús laumið þið litlum gjöfum í skóna í gluggunum. Þegar síðasti skórinn hefur fengið gjöf er komið fram undir morgun. „Takk fyrir hjálpina,“ hvíslar Stekkjastaur og hverfur upp í fjöllin. Þegar þú vaknar liggur pínulítill grænn pakki í skónum þínum. Á miðanum stendur: „Til besta jólasveinahjálparans.“','jx_ss5',
+    null,['Hvað stóð á miðanum í skónum?',['Til besta jólasveinahjálparans','Gleðileg jól','Til mömmu og pabba']],'Allir skórnir fá gjöf',{end:'Gjöfin í skónum'}),
+  ss6:P('Sleðinn rennur hraðar og hraðar niður brekkuna. „Jibbí!“ kallar Stekkjastaur. Pokinn hoppar og litlir pakkar fljúga upp í loftið ... og lenda beint í skónum í gluggunum fyrir neðan! Plomp, plomp, plomp! „Þetta er fljótlegasta jólasveinaferð sögunnar,“ segir Stekkjastaur og skellihlær. Annað kvöld ætlar hann að kenna bróður sínum, Giljagaur, sleðatrixið.','jx_ss6',
+    null,['Hvaða jólasveinn kemur næstur til byggða?',['Giljagaur','Ketkrókur','Leppalúði']],'Allir skórnir fá gjöf',{end:'Á fleygiferð niður brekkuna',...XT('Ýttu á pakkann sem er að lenda í skó.','Leitaðu vel á myndinni. Hvaða pakki er alveg við gluggann?','Rétt! Beint í mark.')}),
+ }},
+ piparkokur7:{id:'piparkokur7',age:7,group:'a',xmas:true,title:'Piparkökukarlinn hennar ömmu',label:'Jólasaga',thumb:'jx_cv_piparkokur7',start:'pk1',pages:{
+  pk1:P('Ída og Jói eru hjá ömmu að baka piparkökur. Eldhúsið ilmar af engifer og kanil. Amma flatar deigið út með {kökukefli|rúllu úr tré sem er notuð til að fletja út deig} og krakkarnir stinga út hjörtu, stjörnur og einn stóran piparkökukarl. Ída gefur honum augu úr rúsínum og Jói teiknar á hann bros með hvítum {glassúr|sætu kremi úr flórsykri sem er notað til að skreyta kökur}.','jx_pk1',
+    [['Setja plötuna inn í ofninn','pk2']],['Úr hverju voru augun á piparkökukarlinum?',['Rúsínum','Hnöppum','Súkkulaði']],'Krakkarnir baka piparkökur hjá ömmu',
+    XT('Ýttu á kökukeflið.','Lestu aftur. Hvað notar amma til að fletja út deigið?','Rétt! Amma flatar deigið út með kökukeflinu.')),
+  pk2:P('Tíu mínútum seinna opnar amma ofninn. Allt í einu sest piparkökukarlinn upp á plötunni! Hann blikkar rúsínuaugunum, hoppar niður á gólfið og hleypur af stað. „Þið náið mér ekki, ég er piparkökukarl!“ syngur hann. Hann skýst fram hjá kisunni og út á gang.','jx_pk2',
+    [['Elta hann fram á gang','pk3'],['Spyrja ömmu hvað eigi að gera','pk4']],['Hvað gerði piparkökukarlinn þegar amma opnaði ofninn?',['Hann settist upp og hljóp af stað','Hann sofnaði','Hann bráðnaði']],'Piparkökukarlinn lifnar við'),
+  pk3:P('Krakkarnir hlaupa fram á gang. Piparkökukarlinn er búinn að fela sig! Þar eru stígvél, húfur og trefill sem hangir á snaga. Jói kíkir undir mottuna og Ída gáir á bak við blómapottinn. Þá sjá þau lítinn, brúnan fót sem stendur upp úr öðru stígvélinu.','jx_pk3',
+    [['Lokka hann út með glassúr','pk5']],['Hvar faldi piparkökukarlinn sig?',['Í stígvéli','Undir rúminu','Í ísskápnum']],'Krakkarnir leita að piparkökukarlinum',
+    XT('Ýttu á stígvélið sem piparkökukarlinn faldi sig í.','Leitaðu vel á myndinni. Hvar stendur lítill brúnn fótur upp úr?','Rétt! Þarna faldi hann sig.')),
+  pk4:P('„Amma, piparkökukarlinn hljóp í burtu!“ hrópar Jói. Amma brosir og tekur fram litla skál. „Það gerist stundum á {aðventunni|vikunum fjórum fyrir jól},“ segir hún og blikkar. „Piparkökukarlar ráða ekki við sig þegar þeir finna lykt af glassúr. En þeir eru líka hræddir um að verða borðaðir.“ Hún réttir Ídu skálina.','jx_pk4',
+    [['Lokka hann fram með glassúr','pk5'],['Lofa að borða hann ekki','pk6']],['Hvað segir amma að piparkökukarlar ráði ekki við?',['Lyktina af glassúr','Hljóðið í ryksugunni','Snjóinn']],'Amma gefur gott ráð'),
+  pk5:P('Ída setur skálina á gólfið. Piparkökukarlinn læðist nær og nær ... og stingur fingrinum í glassúrinn. Hann sleikir hann með bros á vör. „Ef ég má vera með,“ segir hann, „þá skal ég hjálpa ykkur að skreyta hinar kökurnar.“ Og það gerir hann. Hann málar doppur á hjörtun og rendur á stjörnurnar. Þetta verða fallegustu piparkökur sem amma hefur séð.','jx_pk5',
+    null,['Hvað gerði piparkökukarlinn eftir að hann fékk glassúr?',['Hann hjálpaði til við að skreyta kökurnar','Hann hljóp út í snjóinn','Hann fór að sofa']],'Piparkökukarlinn verður vinur krakkanna',{end:'Fallegustu piparkökurnar'}),
+  pk6:P('„Við lofum að borða þig ekki!“ kalla krakkarnir. Piparkökukarlinn gægist varlega fram. „Í alvöru?“ spyr hann. „Í alvöru,“ segir Jói. Þau búa til lítið rúm handa honum í fallegri öskju með bómull. Á aðfangadag fær hann besta staðinn á jólatrénu, hangandi í rauðum borða. Þaðan sér hann allt og syngur jólalög fyrir fjölskylduna.','jx_pk6',
+    null,['Hvar fær piparkökukarlinn að vera á aðfangadag?',['Á jólatrénu','Í ofninum','Í nestisboxinu']],'Piparkökukarlinn verður vinur krakkanna',{end:'Loforðið',...XT('Ýttu á piparkökukarlinn á jólatrénu.','Leitaðu vel á myndinni. Hvað hangir í rauðum borða?','Rétt! Þarna hangir hann og syngur.')}),
+ }},
+ hreindyr7:{id:'hreindyr7',age:7,group:'c',xmas:true,title:'Hreindýrskálfurinn í snjónum',label:'Jólasaga',thumb:'jx_cv_hreindyr7',start:'hr1',pages:{
+  hr1:P('Embla býr á sveitabæ á Austurlandi. Einn kaldan desembermorgun sér hún hóp af hreindýrum á túninu. Þau eru grábrún með ljóst, þykkt hár á hálsinum. Hreindýrin komu til Íslands frá Noregi fyrir meira en tvö hundruð árum. Nú lifa þau villt á Austurlandi. Aftast í hópnum stendur lítill {kálfur|ungt hreindýr}.','jx_hr1',
+    [['Skoða hreindýrin betur','hr2']],['Frá hvaða landi komu hreindýrin til Íslands?',['Noregi','Ástralíu','Spáni']],'Embla sér hreindýr á túninu',
+    XT('Ýttu á litla kálfinn aftast í hópnum.','Lestu aftur. Hvar stendur kálfurinn?','Rétt! Þarna er litli kálfurinn.')),
+  hr2:P('Embla tekur eftir dálitlu skrýtnu. Kálfurinn er með lítil horn og mamma hans er líka með horn! „Pabbi, eru hreindýrakýr líka með horn?“ spyr hún. „Já,“ segir pabbi. „Hreindýrin eru einu hjartardýrin þar sem bæði {kýr|kvenkyns hreindýr} og {tarfar|karlkyns hreindýr} fá horn. Tarfarnir fella hornin snemma vetrar en kýrnar halda sínum fram á vor.“','jx_hr2',
+    [['Spyrja hvað hreindýrin borða','hr3'],['Gá að kálfinum','hr4']],['Hvaða hreindýr eru með horn um jólin?',['Kýrnar','Bara tarfarnir','Ekkert hreindýr']],'Embla lærir um horn hreindýranna'),
+  hr3:P('„Hvað borða hreindýrin þegar allt er á kafi í snjó?“ spyr Embla. Pabbi bendir á hópinn. Hreindýrin krafsa í snjóinn með breiðum {klaufunum|hörðu tánum á fótum hreindýra} þangað til þau ná niður á jörðina. Þar finna þau mosa og {fléttur|litlar lífverur sem vaxa á steinum og jörð og líkjast mosa}. Klaufirnar eru bæði eins og skóflur og eins og snjóþrúgur, svo dýrin sökkvi ekki í snjóinn.','jx_hr3',
+    [['Gá að kálfinum','hr4']],['Hvernig ná hreindýrin í mat undir snjónum?',['Þau krafsa snjóinn burt með klaufunum','Þau bræða snjóinn með andardrættinum','Þau bíða eftir sumrinu']],'Hreindýrin krafsa eftir mat',
+    XT('Ýttu á hreindýrið sem er að krafsa í snjóinn.','Leitaðu vel á myndinni. Hvaða hreindýr er með höfuðið niðri í snjónum?','Rétt! Það er að leita að fléttum undir snjónum.')),
+  hr4:P('Embla sér að kálfurinn hefur orðið {viðskila|orðinn einn og búinn að missa af hópnum} við hópinn. Hann stendur fastur í djúpum {skafli|haug af snjó sem vindurinn hefur safnað saman} við girðinguna og kallar á mömmu sína. Hópurinn er farinn að færa sig upp í hlíðina. „Pabbi, kálfurinn er fastur!“ hvíslar Embla. Pabbi segir að þau megi ekki fara of nálægt, því þá verði hreindýrin hrædd.','jx_hr4',
+    [['Moka snjóinn varlega frá','hr5'],['Bíða og fylgjast með mömmunni','hr6']],['Af hverju mega Embla og pabbi ekki fara of nálægt kálfinum?',['Þá verða hreindýrin hrædd','Hreindýrin bíta','Snjórinn er of heitur']],'Kálfurinn festist í skafli'),
+  hr5:P('Pabbi og Embla taka skóflur og moka varlega rás í gegnum skaflinn, en halda sig langt frá kálfinum. Svo ganga þau aftur heim að húsinu og bíða. Kálfurinn finnur rásina, stekkur upp úr skaflinum og hleypur til mömmu sinnar. Hún nuddar trýninu við hann. Embla brosir. Stundum hjálpar maður dýrunum best með því að gefa þeim pláss.','jx_hr5',
+    null,['Hvað gerði kálfurinn þegar leiðin opnaðist?',['Hann hljóp til mömmu sinnar','Hann fór inn í fjósið','Hann sofnaði í skaflinum']],'Kálfurinn kemst aftur til mömmu sinnar',{end:'Leiðin opnast'}),
+  hr6:P('Embla og pabbi standa grafkyrr og bíða. Þá snýr hreindýrskýrin við. Hún kemur hlaupandi niður hlíðina, krafsar í skaflinn með stóru klaufunum og treður slóð fyrir kálfinn. Kálfurinn brýst út og þau hlaupa saman upp til hinna. „Sástu?“ hvíslar Embla. „Mamman notaði klaufirnar eins og skóflu!“','jx_hr6',
+    null,['Hvernig hjálpaði mamman kálfinum?',['Hún krafsaði slóð með klaufunum','Hún togaði í hann með hornunum','Hún kallaði á pabba Emblu']],'Kálfurinn kemst aftur til mömmu sinnar',{end:'Mamman kemur',...XT('Ýttu á hreindýrskúna sem kemur hlaupandi.','Leitaðu vel á myndinni. Hvaða hreindýr er á hlaupum niður hlíðina?','Rétt! Mamman er komin.')}),
+ }},
+ skata7:{id:'skata7',age:7,group:'a',xmas:true,title:'Ráðgátan um skrýtnu lyktina',label:'Jólasaga',thumb:'jx_cv_skata7',start:'sk1',pages:{
+  sk1:P('Það er {Þorláksmessa|23. desember, dagur heilags Þorláks}, dagurinn fyrir aðfangadag. Tumi vaknar og fitjar upp á nefið. Það er skrýtin lykt í öllu húsinu! Hún er sterk og súr, eins og af gömlum sokkum. Hundurinn Snati liggur undir borði með loppurnar yfir trýninu. „Hér hefur eitthvað dularfullt gerst,“ segir Tumi og setur upp {spæjarahattinn|hatt eins og spæjarar nota, en spæjari er sá sem leysir ráðgátur}.','jx_sk1',
+    [['Leita að upptökum lyktarinnar','sk2']],['Hvaða dagur er í sögunni?',['Þorláksmessa','Gamlárskvöld','Sumardagurinn fyrsti']],'Tumi finnur skrýtna lykt',
+    XT('Ýttu á Snata undir borðinu.','Lestu aftur. Hvar liggur Snati?','Rétt! Snati heldur fyrir trýnið.')),
+  sk2:P('Tumi byrjar í þvottahúsinu. Þar er karfa full af óhreinum sokkum, en lyktin kemur ekki þaðan. Hann kíkir í ruslið. Nei. Hann þefar af Snata. Nei, Snati lyktar bara eins og hundur. „Lyktin er sterkust við eldhúsið,“ segir Tumi. Þá heyrir hann eitthvað bubbla og malla.','jx_sk2',
+    [['Læðast inn í eldhúsið','sk3'],['Spyrja afa sem situr í stofunni','sk4']],['Hvar var lyktin sterkust?',['Við eldhúsið','Í þvottahúsinu','Úti í garði']],'Tumi leitar að upptökum lyktarinnar'),
+  sk3:P('Á eldavélinni stendur stór pottur og gufan stígur upp úr honum. Tumi klifrar upp á stól og kíkir ofan í pottinn. Þar liggur grár, flatur fiskur! Lyktin er svo sterk að Tumi riðar næstum á stólnum. „Úff!“ hrópar hann. Snati vælir og hleypur út úr eldhúsinu.','jx_sk3',
+    [['Kalla á afa','sk4']],['Hvað var í pottinum?',['Flatur, grár fiskur','Súkkulaðisúpa','Gamlir sokkar']],'Tumi finnur pottinn með fiskinum',
+    XT('Ýttu á pottinn sem gufan stígur upp úr.','Lestu aftur. Hvar stendur potturinn?','Rétt! Þaðan kemur lyktin.')),
+  sk4:P('„Ertu að leita að lyktinni?“ spyr afi glottandi. „Þetta er skata. Á Þorláksmessu borða margir Íslendingar {kæsta|fisk sem hefur verið látinn bíða lengi svo hann fær mjög sterkt bragð og lykt} skötu. Sá siður kemur frá Vestfjörðum. Lyktin er hræðileg, en mörgum finnst hún góð á bragðið.“ Tumi trúir honum varla.','jx_sk4',
+    [['Smakka skötuna','sk5'],['Skreyta jólatréð í staðinn','sk6']],['Hvaðan kemur siðurinn að borða skötu á Þorláksmessu?',['Frá Vestfjörðum','Frá Danmörku','Frá tunglinu']],'Afi segir frá skötunni'),
+  sk5:P('Í hádeginu sest öll fjölskyldan við borðið. Á diskunum er skata, kartöflur og {hamsatólg|brædd fita sem er borin fram heit með skötu}. Tumi heldur fyrir nefið og tekur pínulítinn bita. Hann tyggur ... og tyggur. „Þetta er ... sterkt!“ segir hann og drekkur heilt mjólkurglas. Allir klappa. „Þú leystir ráðgátuna og smakkaðir skötu,“ segir afi. „Það gera bara alvöru spæjarar.“','jx_sk5',
+    null,['Hvað gerði Tumi eftir að hann smakkaði skötuna?',['Hann drakk heilt mjólkurglas','Hann fékk sér meiri skötu','Hann söng jólalag']],'Ráðgátan er leyst',{end:'Hugrakki spæjarinn'}),
+  sk6:P('„Ég held að ég skreyti frekar jólatréð,“ segir Tumi. Á mörgum heimilum er jólatréð einmitt skreytt á Þorláksmessu. Tumi hengir kúlur og stjörnur á greinarnar á meðan Snati hjálpar til ... með því að liggja á miðju gólfinu. Efst setur Tumi gyllta stjörnu. En skötulyktin? Hún er ennþá í húsinu. Kannski er hún bara hluti af jólunum.','jx_sk6',
+    null,['Hvað setti Tumi efst á jólatréð?',['Gyllta stjörnu','Jólasveinahúfu','Piparkökukarl']],'Ráðgátan er leyst',{end:'Jólatréð á Þorláksmessu',...XT('Ýttu á gylltu stjörnuna efst á trénu.','Lestu aftur. Hvað setti Tumi efst?','Rétt! Tréð er tilbúið.')}),
+ }},
+ jolapakki9:{id:'jolapakki9',age:9,group:'p',xmas:true,title:'Týndi jólapakkinn',label:'Jólasaga',thumb:'jx_cv_jolapakki9',start:'pp1',pages:{
+  pp1:P('Það er Þorláksmessa, {NAFN}, og þú ert í heimsókn hjá ömmu á Siglufirði. Amma {ber út póst|fer með bréf og pakka heim til fólks} og í dag eru jólapakkarnir svo margir að hún þarf aðstoð. Snjórinn liggur í sköflum á milli litríkra húsanna og fjöllin gnæfa yfir bænum. „Þú heldur á listanum,“ segir amma og réttir þér blað með nöfnum og {heimilisföngum|götuheitum og húsnúmerum sem segja hvar fólk býr}. „Ef við lesum vel, þá villumst við ekki.“','jx_pp1',
+    [['Leggja af stað með póstpokann','pp2']],['Hvað gerir amma í vinnunni?',['Hún ber út póst','Hún rekur bakarí','Hún veiðir fisk']],'Þú ferð að hjálpa ömmu með póstinn',
+    XT('Ýttu á listann með heimilisföngunum.','Lestu aftur. Hvað réttir amma þér?','Rétt! Nú er hægt að leggja af stað.')),
+  pp2:P('Þið farið hús úr húsi. Þú lest nöfnin upphátt og amma leggur pakkana við dyrnar. Allt gengur vel þangað til neðst í pokanum liggur lítill, brúnn pakki. Snjór hefur bleytt miðann og {blekið|liturinn sem er skrifað með} hefur runnið til. Það eina sem er hægt að lesa er „Til G...“ og „...vegur 12“. „Æ, æ,“ segir amma. „Í bænum eru þrjár götur sem enda á -vegur.“','jx_pp2',
+    [['Skoða pakkann betur','pp3'],['Spyrja fólkið í bakaríinu','pp4']],['Af hverju var erfitt að lesa miðann?',['Snjór hafði bleytt hann og blekið runnið til','Hann var skrifaður á ensku','Hundur hafði nagað hann']],'Þið amma finnið pakka með ólæsilegum miða'),
+  pp3:P('Þú snýrð pakkanum varlega í höndunum. Hann er léttur og eitthvað skröltir inni í honum. Á honum er {frímerki|lítill miði sem er límdur á póst til að greiða fyrir sendinguna} með mynd af síldarbát og stimpill frá Kaupmannahöfn. „Síldarbátur,“ hugsar þú upphátt. „Hver hér í bænum hefur áhuga á {síld|litlum fiski sem syndir í stórum torfum}?“ Amma hlær. „Allir, elskan. Siglufjörður var einu sinni mesti síldarbær landsins. Það vita allir í bakaríinu.“','jx_pp3',
+    [['Fara í bakaríið að spyrja','pp4']],['Hvaðan var pakkinn sendur?',['Frá Kaupmannahöfn','Frá Akureyri','Frá Grænlandi']],'Þú finnur vísbendingu á pakkanum',
+    XT('Ýttu á frímerkið með síldarbátnum.','Leitaðu vel á myndinni. Hvar er lítil mynd af bát?','Rétt! Frímerkið gæti verið vísbending.')),
+  pp4:P('Í bakaríinu ilmar allt af nýbökuðu jólabrauði. Sigga bakari rýnir í miðann. „G... og tólf,“ tautar hún. „Á Hólavegi 12 býr Gunna, en hún er í Reykjavík yfir jólin. Á Lindarvegi 12 er bara bílskúr. En á Hlíðarvegi 12 býr hann Gústi gamli, sem var einu sinni {síldarsjómaður|sá sem vann á bát sem veiddi síld}. Hann fær aldrei neinn póst, greyið.“','jx_pp4',
+    [['Fara með pakkann til Gústa','pp5'],['Geyma pakkann á pósthúsinu','pp6']],['Hver býr á Hlíðarvegi 12?',['Gústi, gamall síldarsjómaður','Sigga bakari','Enginn']],'Bakarinn hjálpar til við ráðgátuna'),
+  pp5:P('Þú bankar á dyrnar á Hlíðarvegi 12. Gamall maður með hvítt skegg opnar. „Ert þú Gústi?“ spyrð þú. Hann kinkar kolli og opnar pakkann með skjálfandi höndum. Upp úr honum kemur lítið líkan af síldarbát og bréf. „Þetta er frá Óla, gamla skipsfélaga mínum,“ segir hann og strýkur sér um augun. „Við höfum ekki talað saman í fimmtíu ár.“ Hann býður ykkur inn í kakó og segir síldarsögur langt fram á kvöld.','jx_pp5',
+    null,['Hvað var í pakkanum?',['Líkan af síldarbát og bréf','Peysa og sokkar','Kassi af konfekti']],'Pakkinn kemst til skila',{end:'Kveðja frá Kaupmannahöfn',...XT('Ýttu á líkanið af síldarbátnum.','Lestu aftur. Hvað kom upp úr pakkanum?','Rétt! Gjöf frá gömlum vini.')}),
+  pp6:P('Þið amma farið með pakkann á pósthúsið og hengið upp miða í glugganum: „Pakki fyrir G... á ...vegi 12“. Rétt fyrir lokun kemur gamall maður inn úr {hríðinni|vonda veðrinu með snjókomu og vindi}. „Ég heiti Gústi og bý á Hlíðarvegi 12,“ segir hann. „Ég átti von á sendingu frá gömlum vini.“ Þú berð stafina í nafninu og heimilisfanginu saman við miðann. Allt passar! Gústi brosir svo breitt að snjórinn í skegginu bráðnar næstum.','jx_pp6',
+    null,['Hvernig vissir þú að pakkinn var til Gústa?',['Nafnið og heimilisfangið pössuðu við miðann','Gústi var með jólasveinahúfu','Pakkinn hringdi']],'Pakkinn kemst til skila',{end:'Gesturinn á pósthúsinu'}),
+ }},
+ gryla9:{id:'gryla9',age:9,group:'a',xmas:true,title:'Potturinn hennar Grýlu',label:'Jólasaga',thumb:'jx_cv_gryla9',start:'gr1',pages:{
+  gr1:P('Hekla og Bjartur eru á gönguskíðum við Dimmuborgir í Mývatnssveit. Hraunið rís upp í skrýtnum turnum og bogum sem eru öll hulin snjó. Allt í einu heyra þau dynk, og svo annan. Á milli {hraundranganna|háu, mjóu klettanna úr storknuðu hrauni} rúllar risastór, svartur pottur! Hann er svo stór að tíu krakkar kæmust ofan í hann. Á eftir honum heyrist dimm og reiðileg rödd: „Hver tók pottinn minn?“','jx_gr1',
+    [['Fela sig á bak við hraundrang','gr2']],['Hvar voru Hekla og Bjartur?',['Við Dimmuborgir í Mývatnssveit','Á Snæfellsnesi','Í miðbæ Reykjavíkur']],'Risastór pottur rúllar fram hjá krökkunum',
+    XT('Ýttu á risastóra pottinn.','Leitaðu vel á myndinni. Hvað rúllar á milli klettanna?','Rétt! Þetta er enginn venjulegur pottur.')),
+  gr2:P('Út úr hrauninu kemur {tröllkona|kvenkyns tröll}. Hún er hærri en hús, með nef eins og kartöflu og hár eins og {sinuflóka|flækju af gömlu, visnuðu grasi}. Þetta er Grýla, mamma jólasveinanna þrettán! Á eftir henni skokkar risastór, svartur köttur. „Jólakötturinn!“ hvíslar Bjartur. „Sagt er að hann éti þá sem fá engin ný föt fyrir jólin.“ Hekla lítur niður á nýju vettlingana sína. Sem betur fer.','jx_gr2',
+    [['Bjóðast til að hjálpa Grýlu','gr3'],['Elta pottinn niður brekkuna','gr4']],['Hver er Grýla í íslenskum þjóðsögum?',['Mamma jólasveinanna','Amma jólakattarins','Drottning álfanna']],'Grýla og jólakötturinn birtast'),
+  gr3:P('Hekla stígur fram, þó að hnén skjálfi. „Við getum hjálpað þér að finna pottinn,“ segir hún. Grýla hnusar og rýnir í hana. „Hmm. Þú lítur ekki út fyrir að vera óþekk,“ {urrar|segir með djúpri og reiðilegri röddu} hún. „Gott og vel. {Leppalúði|maðurinn hennar Grýlu í þjóðsögunum} hnerraði svo hátt að potturinn valt af stað niður hlíðina. Ef hann finnst ekki fyrir jól fá jólasveinarnir engan graut!“','jx_gr3',
+    [['Rekja slóðina eftir pottinn','gr5'],['Kalla á jólasveinana','gr6']],['Af hverju valt potturinn af stað?',['Leppalúði hnerraði svo hátt','Jólakötturinn ýtti honum','Það kom jarðskjálfti']],'Grýla segir frá pottinum'),
+  gr4:P('Bjartur rennir sér af stað á eftir pottinum. Slóðin er breið og djúp í snjónum, eins og eftir vörubíl. Hann fer hraðar og hraðar fram hjá {kræklóttu|snúnu og bognu} birki og hraundröngum. Neðst í brekkunni stöðvast potturinn á bakka Mývatns. Ísinn brakar ... og potturinn byrjar að renna hægt út á vatnið. Bjartur stoppar á bakkanum. Hann veit að það er hættulegt að fara út á ísinn.','jx_gr4',
+    [['Kasta treflinum út að pottinum','gr7'],['Hrópa á hjálp','gr6']],['Af hverju fór Bjartur ekki út á ísinn?',['Hann vissi að það væri hættulegt','Hann var of þreyttur','Hann var hræddur við köttinn']],'Potturinn rennur út á ísinn',
+    XT('Ýttu á pottinn sem rennur út á ísinn.','Leitaðu vel á myndinni. Hvað er komið út á vatnið?','Rétt! Nú þarf að hugsa hratt.')),
+  gr5:P('Krakkarnir rekja slóðina í snjónum með Grýlu á hælunum. Hekla les í förin eins og spæjari: hér stöðvaðist potturinn, hér hoppaði hann yfir stein. Loks finna þau hann fastan á milli tveggja hraundranga. Grýla lyftir honum eins og fjöður og skellihlær svo snjórinn hrynur af klettunum. Um kvöldið fá krakkarnir að smakka grautinn hennar. Hann er grænn á litinn, en furðulega góður.','jx_gr5',
+    null,['Hvar fannst potturinn?',['Fastur á milli tveggja hraundranga','Á botni Mývatns','Í hellinum hjá Leppalúða']],'Potturinn finnst',{end:'Grautur handa þrettán'}),
+  gr6:P('Hekla og Bjartur kalla á jólasveinana eins hátt og þau geta. Út úr hrauninu streyma þeir, einn af öðrum: Stekkjastaur stirður á fótunum, Stúfur pínulítill og Gáttaþefur með stóra nefið upp í loftið. Gáttaþefur hnusar út í loftið og vísar veginn að pottinum á augabragði. Þrettán jólasveinar draga hann heim upp brekkuna og syngja svo hátt að hrafnarnir fljúga upp. Grýla verður svo glöð að hún lofar að vera góð við öll börn þessi jól. Líka þau óþekku.','jx_gr6',
+    null,['Hvaða jólasveinn vísaði veginn að pottinum?',['Gáttaþefur','Kertasníkir','Bjúgnakrækir']],'Potturinn finnst',{end:'Allir þrettán'}),
+  gr7:P('Bjartur stendur á bakkanum og kastar treflinum sínum. Hann krækist utan um haldið á pottinum! Bjartur togar, en potturinn er þungur. Þá stekkur jólakötturinn fram, bítur í trefilinn og togar með honum. Saman draga þeir pottinn upp á bakkann. Grýla kemur másandi. „Kötturinn hjálpar aldrei neinum,“ segir hún hissa. Bjartur klappar kettinum. Kannski vildi hann bara þakka fyrir sig, því Bjartur var í nýrri peysu.','jx_gr7',
+    null,['Hver hjálpaði Bjarti að draga pottinn í land?',['Jólakötturinn','Leppalúði','Hekla']],'Potturinn finnst',{end:'Hjálp úr óvæntri átt',...XT('Ýttu á jólaköttinn sem togar í trefilinn.','Leitaðu vel á myndinni. Hver hjálpar Bjarti?','Rétt! Óvæntur hjálparköttur.')}),
+ }},
+ solstodur9:{id:'solstodur9',age:9,group:'c',xmas:true,title:'Dimmasti dagur ársins',label:'Jólasaga',thumb:'jx_cv_solstodur9',start:'so1',pages:{
+  so1:P('Það er tuttugasti og fyrsti desember. Ísold vaknar í myrkri, borðar morgunmat í myrkri og fer í skólann í myrkri. „Af hverju er alltaf svona dimmt í desember?“ spyr hún afa þegar hann sækir hana. Afi brosir. „Í dag eru {vetrarsólstöður|dagurinn þegar sólin er styst á lofti á öllu árinu}, stysti dagur ársins. Í Reykjavík er sólin bara á lofti í rúmlega fjóra tíma í dag.“','jx_so1',
+    [['Spyrja afa af hverju','so2']],['Hve lengi er sólin á lofti í Reykjavík á vetrarsólstöðum?',['Rúmlega fjóra tíma','Tólf tíma','Allan sólarhringinn']],'Ísold vaknar í myrkri á vetrarsólstöðum',
+    XT('Ýttu á sólina sem gægist upp fyrir fjöllin.','Leitaðu vel á myndinni. Sólin er mjög lágt á himninum.','Rétt! Hún fer ekki hátt í dag.')),
+  so2:P('Afi tekur appelsínu og vasaljós upp úr töskunni. „Appelsínan er jörðin og vasaljósið er sólin,“ segir hann og stingur blýanti í gegnum appelsínuna. „Jörðin snýst um {möndul|ímyndaða línu sem jörðin snýst í kringum}, eins og þennan blýant. En möndullinn er ekki beinn. Hann hallar um rúmlega tuttugu og þrjár {gráður|mælieining fyrir horn}.“ Hann hallar appelsínunni frá ljósinu. „Á veturna hallar norðurhluti jarðar frá sólinni. Þá ná geislarnir síður til okkar.“','jx_so2',
+    [['Prófa sjálf með appelsínunni','so3'],['Spyrja hvort það sé dimmt alls staðar','so4']],['Hvað átti vasaljósið að tákna í tilrauninni hans afa?',['Sólina','Tunglið','Jörðina']],'Afi sýnir tilraun með appelsínu'),
+  so3:P('Ísold færir appelsínuna hægt í hring í kringum vasaljósið. Hún passar að blýanturinn halli alltaf í sömu átt. Þegar norðurhlutinn hallar frá ljósinu fær Ísland bara smá {skímu|daufa birtu}. En hinum megin við vasaljósið hallar norðurhlutinn að ljósinu og Ísland baðar sig í birtu. „Sumar!“ hrópar Ísold. „Einmitt,“ segir afi. „Þess vegna er bjart nánast allan sólarhringinn hjá okkur í júní.“','jx_so3',
+    [['Spyrja hvort það sé dimmt alls staðar','so4']],['Hvað gerist á Íslandi þegar norðurhluti jarðar hallar að sólinni?',['Það kemur sumar','Það kemur vetur','Jörðin hættir að snúast']],'Ísold prófar tilraunina sjálf',
+    XT('Ýttu á Ísland á appelsínunni sem hallar að ljósinu.','Leitaðu vel á myndinni. Afi teiknaði Ísland ofarlega á appelsínuna.','Rétt! Þarna erum við á sumrin.')),
+  so4:P('„Er dimmt alls staðar á jörðinni núna?“ spyr Ísold. „Nei,“ segir afi. „Í Ástralíu er hásumar og þar borða margir jólamatinn á ströndinni! En á norðurpólnum kemur sólin ekki upp mánuðum saman. {Heimskautsbaugurinn|ímynduð lína norðarlega á jörðinni, en norðan við hana kemur sólin ekki upp á dimmasta degi ársins} liggur um Grímsey. Þar sést sólin bara rétt við {sjóndeildarhringinn|línuna þar sem himinn og jörð eða haf virðast mætast} í dag, ef hún sést þá yfirleitt.“','jx_so4',
+    [['Spyrja hvað gerist á morgun','so5'],['Kveikja á kertum og ljósum','so6']],['Hvaða árstíð er í Ástralíu þegar það er vetur á Íslandi?',['Sumar','Líka vetur','Haust']],'Afi segir frá öðrum stöðum á jörðinni'),
+  so5:P('„En hvað gerist á morgun?“ spyr Ísold. „Þá fer daginn að lengja,“ segir afi. „Fyrst bara um nokkrar sekúndur á dag, svo hraðar og hraðar, alveg fram á sumarsólstöður í júní.“ Hann segir henni að fyrir löngu hafi norrænt fólk haldið veislu um þetta leyti, til að fagna því að birtan kæmi aftur. „Kannski er það ein ástæðan fyrir því að við höldum jól í svartasta {skammdeginu|dimmasta tíma ársins þegar dagarnir eru stystir},“ segir afi.','jx_so5',
+    null,['Hvað gerist með dagana eftir vetrarsólstöður?',['Þeir lengjast smám saman','Þeir styttast enn meira','Þeir haldast alveg eins']],'Ísold lærir að birtan kemur aftur',{end:'Sólin snýr við'}),
+  so6:P('Ísold og afi slökkva öll ljós í íbúðinni. Svo kveikja þau á einu kerti, svo öðru og loks á ljósaseríunni í glugganum. Myrkrið verður hlýtt og notalegt. „Þess vegna setjum við upp svona mikið af ljósum í desember,“ segir afi. „Ljósin lýsa upp {skammdegið|dimmasta tíma ársins þegar dagarnir eru stystir}.“ Úti sér Ísold að það loga ljós í næstum hverjum glugga í götunni. Það er eins og bærinn sé að senda sólinni skilaboð: Komdu aftur!','jx_so6',
+    null,['Af hverju setjum við upp mikið af ljósum í desember?',['Til að lýsa upp skammdegið','Til að hræða jólaköttinn','Af því að sólin er of sterk']],'Ísold lærir að birtan kemur aftur',{end:'Ljós í myrkrinu',...XT('Ýttu á ljósaseríuna í glugganum.','Lestu aftur. Á hverju kveiktu þau síðast?','Rétt! Nú lýsir glugginn út í myrkrið.')}),
+ }},
+ threttandi9:{id:'threttandi9',age:9,group:'a',xmas:true,title:'Álfarnir á þrettándanum',label:'Jólasaga',thumb:'jx_cv_threttandi9',start:'th1',pages:{
+  th1:P('Það er sjötti janúar, {þrettándinn|6. janúar, þrettándi dagur jóla}, síðasti dagur jólanna. Sunna stendur við stóra brennu með pabba sínum. Eldurinn snarkar og neistarnir fljúga upp í dimman himininn. Fólk syngur og logar á blysum allt í kring. „Í kvöld fer síðasti jólasveinninn aftur til fjalla,“ segir pabbi. „Og sagt er að álfarnir {flytji búferlum|flytji með allt sitt á nýjan stað} á þrettándanótt.“','jx_th1',
+    [['Horfa á neistana','th2']],['Hvaða dagur er þrettándinn?',['6. janúar','24. desember','1. janúar']],'Sunna fer á þrettándabrennu',
+    XT('Ýttu á blysið sem pabbi heldur á.','Leitaðu vel á myndinni. Hvað logar í hendinni á pabba?','Rétt! Blysið lýsir upp kvöldið.')),
+  th2:P('Sunna horfir á neistana og tekur eftir því að einn þeirra flýgur ekki upp, heldur til hliðar. Hann svífur lágt yfir snjónum í átt að hrauninu fyrir ofan bæinn. Þetta er ekki neisti, heldur pínulítil lukt! Hún vaggar til og frá eins og einhver haldi á henni. „Pabbi,“ hvíslar Sunna, „sérðu ljósið?“ En pabbi sér ekkert nema eldinn.','jx_th2',
+    [['Biðja pabba að koma með upp í hraun','th3'],['Fylgjast með ljósinu frá brennunni','th4']],['Hvert fór litla ljósið?',['Í átt að hrauninu','Upp í himininn','Ofan í brennuna']],'Sunna sér dularfullt ljós'),
+  th3:P('Pabbi tekur vasaljós og þau ganga upp stíginn að hrauninu. Snjórinn marrar og hljóðið frá brennunni dofnar. Á milli mosavaxinna steina sér Sunna loksins hvaðan ljósið kemur. Pínulítil kona, ekki stærri en mjólkurferna, dregur sleða með húsgögnum. Pabbi virðist ekki sjá hana. „Ég týndi lyklinum að nýja steininum okkar,“ segir hún {mæðulega|þreytulega og áhyggjufull}. „Ef ég finn hann ekki fyrir miðnætti, eigum við hvergi heima.“','jx_th3',
+    [['Leita að lyklinum í snjónum','th5']],['Hvað var álfkonan stór?',['Ekki stærri en mjólkurferna','Jafn stór og pabbi','Stærri en hús']],'Sunna hittir álfkonu',
+    XT('Ýttu á álfkonuna með sleðann.','Leitaðu vel á myndinni. Hún er mjög lítil.','Rétt! Þarna er hún.')),
+  th4:P('Sunna stendur kyrr við brennuna og fylgist með ljósinu. Það stoppar við stóran stein í hrauninu. Svo birtast fleiri ljós: tíu, tuttugu, heil röð af örsmáum luktum sem {liðast|hreyfast mjúklega fram í bugðum} á milli steinanna eins og glitrandi slanga. Allar stefna þær að steininum. Ein luktin snýr við og kemur alla leið niður að brennunni. Þá sér Sunna að agnarlítill álfastrákur heldur á henni. „Viltu koma á ballið?“ spyr hann.','jx_th4',
+    [['Þiggja boðið og taka pabba með','th6']],['Hvert stefndu öll litlu ljósin?',['Að stórum steini í hrauninu','Niður að sjónum','Inn í kirkjuna']],'Sunna sér röð af álfaluktum'),
+  th5:P('Sunna lýsir með vasaljósinu á milli steinanna. Undir litlum kvisti glitrar eitthvað. Það er pínulítill lykill úr silfri, ekki stærri en hrísgrjón! Álfkonan stingur honum í rifu á steininum og steinninn opnast eins og hurð. Fyrir innan er hlýtt og ljós í hverju horni. Að skilnaði gefur hún Sunnu glitrandi stein. „Ef þú heldur á honum á næstu jólum,“ segir hún, „þá sérðu okkur aftur.“','jx_th5',
+    null,['Hvernig opnaðist nýja heimili álfanna?',['Steinninn opnaðist eins og hurð þegar lykillinn fór í rifuna','Þau grófu holu í snjóinn','Pabbi braut steininn']],'Sunna kveður jólin með álfunum',{end:'Lykillinn í snjónum'}),
+  th6:P('Sunna tekur í höndina á pabba og saman elta þau álfastrákinn upp í hraunið. Við stóra steininn loga hundrað luktir. Álfarnir dansa í hring og syngja gamalt lag um að nú séu jólin á förum. Sunna dansar með, varlega svo hún stígi ekki á neinn. Á miðnætti blikka öll ljósin þrisvar og hverfa. Eftir standa pabbi og Sunna, og pínulítil spor í snjónum sem liggja alla leið upp að steininum.','jx_th6',
+    null,['Hvað gerðist á miðnætti?',['Ljósin blikkuðu þrisvar og hurfu','Brennan slokknaði','Það fór að rigna']],'Sunna kveður jólin með álfunum',{end:'Álfaballið',...XT('Ýttu á pínulitlu sporin í snjónum.','Lestu aftur. Hvað var eftir í snjónum?','Rétt! Álfarnir voru í alvöru þarna.')}),
+ }},
+});
+
 
 for(const st of Object.values(STORIES)){
   st.group=st.group||'a';st.age=st.age||7;
@@ -8007,10 +8603,10 @@ function renderHome(){
   $('readChips').innerHTML=[1,2].map(n=>`<button class="chip" type="button" role="radio" aria-checked="${readsOf(PR)===n}" data-reads="${n}">${n===1?'1 sinni':'2 sinnum'}</button>`).join('');
   setMin(selMin);
   const all=Object.values(STORIES);
-  const grp=g=>g==='h'?[]:all.filter(s=>s.age===PR.age&&s.group===g);
+  const grp=g=>g==='h'?[]:all.filter(s=>s.age===PR.age&&dispG(s)===g);
   $('headM').textContent=`Sögur sem ${nm(S.profiles.p9)} skrifaði`;
-  for(const [g,c,hd] of [['p','cardsP','headP'],['h','cardsH','headH'],['a','cardsA','headA'],['b','cardsB','groupB'],['c','cardsC','headC'],['m','cardsM','headM']]){const L=grp(g);$(c).innerHTML=L.map(card).join('');$(c).hidden=!L.length;$(hd).hidden=!L.length}renderGameTiles();
-  const firstHead=['headP','headH','headA','groupB','headC','headM'].find(x=>!$(x).hidden);['headP','headH','headA','groupB','headC','headM'].forEach(x=>$(x).classList.toggle('first',x===firstHead));
+  for(const [g,c,hd] of [['k','cardsK','headK'],['p','cardsP','headP'],['h','cardsH','headH'],['a','cardsA','headA'],['b','cardsB','groupB'],['c','cardsC','headC'],['m','cardsM','headM']]){const L=grp(g);$(c).innerHTML=L.map(card).join('');$(c).hidden=!L.length;$(hd).hidden=!L.length}renderGameTiles();
+  const firstHead=['headK','headP','headH','headA','groupB','headC','headM'].find(x=>!$(x).hidden);['headK','headP','headH','headA','groupB','headC','headM'].forEach(x=>$(x).classList.toggle('first',x===firstHead));
   const jo=jumpOpen(PR);$('jumpBox').hidden=!jo;$('cardsJ').innerHTML=jo?jumpStories().map(card).join(''):'';renderLib();renderLibAlt();
   if(jo&&!PR.jumpSeen&&PR.settings.jump!=='on'){PR.jumpSeen=true;save();setTimeout(()=>toast('Nýjar sögur opnuðust!','Þú lest svo vel að nú máttu prófa sögur fyrir 9–10 ára.',{kind:'done',ms:9000}),400)}
   $('shelf').innerHTML=shelfHTML(PR);
@@ -8488,7 +9084,7 @@ function readerStats(p){
   return {wpm,acc,n:stats.length,nq:lq.length}}
 function jumpOpen(p){if(p.age!==7)return false;const m=p.settings.jump||'auto';if(m==='on')return true;if(m==='off')return false;
   const s=readerStats(p);return s.n>=4&&s.nq>=4&&s.wpm>=70&&s.acc>=.8}
-function jumpStories(){return Object.values(STORIES).filter(s=>s.age===9&&['a','b','c'].includes(s.group)).map(s=>{const pg=Object.values(s.pages);return {s,avg:pg.reduce((a,x)=>a+wc(x.text),0)/pg.length}}).sort((a,b)=>a.avg-b.avg).slice(0,3).map(x=>x.s)}
+function jumpStories(){return Object.values(STORIES).filter(s=>s.age===9&&!s.xmas&&['a','b','c'].includes(s.group)).map(s=>{const pg=Object.values(s.pages);return {s,avg:pg.reduce((a,x)=>a+wc(x.text),0)/pg.length}}).sort((a,b)=>a.avg-b.avg).slice(0,3).map(x=>x.s)}
 
 /* ---------- Upptökur ---------- */
 const INFRAME=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -8817,7 +9413,10 @@ $('pSet').addEventListener('click',e=>{const n=e.target.closest('.pnav [data-pan
 
 /* ---------- Bókasafnið (B) ---------- */
 let CAT='all';
-const LIBG=[['p','cardsP','headP'],['h','cardsH','headH'],['a','cardsA','headA'],['b','cardsB','groupB'],['c','cardsC','headC'],['m','cardsM','headM']];
+/* jólasögur: frá 15. nóvember til þrettándans birtast þær saman undir „Jólasögur“, annars í sínum flokkum */
+function xmasSeason(d=new Date()){const m=d.getMonth(),day=d.getDate();return m===11||(m===10&&day>=15)||(m===0&&day<=6)}
+function dispG(s){return s.xmas&&xmasSeason()?'k':s.group}
+const LIBG=[['k','cardsK','headK'],['p','cardsP','headP'],['h','cardsH','headH'],['a','cardsA','headA'],['b','cardsB','groupB'],['c','cardsC','headC'],['m','cardsM','headM']];
 function featStory(){const s=featStory0();return s&&isLocked(s.id)?null:s}
 function featStory0(){
   const bk=Object.values(STORIES).find(s=>s.age===PR.age&&s.book&&s.group!=='h'&&((PR.books||{})[s.id]||0)>0&&(PR.books||{})[s.id]<s.len);
@@ -8828,7 +9427,7 @@ function featStory0(){
 function renderLib(){
   const vis=LIBG.filter(([g,c])=>$(c).children.length>0);
   if(CAT!=='all'&&!vis.some(([g])=>g===CAT))CAT='all';
-  $('catSeg').innerHTML=[['all','Allar']].concat(vis.map(([g,c,h])=>[g,({p:'Þú ert hetjan',h:'Bækur heima',a:'Ævintýri',b:'Íþróttir',c:'Náttúra',m:'Sögusmiðjan'})[g]||$(h).textContent])).map(([g,l])=>`<button type="button" role="tab" data-cat="${g}" aria-selected="${CAT===g}">${esc(l)}</button>`).join('');
+  $('catSeg').innerHTML=[['all','Allar']].concat(vis.map(([g,c,h])=>[g,({k:'Jólasögur',p:'Þú ert hetjan',h:'Bækur heima',a:'Ævintýri',b:'Íþróttir',c:'Náttúra',m:'Sögusmiðjan'})[g]||$(h).textContent])).map(([g,l])=>`<button type="button" role="tab" data-cat="${g}" aria-selected="${CAT===g}">${esc(l)}</button>`).join('');
   $('catSeg').hidden=vis.length<2;
   for(const [g,c,h] of vis){const on=CAT==='all'||CAT===g;$(c).hidden=!on;$(h).hidden=!on}
   $('jumpBox').hidden=CAT!=='all'||!jumpOpen(PR);
@@ -8850,6 +9449,7 @@ $('cardsH').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)
 $('cardsJ').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
 $('cardsP').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
 $('cardsC').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
+$('cardsK').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
 $('recBtn').addEventListener('click',()=>{if(REC.mr)recStop();else recStart()});
 $('writeText').addEventListener('focus',()=>{markRead()});
 $('writeText').addEventListener('input',()=>{const n=writeWords($('writeText').value);$('writeCount').textContent=n?`${n} orð`:''});
@@ -9023,7 +9623,7 @@ góð·hjart heil·brigð hrí·fu·skaft hús·rá·ðend hús·vegg lang·stæ
 næ·tur·skúf ofn·op sam·stund stein·efn svefn·eit tin·nu·stein trjá·grein tö·fra·svefn ul·lar·á·breið upp·ur ör·skots·stund
 þak·skíf þrek·vax spjóts·odd
 `);
-const SYLB=['|ljós','at|vinn','af|greiðsl','aska|sleik','beina|grind','bíla|stæð','bý|flug','eld|jötn','fimleika|stjarn','fjólu|blá','fjöl|skyld','fótbolta|skól',
+const SYLB=['jólasveina|hjálp','mjólkur|glas','stekkja|staur','við|skil','baksturs|keppn','jóla|bak','piparköku|karl','hreindýrs|kálf','|kálf','skóla|dag','bóka|safn','sjó|ræningj','|kepp','|ferð','at|vinn','af|greiðsl','aska|sleik','beina|grind','bíla|stæð','bý|flug','eld|jötn','fimleika|stjarn','fjólu|blá','fjöl|skyld','fótbolta|skól',
  'fót|spor','fugla|skít','gang|stétt','geim|skip','geim|stöð','gjósku|strók','gler|aug','gull|skegg','göngu|skíð','hafra|graut','heið|skír','horn|strönd',
  'hurða|skell','ís|skáp','í|þrótt','kerta|sník','liðs|treyj','land|spend','lang|af','lang|amm','laufa|brauð','ljós|blá','lof|orð','marka|skor','manns|treyj',
  'meistara|flokk','ná|grann','ljósa|spá','ný|sleg','ó|sköp','pálma|tré','pálma|trj','pítsu|sneið','potta|skef','reiki|stjarn','renn|blaut','renni|braut',
@@ -9054,6 +9654,20 @@ function sylSplit(w){const L=w.toLowerCase();
   const cuts=[];let n=0;
   chunks.forEach(([a,b],i)=>{const r=sylRule(L.slice(a,b));if(!r.n)return;if(i&&n)cuts.push(a);n+=r.n;r.cuts.forEach(c=>cuts.push(a+c))});
   if(n<2)return null;const parts=[];s=0;[...new Set(cuts)].sort((a,b)=>a-b).forEach(c=>{if(c>s){parts.push(w.slice(s,c));s=c}});parts.push(w.slice(s));return parts}
+function ttlCuts(w){const L=w.toLowerCase(),c=new Set();
+  for(const pt of SYLB){const plain=pt.replace(/\|/g,''),i=L.indexOf(plain);if(i<0)continue;let o=i;pt.split('|').slice(0,-1).forEach(seg=>{o+=seg.length;c.add(o)})}
+  let cuts=[...c].filter(x=>x>=4&&L.length-x>=4);
+  if(!cuts.length){const p=sylSplit(w)||[];let o=0;cuts=p.slice(0,-1).map(x=>o+=x.length).filter(x=>x>=4&&L.length-x>=4)}
+  return cuts.sort((a,b)=>a-b)}
+function ttlHyph(t){return String(t).replace(/[A-Za-zÁÉÍÓÚÝÞÆÖÐáéíóúýþæöð]{11,}/g,w=>{let o='',s=0;ttlCuts(w).forEach(c=>{o+=w.slice(s,c)+'&shy;';s=c});return o+w.slice(s)})}
+/* titill á kápu sem flæðir út fyrir: fyrst bandstrik við skil, svo minnkar letrið aðeins */
+function fitTitles(root){requestAnimationFrame(()=>{(root||document).querySelectorAll('.btb>b').forEach(el=>{
+  if(el.dataset.ft==null){if(!/[A-Za-zÁÉÍÓÚÝÞÆÖÐáéíóúýþæöð]{11,}/.test(el.textContent))return;el.dataset.ft=el.innerHTML}
+  if(!el.offsetParent)return;
+  el.innerHTML=el.dataset.ft;el.style.fontSize='';el.classList.remove('tfit','tbrk');
+  if(el.scrollWidth<=el.clientWidth+1)return;
+  el.innerHTML=ttlHyph(el.dataset.ft);el.classList.add('tfit');
+  let f=parseFloat(getComputedStyle(el).fontSize),i=0;while(el.scrollWidth>el.clientWidth+1&&i++<6){f*=.92;el.style.fontSize=f.toFixed(1)+'px'}if(el.scrollWidth>el.clientWidth+1)el.classList.add('tbrk')})})}
 function sylWrap(html){return html.replace(/(<button[^>]*>.*?<\/button>)|([A-Za-zÁÉÍÓÚÝÞÆÖÐáéíóúýþæöð]{7,})([.,!?;:“”"»)]*)/g,(m,btn,w,pu)=>{if(btn)return btn;pu=pu||'';const p=sylSplit(w);if(!p||(p.length<3&&w.length<9))return w+pu;const b=`<button type="button" class="syl" data-s="${p.join('·')}">${w}</button>`;return pu?`<span class="nw">${b}${pu}</span>`:b})}
 
 /* ---------- Letur og lesstika ---------- */
@@ -9591,6 +10205,7 @@ const FAQ=[
  ['Barnið gleymdi að skrá heimalestur. Hvað geri ég?','Undir Ég las bók heima er hægt að velja í dag, í gær eða í fyrradag. Lengra aftur í tímann skráir þú lesturinn á mælaborðinu undir Skrá heimalestur.'],
  ['Virkar appið án nettengingar?','Já. Þegar appið hefur verið opnað einu sinni virkar það líka án nets og samstillist þegar tenging kemst aftur á.'],
  ['Þarf að ýta á upptöku á hverri síðu?','Nei. Þegar barnið ýtir á „Lesa upphátt og taka upp“ heldur upptakan áfram á meðan það flettir, þangað til það ýtir á „Stoppa upptöku“ eða sagan klárast. Hver síða vistast sem sér upptaka svo auðvelt er að hlusta á einstakar síður.'],
+ ['Get ég slökkt á hreyfingunum í appinu?','Já. Appið fylgir stillingu tækisins. Ef kveikt er á „Minnka hreyfingu“ (iPad og iPhone: Stillingar → Aðgengi → Hreyfing) eða „Fjarlægja hreyfimyndir“ (Android: Stillingar → Aðgengi) birtist allt strax, án hreyfinga.'],
  ['Hvert fara upptökurnar af lestrinum?','Þær eru eingöngu geymdar á tækinu og fara aldrei í skýið. Ef þú vilt geyma þær er best að vista afrit.'],
  ['Barnið sér ekki nýjustu útgáfuna af appinu.','Lokaðu appinu alveg og opnaðu það aftur. Ef það dugar ekki skaltu endurhlaða síðuna einu sinni.'],
 ];
@@ -9692,11 +10307,11 @@ setInterval(()=>{if($('welcome').hidden||document.hidden)return;const t=$('wlTag
 let MAPBACK=false;
 /* ---------- Útlit bókasafnsins: B (sjálfgefið), D opin bók, E hringekja, F bókaskápurinn ---------- */
 const LIBSTYLES=[['B','Kápur og flipar'],['D','Opin bók'],['E','Hringekja'],['F','Bókaskápurinn']];
-const LIBLBL={p:'Þú ert hetjan',a:'Ævintýri',b:'Íþróttastjörnur',c:'Saga og náttúra',m:'Sögusmiðjan',j:'Stökk upp'};
+const LIBLBL={k:'Jólasögur',p:'Þú ert hetjan',a:'Ævintýri',b:'Íþróttastjörnur',c:'Saga og náttúra',m:'Sögusmiðjan',j:'Stökk upp'};
 const LA={cat:null,i:0};
 function libStyle(){return (PR&&PR.settings.lib)||'B'}
 function libCats(){const all=Object.values(STORIES),out=[];
-  for(const g of ['p','a','b','c','m']){const L=all.filter(s=>s.age===PR.age&&s.group===g);if(L.length)out.push({g,label:g==='m'?$('headM').textContent:LIBLBL[g],L})}
+  for(const g of ['k','p','a','b','c','m']){const L=all.filter(s=>s.age===PR.age&&dispG(s)===g);if(L.length)out.push({g,label:g==='m'?$('headM').textContent:LIBLBL[g],L})}
   if(jumpOpen(PR)){const J=jumpStories();if(J.length)out.push({g:'j',label:LIBLBL.j,L:J})}
   return out}
 function lcover(st,w,o={}){const bp=(PR.books||{})[st.id]||0,mark=st.book&&bp>0&&bp<st.len?'<span class="brib" aria-hidden="true"></span>':'';
@@ -9796,9 +10411,9 @@ function markDlg(id){const st=STORIES[id],on=!!(PR.marked||{})[id];let d=$('mark
 const LOCKG=['p','a','b','c'],FREE_PER=3;let FREEC=null;
 const LOCKSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Zm3 4a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14Z"/></svg>';
 function trialOn(){return !window.__LS_ALL&&AC.mode!=='cloud'}
-function freeSet(){const n=Object.keys(STORIES).length;if(FREEC&&FREEC.n===n)return FREEC.s;const s=new Set(),seen={};
-  for(const st of Object.values(STORIES)){if(!LOCKG.includes(st.group))continue;const k=st.age+st.group;if((seen[k]||0)<FREE_PER){seen[k]=(seen[k]||0)+1;s.add(st.id)}}
-  FREEC={n,s};return s}
+function freeSet(){const n=Object.keys(STORIES).length;if(FREEC&&FREEC.n===n&&FREEC.x===xmasSeason())return FREEC.s;const s=new Set(),seen={};
+  for(const st of Object.values(STORIES)){if(!LOCKG.includes(st.group))continue;const k=st.age+dispG(st);if((seen[k]||0)<FREE_PER){seen[k]=(seen[k]||0)+1;s.add(st.id)}}
+  FREEC={n,s,x:xmasSeason()};return s}
 function isLocked(id){const st=STORIES[id];if(!st||!trialOn()||!LOCKG.includes(st.group))return false;return !freeSet().has(id)}
 function trialCount(age){const L=Object.values(STORIES).filter(s=>s.age===age&&LOCKG.includes(s.group));return {free:L.filter(s=>!isLocked(s.id)).length,all:L.length}}
 function applyLocks(){document.querySelectorAll('[data-story]').forEach(el=>{if(el.closest('#shelf'))return;const lk=isLocked(el.dataset.story),has=el.classList.contains('locked');if(lk===has)return;
@@ -9822,14 +10437,17 @@ function lockDlg(id){const st=id?STORIES[id]:null,busy=T.active&&!T.done;let d=$
    næst þegar hann opnar heimasíðuna sína. Nýju bækurnar fá merkið „Nýtt“ þar til barnið opnar þær,
    þó mest í NEWDAYS daga. Lesendur sem hafa aldrei lesið fá ekki tilkynninguna, því allt er nýtt fyrir þeim.
    Við næstu viðbót: uppfæra id, date og ids. */
-const LIBNEWS={id:'2026-11-22',date:'2026-11-22',ids:['litir5','telja5','arstidir5','matur5','jol5','fjara5','skoli7','utilega7','sund7','bokasafn9','hestar9','bakstur9']};
+const LIBNEWS={id:'2026-11-29',date:'2026-11-29',ids:['stekkjastaur7','piparkokur7','hreindyr7','skata7','jolapakki9','gryla9','solstodur9','threttandi9']};
+/* fyrri viðbætur: merkið „Nýtt“ helst á þeim út sinn tíma og þær sem lesandinn hefur ekki opnað fylgja með í tilkynningunni ef hann sá hana ekki */
+const LIBNEWS_PREV=[{id:'2026-11-22',date:'2026-11-22',ids:['litir5','telja5','arstidir5','matur5','jol5','fjara5','skoli7','utilega7','sund7','bokasafn9','hestar9','bakstur9']}];
+const prevFresh=b=>Date.now()-new Date(b.date+'T00:00:00').getTime()<NEWDAYS*DAY;
 const NEWDAYS=45;
 const newsFresh=()=>Date.now()-new Date(LIBNEWS.date+'T00:00:00').getTime()<NEWDAYS*DAY;
 function storyStarted(p,id){return (p.sessions||[]).some(se=>(se.stories||[]).some(o=>o.s===id))}
-function isNewBook(id){return !!PR&&newsFresh()&&LIBNEWS.ids.includes(id)&&!storyStarted(PR,id)}
+function isNewBook(id){return !!PR&&!storyStarted(PR,id)&&((newsFresh()&&LIBNEWS.ids.includes(id))||LIBNEWS_PREV.some(b=>prevFresh(b)&&b.ids.includes(id)))}
 const NEWBADGE=id=>isNewBook(id)?'<span class="nwbadge">Nýtt</span>':'';
 function newsMaybe(){const p=PR;if(!p||!newsFresh()||p.news===LIBNEWS.id||$('home').hidden)return;
-  const L=LIBNEWS.ids.map(id=>STORIES[id]).filter(st=>st&&st.age===p.age);
+  const L=LIBNEWS.ids.concat(...LIBNEWS_PREV.filter(b=>prevFresh(b)&&p.news!==b.id).map(b=>b.ids.filter(id=>!storyStarted(p,id)))).map(id=>STORIES[id]).filter((st,i,a)=>st&&st.age===p.age&&a.indexOf(st)===i);
   const neverRead=!(p.sessions||[]).some(se=>se.pages&&se.pages.length);
   if(!L.length||neverRead){p.news=LIBNEWS.id;save();return}
   newsDlg(p,L)}
@@ -10155,6 +10773,230 @@ $('pauseIc').innerHTML=PAUSE;
 if(location.hash==='#tolfraedi'){window.__LS_NOSTAT=true;openStats()}else if(FRESH)showWelcome();else{renderStart();show('start')}
 if(AC.mode==='cloud'&&AC.fid)setTimeout(()=>syncNow(true),800);
 setTimeout(usageBoot,2500);setTimeout(usageBoot,20000);
+for(const fn of ['renderHome','renderLib','renderLibAlt','newsDlg']){const o=window[fn];if(typeof o!=='function')continue;window[fn]=function(){const r=o.apply(this,arguments);fitTitles();return r}}
+{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitTitles,150)})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitTitles());
+</script>
+<script>
+/* ================= Hreyfingar (útgáfa 43) =================
+   Reglur: aldrei hreyfing í lestrartextanum sjálfum, stuttar hreyfingar í viðmóti (0,15–0,3 s),
+   lengri fyrir umbun (0,6–2 s), aðeins transform og opacity, og ekkert ef tækið biður um minni hreyfingu. */
+const MOT=(()=>{
+  const mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  const rm=()=>mq.matches||document.hidden;
+  const EASE='cubic-bezier(.2,.8,.2,1)',SPRING='cubic-bezier(.2,1.5,.4,1)';
+  const KEY='lestrarstund.mot';
+  let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+  for(const k of ['trip','world','adv','jar'])st[k]=st[k]||{};
+  const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  const vis=id=>{const e=document.getElementById(id);return !!e&&!e.hidden};
+  const an=(el,kf,o)=>{if(!el||rm()||!el.animate)return null;try{return el.animate(kf,o)}catch(e){return null}};
+  const vib=ms=>{if(rm())return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+  const pid=()=>{try{return pidOf(PR)}catch(e){return 'p'}};
+  const COLS=['#0A60D6','#FF9500','#22B573','#FFC93C','#FF5C8A','#7E5CD6','#3FD2FF'];
+
+  /* --- konfettí: eitt canvas ofan á öllu, hverfur sjálft --- */
+  function confetti(x,y,n=70,spread=1){
+    if(rm())return;const dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;
+    const c=document.createElement('canvas');c.className='motfx';c.width=W*dpr;c.height=H*dpr;document.body.appendChild(c);
+    const g=c.getContext('2d');g.scale(dpr,dpr);
+    const P=Array.from({length:n},()=>{const a=-Math.PI/2+(Math.random()-.5)*Math.PI*.9*spread,v=7+Math.random()*9;
+      return {x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6.3,vr:(Math.random()-.5)*.35,w:6+Math.random()*6,h:4+Math.random()*4,c:COLS[(Math.random()*COLS.length)|0]}});
+    const t0=performance.now(),D=1900;
+    (function fr(t){const k=(t-t0)/D;g.clearRect(0,0,W,H);
+      for(const p of P){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=Math.max(0,Math.min(1,(1-k)*2.2));g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()}
+      if(k<1)requestAnimationFrame(fr);else c.remove()})(t0)}
+  const center=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,r]};
+
+  /* --- neistar í kringum punkt (hringur lokast, tíminn búinn) --- */
+  function sparkle(x,y,rad=60,n=12,col='#FFC93C'){
+    if(rm())return;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,d=document.createElement('i');d.className='motspark';d.style.cssText=`left:${x}px;top:${y}px;background:${col}`;document.body.appendChild(d);
+      const dx=Math.cos(a)*rad,dy=Math.sin(a)*rad;
+      const A=an(d,[{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1)`,opacity:1,offset:.6},{transform:`translate(calc(-50% + ${dx*1.25}px),calc(-50% + ${dy*1.25}px)) scale(.2)`,opacity:0}],{duration:700,delay:i*12,easing:EASE});
+      if(A)A.onfinish=()=>d.remove();else d.remove()}}
+
+  /* --- lítið merki sem svífur upp (+1 stjarna, orð í orðabankann) --- */
+  function floater(el,html){if(rm()||!el)return;const [x,y,r]=center(el);const d=document.createElement('div');d.className='motfloat';d.innerHTML=html;
+    d.style.left=Math.min(innerWidth-80,Math.max(80,x))+'px';d.style.top=(r.top+8)+'px';document.body.appendChild(d);
+    const A=an(d,[{transform:'translate(-50%,0) scale(.6)',opacity:0},{transform:'translate(-50%,-18px) scale(1.08)',opacity:1,offset:.25},{transform:'translate(-50%,-56px) scale(1)',opacity:0}],{duration:1100,easing:EASE});
+    if(A)A.onfinish=()=>d.remove();else d.remove()}
+
+  /* --- tölur sem telja upp --- */
+  function countUp(el,from,to,fmt,dur=700,delay=0){if(!el)return;if(rm()||from===to){el.textContent=fmt(to);return}
+    const t0=performance.now()+delay;el.textContent=fmt(from);
+    (function fr(t){const k=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(fr)})(performance.now())}
+
+  /* ================= 1. Hringirnir ================= */
+  const RING={},RNUM={};
+  function arcFrac(c){const d=(c.getAttribute('stroke-dasharray')||'').split(/[ ,]+/).map(parseFloat);return d.length>1&&d[1]?d[0]/d[1]:0}
+  function rings(){const box=document.getElementById('rings');if(!box)return;const k=pid(),prev=RING[k]||{},pn=RNUM[k]||{},now={},nn={};
+    ['1','2','3'].forEach((n,i)=>{const fc=box.querySelector('.rf'+n),tr=box.querySelector('.rt'+n);
+      const f=fc?Math.min(1,arcFrac(fc)):0;now[n]=f;const p=prev[n]!=null?prev[n]:0;
+      if(fc&&f>p+.001){const d=(fc.getAttribute('stroke-dasharray')||'').split(/[ ,]+/).map(parseFloat),c=d[1];
+        const A=an(fc,[{strokeDasharray:`${(p*c).toFixed(1)} ${c}`},{strokeDasharray:`${d[0]} ${c}`}],{duration:900,delay:120+i*160,easing:EASE,fill:'backwards'});
+        if(A&&p<.999&&f>=.999&&tr)A.onfinish=()=>{const [x,y]=center(tr);const r=tr.getBoundingClientRect().width/2;sparkle(x,y,r+14,14,getComputedStyle(fc).stroke||'#FFC93C');an(box.querySelector('svg'),[{filter:'drop-shadow(0 0 0 rgba(255,201,60,0))'},{filter:'drop-shadow(0 0 10px rgba(255,201,60,.9))'},{filter:'drop-shadow(0 0 0 rgba(255,201,60,0))'}],{duration:900,easing:'ease-out'})}}
+      const b=box.querySelector('.rlg .r'+n+' b');if(b){const m=b.textContent.match(/^([\d.]+)\/(.+)$/);if(m){const to=parseInt(m[1].replace(/\./g,''),10);nn[n]=to;const fr=pn[n]!=null?pn[n]:0;if(fr!==to){const tail='/'+m[2];countUp(b,fr,to,v=>nf(v)+tail,800,120+i*160)}}}});
+    RING[k]=now;RNUM[k]=nn}
+
+  /* hringirnir á upphafsskjánum */
+  const WRING={};
+  function startRings(){document.querySelectorAll('#who .whob').forEach((b,i)=>{const fc=b.querySelector('.wfill'),id=b.dataset.pid;if(!fc)return;
+    const f=Math.min(1,arcFrac(fc)),p=WRING[id]||0;if(f>p+.001){const d=fc.getAttribute('stroke-dasharray').split(/[ ,]+/).map(parseFloat);
+      an(fc,[{strokeDasharray:`${(p*d[1]).toFixed(1)} ${d[1]}`},{strokeDasharray:`${d[0]} ${d[1]}`}],{duration:900,delay:150+i*120,easing:EASE,fill:'backwards'})}WRING[id]=f});
+    document.querySelectorAll('#start .jarbar i').forEach((x,i)=>{const w=parseFloat(x.style.width)||0,key='s'+i,p=st.jar[key];
+      if(p!=null&&w>p+.1&&w>0)an(x,[{transform:`scaleX(${(p/w).toFixed(3)})`},{transform:'none'}],{duration:900,delay:300,easing:EASE,fill:'backwards'});st.jar[key]=w});keep()}
+
+  /* ================= 3. Ferðalagið á kortinu ================= */
+  function tripPin(box,big){if(!box)return;const svg=box.querySelector('svg');if(!svg)return;const n=PR.trip||0,k=pid(),L=TRIP.length,seen=st.trip[k];
+    if(seen==null||n<seen){st.trip[k]=n;keep();return}
+    if(n===seen)return;
+    const pin=[...svg.querySelectorAll('g')].reverse().find(g=>{const p=g.querySelector('path');return p&&p.getAttribute('fill')==='#E0322C'});
+    if(!pin){st.trip[k]=n;keep();return}
+    const q=i=>{const t=TRIP[((i%L)+L)%L],p=PX(t[2],t[3]);return [parseFloat(p[0]),parseFloat(p[1])-14]};
+    const a=q(n-1),b=q(n),mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-22;
+    const A=an(pin,[{transform:`translate(${a[0]}px,${a[1]}px)`},{transform:`translate(${mx}px,${my}px) scale(1.15)`,offset:.5},{transform:`translate(${b[0]}px,${b[1]}px)`}],{duration:1600,delay:450,easing:'ease-in-out',fill:'backwards'});
+    if(A)A.onfinish=()=>{const stop=svg.querySelector(`.tstop[data-stop="${n%L}"] circle:last-child`);if(stop){stop.style.transformBox='fill-box';stop.style.transformOrigin='center'}an(stop,[{transform:'scale(1)'},{transform:'scale(2)'},{transform:'scale(1)'}],{duration:600,easing:SPRING});
+      if(big){const li=document.querySelector('#tripFacts li.cur');if(li){li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1400);an(li,[{transform:'translateY(10px)',opacity:0},{transform:'none',opacity:1}],{duration:450,easing:EASE})}}
+      const [x,y]=center(pin);sparkle(x,y,34,10,'#E0322C')};
+    st.trip[k]=n;keep()}
+  function worldPin(box){if(!box)return;const pin=box.querySelector('.mpin');if(!pin)return;let pos;try{if(!worldOpen(PR))return;pos=wpos(PR)}catch(e){return}
+    const k=pid(),seen=st.world[k];if(seen==null||pos<seen){st.world[k]=pos;keep();return}if(pos===seen)return;
+    const host=pin.parentElement,W=host.clientWidth,H=host.clientHeight,P=wpts(960,462),a=P[pos-1]||P[0],b=P[pos];
+    if(!W||!a||!b){st.world[k]=pos;keep();return}
+    const dx=(a[0]-b[0])/960*W,dy=(a[1]-b[1])/462*H,base='translate(-50%,calc(-100% - 6px))';
+    const A=an(pin,[{transform:`translate(${dx}px,${dy}px) ${base}`},{transform:`translate(${dx/2}px,${dy/2-36}px) ${base} scale(1.15)`,offset:.5},{transform:`translate(0,0) ${base}`}],{duration:1900,delay:450,easing:'ease-in-out',fill:'backwards'});
+    if(A)A.onfinish=()=>{const [x,y]=center(pin);sparkle(x,y,40,12,'#FFC93C')};
+    st.world[k]=pos;keep()}
+
+  /* ================= 2./5. Umbunarskjárinn: stjörnur fljúga, tölur telja, konfettí ================= */
+  function reward(sec){const bs=sec.querySelector('.bigstars');const stars=bs?[...bs.children]:[];if(!stars.length)return;
+    const [cx,cy]=center(bs);setTimeout(()=>confetti(cx,cy,60+stars.length*10),180);
+    const tot=sec.querySelector('#rTotal');if(!tot||tot.hidden||rm())return;
+    const total=PR.stars,start=Math.max(0,total-stars.length);let shown=start;tot.textContent=`Stjörnusafnið þitt: ${stjornur(start)}`;
+    stars.forEach((s,i)=>setTimeout(()=>{const r=s.getBoundingClientRect(),t=tot.getBoundingClientRect();
+      const d=document.createElement('div');d.className='motstar';d.innerHTML=s.outerHTML;d.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(d);
+      const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
+      const A=an(d,[{transform:'none',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-70}px) scale(.7) rotate(90deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.25) rotate(200deg)`,opacity:.2}],{duration:760,easing:'cubic-bezier(.5,0,.6,1)'});
+      const land=()=>{d.remove();shown++;tot.textContent=`Stjörnusafnið þitt: ${stjornur(Math.min(total,shown))}`;an(tot,[{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:260,easing:SPRING})};
+      if(A)A.onfinish=land;else land()},900+i*220));
+    setTimeout(()=>{tot.textContent=`Stjörnusafnið þitt: ${stjornur(total)}`},900+stars.length*220+1200)}
+
+  /* ================= 4. Stimpill í vegabréfið ================= */
+  let stamped='';
+  function stamp(){try{const w=WORLD[WV.i],t=wst(PR)[w.k];if(!t||Date.now()-t>5000||stamped===w.k+t)return;stamped=w.k+t;
+    const s=document.querySelector('#wQuiz .wqdone .wstamp');if(!s)return;
+    an(s,[{transform:'rotate(-8deg) scale(2.6)',opacity:0},{transform:'rotate(-8deg) scale(.9)',opacity:1,offset:.62},{transform:'rotate(-8deg) scale(1.04)',offset:.82},{transform:'rotate(-8deg) scale(1)'}],{duration:520,easing:'cubic-bezier(.5,0,.75,0)'});
+    setTimeout(()=>{an(document.getElementById('wQuiz'),[{transform:'none'},{transform:'translate(3px,2px)'},{transform:'translate(-3px,-1px)'},{transform:'translate(2px,-2px)'},{transform:'none'}],{duration:260});vib(35);
+      const [x,y]=center(s);sparkle(x,y,80,14,'#C8102E')},330)}catch(e){}}
+
+  /* ================= 5. Sögulok: neistar við „Nýr endir!“, ekkert konfettí yfir textanum (konfettíið kemur á umbunarskjánum) ================= */
+  let endKey='';
+  function ending(){const eb=document.getElementById('endBox'),ne=document.getElementById('newEnd');if(!eb||eb.hidden)return;
+    const k=run&&run.path?run.story+'|'+run.path.join('>'):'';if(k===endKey)return;endKey=k;
+    if(ne&&!ne.hidden){an(ne,[{transform:'scale(0) rotate(-20deg)',opacity:0},{transform:'scale(1.25) rotate(6deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:650,delay:250,easing:EASE,fill:'backwards'});
+      setTimeout(()=>{const [x,y]=center(ne);sparkle(x,y,46,14,'#FFC93C');sparkle(x,y,26,10,'#0A60D6')},650)}
+    an(eb,[{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:EASE})}
+
+  /* ================= 10. Jóladagatalið ================= */
+  function advent(){const k=pid();let L;try{L=advLetters(PR)}catch(e){return}const prev=st.adv[k],now=L.map(x=>x.found?1:0);
+    if(prev){const spans=document.querySelectorAll('#advWord span');now.forEach((f,i)=>{if(f&&!prev[i]&&spans[i]){an(spans[i],[{transform:'translateY(-40px) scale(.3) rotate(-30deg)',opacity:0},{transform:'translateY(6px) scale(1.3)',opacity:1,offset:.65},{transform:'none',opacity:1}],{duration:800,delay:350,easing:EASE,fill:'backwards'});
+      setTimeout(()=>{const [x,y]=center(spans[i]);sparkle(x,y,36,12,'#FFD84A')},1000)}})}
+    st.adv[k]=now;keep()}
+
+  /* ================= 6. Skjáskipti ================= */
+  const ENTER=['home','trip','world','wpass','advent','parent','reward','done','start','mapall','buddy','quiz'];
+  function enter(id){const s=document.getElementById(id);if(!s||rm())return;
+    an(s,[{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
+    if(ENTER.includes(id)){[...s.children].filter(c=>!c.hidden&&getComputedStyle(c).position!=='fixed').slice(0,8).forEach((c,i)=>an(c,[{transform:'translateY(12px)',opacity:0},{transform:'none',opacity:1}],{duration:320,delay:30+i*45,easing:EASE,fill:'backwards'}))}}
+
+  /* bókarkápa sem stækkar og verður að lestrarsíðunni */
+  let cover=null;
+  document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-story]');if(!c){return}const img=c.querySelector('.bimg,.bcov,svg')||c;const r=img.getBoundingClientRect();if(r.width>40)cover={r,t:Date.now(),id:c.dataset.story}},{capture:true,passive:true});
+  function zoomFromCover(id){if(!cover||cover.id!==id||Date.now()-cover.t>2500||rm()){cover=null;return}const r=cover.r;cover=null;
+    const f=document.getElementById('illus');if(!f)return;const R=f.getBoundingClientRect();if(!R.width)return;
+    const sx=r.width/R.width,sy=r.height/R.height;
+    an(f,[{transformOrigin:'0 0',transform:`translate(${r.left-R.left}px,${r.top-R.top}px) scale(${sx},${sy})`,borderRadius:'18px'},{transformOrigin:'0 0',transform:'none'}],{duration:420,easing:EASE})}
+
+  /* ================= 7. Valhnappar: valið skiptir máli ================= */
+  document.addEventListener('click',e=>{const b=e.target.closest('#choices .choice');if(!b)return;
+    if(b.dataset.mgo){delete b.dataset.mgo;return}
+    if(rm()||b.disabled)return;
+    e.stopImmediatePropagation();e.preventDefault();if(b.closest('#choices').dataset.busy)return;
+    const box=b.closest('#choices');box.dataset.busy='1';vib(8);
+    b.classList.add('mpick');[...box.querySelectorAll('.choice')].forEach(x=>{if(x!==b)x.classList.add('mfade')});
+    setTimeout(()=>{delete box.dataset.busy;b.dataset.mgo='1';b.click();setTimeout(()=>document.querySelectorAll('#choices .mpick,#choices .mfade').forEach(x=>x.classList.remove('mpick','mfade')),60)},190)},true);
+
+  /* ================= 8. Rétt svar: stjarna svífur upp ================= */
+  document.addEventListener('click',e=>{const b=e.target.closest('#qOpts .qopt');if(!b)return;
+    if(b.classList.contains('right')){vib(10);try{if(Q.mode!=='words')floater(b,`${STARSVG}<b>+1</b>`)}catch(err){}}});
+
+  /* ================= 9. Orðskýringar ================= */
+  document.addEventListener('click',e=>{const w=e.target.closest('.word');if(!w)return;const tip=document.getElementById('wordTip');if(!tip||tip.hidden)return;
+    an(tip,[{transform:'scale(.92) translateY(-6px)',opacity:0},{transform:'none',opacity:1}],{duration:240,easing:SPRING});
+    floater(w,'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><b>+1 orð</b>')});
+
+  /* ================= 10. Gluggi opnast eins og hurð ================= */
+  document.addEventListener('click',e=>{const d=e.target.closest('#advGrid .door');if(!d)return;
+    if(d.dataset.mgo){delete d.dataset.mgo;return}
+    if(rm()||d.disabled||d.classList.contains('open'))return;
+    e.stopImmediatePropagation();e.preventDefault();if(d.dataset.busy)return;d.dataset.busy='1';
+    const n=+d.dataset.door;let icon='';try{icon=advIcon(n)}catch(err){}
+    d.insertAdjacentHTML('beforeend',`<i class="dback" aria-hidden="true">${icon}</i><i class="dleaf" aria-hidden="true">${n}</i>`);d.classList.add('swing');vib(10);
+    const leaf=d.querySelector('.dleaf');
+    const A=an(leaf,[{transform:'perspective(500px) rotateY(0)'},{transform:'perspective(500px) rotateY(-112deg)'}],{duration:520,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    const go=()=>{delete d.dataset.busy;d.dataset.mgo='1';d.click();setTimeout(()=>{if(d.isConnected&&!d.classList.contains('open')){d.classList.remove('swing');d.querySelectorAll('.dback,.dleaf').forEach(x=>x.remove())}},700)};if(A)A.onfinish=()=>setTimeout(go,120);else go()},true);
+
+  /* ================= 11. Lásar ================= */
+  function lockJiggle(id){const c=id&&document.querySelector(`[data-story="${CSS.escape(id)}"]`);const l=c&&(c.querySelector('.lockb')||c);
+    an(l,[{transform:l&&l.classList.contains('lockb')?'translate(-50%,-50%) rotate(0)':'rotate(0)'},{transform:l&&l.classList.contains('lockb')?'translate(-50%,-50%) rotate(-14deg)':'rotate(-2deg)'},{transform:l&&l.classList.contains('lockb')?'translate(-50%,-50%) rotate(12deg)':'rotate(2deg)'},{transform:l&&l.classList.contains('lockb')?'translate(-50%,-50%) rotate(-8deg)':'rotate(-1deg)'},{transform:l&&l.classList.contains('lockb')?'translate(-50%,-50%) rotate(0)':'rotate(0)'}],{duration:420,easing:'ease-in-out'});vib(12)}
+  function unlockAll(){if(rm())return;let i=0;document.querySelectorAll('[data-story].locked .lockb').forEach(l=>{if(i>24)return;const r=l.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
+    const d=l.cloneNode(true);d.classList.add('motunlock');d.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(d);
+    const A=an(d,[{transform:'none',opacity:1},{transform:'translateY(-10px) scale(1.25) rotate(-8deg)',opacity:1,offset:.35},{transform:'translateY(-40px) scale(.4) rotate(25deg)',opacity:0}],{duration:600,delay:i*70,easing:EASE,fill:'backwards'});i++;
+    if(A)A.onfinish=()=>d.remove();else d.remove()})}
+
+  /* ================= 12. Foreldrasvæðið ================= */
+  function parentTiles(){document.querySelectorAll('#pTiles .tile b').forEach((b,i)=>{const m=b.textContent.match(/^([\d.]+)(.*)$/);if(!m)return;const to=parseInt(m[1].replace(/\./g,''),10);if(!isFinite(to))return;countUp(b,0,to,v=>nf(v)+m[2],800,i*90)})}
+
+  /* ================= 14. Tíminn búinn ================= */
+  function timeUp(){setTimeout(()=>{const t=document.querySelector('#toasts .toast.done:last-child')||document.querySelector('.toast.done');if(!t)return;const [x,y]=center(t);sparkle(x,y,Math.max(60,t.offsetWidth/2),18,'#FFC93C');vib(20)},250)}
+
+  return {rm,an,confetti,sparkle,floater,countUp,rings,startRings,tripPin,worldPin,reward,stamp,ending,advent,enter,zoomFromCover,lockJiggle,unlockAll,parentTiles,timeUp,vis};
+})();
+
+/* --- Tengingar við föllin í appinu (umbúðir, engin breyting á virkni) --- */
+(()=>{
+  const wrap=(name,after,before)=>{const f=window[name];if(typeof f!=='function')return;window[name]=function(){let pre;try{if(before)pre=before.apply(this,arguments)}catch(e){}const r=f.apply(this,arguments);try{if(after)after.call(this,arguments,r,pre)}catch(e){}return r}};
+  /* skjáskipti */
+  wrap('show',(a,r,prev)=>{const id=a[0];if(id===prev)return;MOT.enter(id);
+    if(id==='home'){MOT.rings();try{worldOpen(PR)?MOT.worldPin(document.getElementById('tripCard')):MOT.tripPin(document.getElementById('tripCard'),false)}catch(e){}}
+    if(id==='start')MOT.startRings();
+    if(id==='trip')MOT.tripPin(document.getElementById('tripBig'),true);
+    if(id==='world')MOT.worldPin(document.getElementById('wMap'));
+    if(id==='advent')MOT.advent();
+    if(id==='reward'||id==='done')MOT.reward(document.getElementById(id));
+    if(id==='parent')MOT.parentTiles()},
+    ()=>{for(const s of SECTIONS){const e=document.getElementById(s);if(e&&!e.hidden)return s}return null});
+  /* teikningar á skjá sem er nú þegar opinn */
+  wrap('renderHome',()=>{if(MOT.vis('home')){MOT.rings();try{worldOpen(PR)?MOT.worldPin(document.getElementById('tripCard')):MOT.tripPin(document.getElementById('tripCard'),false)}catch(e){}}});
+  wrap('renderStart',()=>{if(MOT.vis('start'))MOT.startRings()});
+  wrap('renderTrip',()=>{if(MOT.vis('trip'))MOT.tripPin(document.getElementById('tripBig'),true)});
+  wrap('renderWorld',()=>{if(MOT.vis('world'))MOT.worldPin(document.getElementById('wMap'))});
+  wrap('renderAdvent',()=>{if(MOT.vis('advent'))MOT.advent()});
+  wrap('renderWQuiz',()=>MOT.stamp());
+  wrap('renderPage',()=>MOT.ending());
+  wrap('startStory',a=>{if(MOT.vis('read'))MOT.zoomFromCover(a[0])});
+  wrap('lockDlg',null,id=>{if(id)MOT.lockJiggle(id)});
+  wrap('applyLocks',null,()=>{try{if(!trialOn())MOT.unlockAll()}catch(e){}});
+  wrap('renderParent',()=>{if(MOT.vis('parent'))MOT.parentTiles()});
+  wrap('finishTime',()=>MOT.timeUp());
+  /* súlurnar í leshraðaritinu vaxa upp hver á eftir annarri */
+  {const f=window.chartSVG;if(typeof f==='function')window.chartSVG=function(){let i=0;return f.apply(this,arguments).replace(/<svg /,'<svg class="mchart" ').replace(/<rect class="bar" /g,()=>`<rect class="bar" style="animation-delay:${(i++)*55}ms" `)}}
+  /* hæg ský í myndunum (aðeins í myndinni, aldrei í textanum) */
+  {const f=window.cloud;if(typeof f==='function')window.cloud=function(){return `<g class="amb">${f.apply(this,arguments)}</g>`}}
+  /* fyrsta skjámyndin sem appið sýndi áður en hreyfingarnar tengdust */
+  if(MOT.vis('start'))MOT.startRings();
+})();
+
 </script>
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
