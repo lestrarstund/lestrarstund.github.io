@@ -6,16 +6,21 @@ Gagnvirkt lestrarapp á íslensku fyrir börn. Appið er vefapp (PWA) sem virkar
 
 | Skrá | Hlutverk |
 |---|---|
-| `index.html` | Allt appið: útlit, sögur, myndir og virkni í einni skrá |
-| `sw.js` | Service worker sem geymir appið svo það virki án nets |
-| `manifest.webmanifest` | Nafn, litir og tákn appsins á heimaskjá |
+| `index.html` | Heimasíðan sem tekur á móti fólki á lestrarstund.github.io, með „Opna appið“ og „Sækja appið“ |
+| `assets/` | Myndir á heimasíðunni (skjámyndir úr appinu og myndskreytingar úr sögunum) |
+| `app/index.html` | Allt appið: útlit, sögur, myndir og virkni í einni skrá. Opnast á lestrarstund.github.io/app/ |
+| `sw.js` | Service worker sem geymir heimasíðuna og appið svo þau virki án nets |
+| `manifest.webmanifest` | Nafn, litir og tákn appsins á heimaskjá. Appið opnast í `app/` |
+| `tolfraedi.html` | Vísar á tölfræðisíðuna í appinu |
 | `firestore.rules` | Aðgangsreglur fyrir gagnagrunninn í Firebase |
-| `PERSONUVERND.md`, `SKILMALAR.md` | Drög að persónuverndarstefnu og notkunarskilmálum (sömu textar eru í appinu) |
+| `PERSONUVERND.md`, `SKILMALAR.md` | Drög að persónuverndarstefnu og notkunarskilmálum (sömu textar eru í appinu og á heimasíðunni) |
 | `icon-*.png`, `apple-touch-icon.png` | Tákn appsins |
+
+Ef appið er opnað af heimaskjánum, líka á tækjum þar sem það var sett upp áður en heimasíðan kom, fer það beint í `app/`.
 
 ## Keyra á eigin tölvu
 
-Opnaðu `index.html` beint í vafra, eða keyrðu lítinn vefþjón í möppunni (þarf fyrir offline-virknina og Firebase):
+Keyrðu lítinn vefþjón í möppunni (þarf fyrir offline-virknina og Firebase) og opnaðu svo slóðina sem hann gefur upp. Heimasíðan er á `/` og appið á `/app/`:
 
 ```
 npx serve .
@@ -25,7 +30,9 @@ npx serve .
 
 Tengdu þetta repo við Netlify. Þá fer ný útgáfa sjálfkrafa í loftið í hvert sinn sem breyting er sett inn á `main`.
 
-Þegar `index.html` breytist þarf að hækka útgáfunúmerið sem sést neðst á velkomnaskjánum og í stillingum (leitaðu að „útgáfa 61“ í `index.html`) og útgáfunúmerið efst í `sw.js` (t.d. `lestrarstund-v61` → `lestrarstund-v62`), annars getur tækið haldið áfram að sýna gömlu útgáfuna.
+Þegar `app/index.html` breytist þarf að hækka útgáfunúmerið sem sést neðst á velkomnaskjánum og í stillingum (leitaðu að „útgáfa 62“ í `app/index.html`) og útgáfunúmerið efst í `sw.js` (t.d. `lestrarstund-v62` → `lestrarstund-v63`), annars getur tækið haldið áfram að sýna gömlu útgáfuna. Sama gildir um `sw.js` þegar heimasíðan breytist.
+
+Tölurnar á heimasíðunni (t.d. „89 sögur“) eru skrifaðar inn í `index.html`. Uppfærðu þær þegar sögum fjölgar.
 
 Firebase er þegar tengt í þessari útgáfu (verkefnið `lestrarstund`).
 
@@ -39,7 +46,7 @@ Appið virkar án aðgangs. Þá eru öll gögn aðeins á tækinu, eins og áð
 4. **Firestore Database** → *Create database* → *Production mode*. Veldu staðsetningu í Evrópu, t.d. `europe-west1` (Belgía). Þetta er ekki hægt að breyta seinna.
 5. **Firestore Database** → *Rules*: afritaðu innihald `firestore.rules` yfir það sem er þar og ýttu á *Publish*.
 6. **Project settings** (tannhjólið) → *Your apps* → veldu vefapp (`</>`), gefðu því nafn og afritaðu `firebaseConfig`.
-7. Opnaðu `index.html`, leitaðu að `const FB_CONFIG=null;` og settu stillingarnar inn í staðinn, t.d.:
+7. Opnaðu `app/index.html`, leitaðu að `const FB_CONFIG=null;` og settu stillingarnar inn í staðinn, t.d.:
 
    ```js
    const FB_CONFIG={apiKey:"…",authDomain:"lestrarstund.firebaseapp.com",projectId:"lestrarstund",appId:"…"};

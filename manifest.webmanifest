@@ -1,9 +1,10 @@
 {
+  "id": "./",
   "name": "Lestrarstund",
   "short_name": "Lestrarstund",
-  "description": "Lestrarstund fyrir 7 og 9 ára",
+  "description": "Íslenskt lestrarapp fyrir 3–10 ára",
   "lang": "is",
-  "start_url": "./",
+  "start_url": "./app/",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "any",
