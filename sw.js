@@ -1,4 +1,4 @@
-const V='lestrarstund-v64';
+const V='lestrarstund-v65';
 // Heimasíðan er í ./ og appið í ./app/
 const CORE=['./','./index.html','./app/','./app/index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});

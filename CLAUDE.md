@@ -34,6 +34,14 @@ Helstu kaflar, í þessari röð:
 
 Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara í nýjan kafla með kaflamerki í sama stíl.
 
+### Nýjar sögur
+
+- **Sannar íþróttasögur** (`group:'b'`) verða að vera byggðar á staðreyndum sem hægt er að treysta. Ekki skrifa um atburði sem þú ert ekki viss um.
+- **Leikmenn sem eru þegar komnir:** Haaland, Ronaldo, Messi, Salah, Vinícius Júnior (7 ára), Mbappé, Lamine Yamal, Bellingham, Harry Kane (9 ára) og Cole Palmer (7 ára). Veldu aðra leikmenn svo sögurnar endurtaki sig ekki.
+- **Orðakistan:** erfið orð eru merkt `{orð|skýring}` í textanum. Þau fara í orðabankann þegar barnið ýtir á þau.
+- **Atkvæðaskipting:** löng orð skiptast sjálfkrafa eftir reglunum í `sylRule`. Samsett orð þurfa orðamörk í `SYLB` (t.d. `'bíl|skúr'`) og erlend nöfn fasta skiptingu í `SYLF`. Farðu yfir skiptingu allra langra orða í nýrri sögu áður en hún er gefin út.
+- **Sagnafjöldi:** tölurnar á heimasíðunni (`index.html`) telja ekki daga jóladagatalsins né Bankaránið.
+
 ## Þegar breytingar eru settar inn
 
 1. Ef `app/index.html` breytist þarf að hækka útgáfunúmerið á tveimur stöðum, annars geta tækin haldið áfram að sýna gömlu útgáfuna:
