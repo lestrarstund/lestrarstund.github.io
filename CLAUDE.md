@@ -1,0 +1,87 @@
+# Lestrarstund
+
+Gagnvirkt lestrarapp á íslensku fyrir börn. Þetta er vefapp (PWA) sem virkar án nettengingar og er sett upp á spjaldtölvu eða síma með „Bæta á heimaskjá“. Nánari lýsing er í `README.md`.
+
+Allur texti sem notendur sjá er á íslensku. Skrifaðu nýjan texta, athugasemdir í kóða og commit-skilaboð líka á íslensku.
+
+## Skrár
+
+- `index.html`: heimasíðan á lestrarstund.github.io, með „Opna appið“ og „Sækja appið“. Myndirnar hennar eru í `assets/`.
+- `app/index.html`: allt appið í einni skrá (útlit, sögur, myndir og virkni). Opnast á `/app/`.
+- `sw.js`: service worker sem vistar heimasíðuna og appið svo þau virki án nets.
+- `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`: nafn, litir og tákn appsins á heimaskjá. Appið opnast í `app/`.
+- `tolfraedi.html`: vísar á tölfræðisíðuna í appinu (`#tolfraedi`).
+- `firestore.rules`: aðgangsreglur fyrir Firestore.
+- `PERSONUVERND.md`, `SKILMALAR.md`: drög að persónuverndarstefnu og skilmálum.
+
+Það er ekkert build-skref, enginn pakkastjóri og engin próf. Skrárnar eru birtar eins og þær eru með GitHub Pages úr `main`.
+
+## Að vinna í `app/index.html`
+
+Skráin er um 11.000 línur og 1,8 MB. Ekki lesa hana alla í einu. Leitaðu frekar að kaflamerkjunum og lestu bara þann hluta sem á við:
+
+```bash
+grep -n '^/\* [=-]\{5,\}' app/index.html
+```
+
+Helstu kaflar, í þessari röð:
+
+- CSS, þar á meðal útlit A–D á lesskjánum og hreyfingar.
+- Myndir teiknaðar með kóða: persónur, bakgrunnar, senur og persónubankinn.
+- `const STORIES={...}` (kaflinn „Sögurnar“) og síðan fleiri sögulotur sem bætast við á eftir. Hver síða er búin til með `P(text, scene, choices, q, ev, x)`.
+- Geymsla, aðgangar (PIN, samstilling, Firebase) og nafnlaus talning.
+- Viðmótið: Heim, Lestur, Spurningar, Foreldrasvæði og viðbætur (krukka, orðabanki, upptökur, heimalestur o.fl.).
+
+Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara í nýjan kafla með kaflamerki í sama stíl.
+
+## Þegar breytingar eru settar inn
+
+1. Ef `app/index.html` breytist þarf að hækka útgáfunúmerið á tveimur stöðum, annars geta tækin haldið áfram að sýna gömlu útgáfuna:
+   - „útgáfa N“ í `app/index.html`. Það sést neðst á velkomnaskjánum og í stillingum. Leitaðu að `útgáfa ` og hækkaðu nýjasta númerið, ekki gömul númer í athugasemdum eins og „Hreyfingar (útgáfa 43)“.
+   - `const V='lestrarstund-vN'` efst í `sw.js`.
+   - `const APPV=` í `app/index.html`, sem fylgir villutilkynningum.
+2. Ef heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
+3. Ef sögum fjölgar þarf að uppfæra tölurnar á heimasíðunni (t.d. „89 sögur“) sem eru skrifaðar beint inn í `index.html`.
+4. Ef ný skrá á að virka án nets þarf að bæta henni í `CORE` í `sw.js`.
+5. Settu útgáfunúmerið í commit-skilaboðin, t.d. „… (útgáfa 63)“.
+
+## Keyra á eigin tölvu
+
+Það þarf vefþjón (vegna service worker og Firebase), ekki `file://`:
+
+```bash
+npx serve .
+```
+
+Heimasíðan er á `/` og appið á `/app/`.
+
+## Firebase og gögn
+
+- Appið virkar án aðgangs. Þá eru öll gögn aðeins á tækinu.
+- Firebase er tengt (verkefnið `lestrarstund`). Stillingarnar eru í `const FB_CONFIG=` í `app/index.html`. Þær eru ekki leyndarmál því það eru reglurnar í `firestore.rules` sem vernda gögnin.
+- Firebase-söfnin (útgáfa 13.1.0) eru aðeins hlaðin frá `www.gstatic.com` ef `FB_CONFIG` er stillt.
+- Gagnauppbygging:
+  - `users/{uid}` vísar á fjölskyldu foreldrisins.
+  - `families/{fid}` geymir lista af foreldrum (`members`).
+  - `families/{fid}/parts/{hluti}` geymir gögnin: `shared` (krukka, jóladagatal, PIN sem hash), `ubooks`, `made` og eitt skjal fyrir hvern lesanda (`p_p7`, `p_p9`, `p_u…`). Þannig skrifa tæki ekki yfir gögn hvors annars.
+  - `invites/{kóði}` geymir boðskóða sem gilda í 7 daga.
+- Ef gagnauppbyggingin breytist þarf að uppfæra `firestore.rules` til samræmis. Reglurnar eru settar inn handvirkt í Firebase-stjórnborðinu, svo segðu notandanum frá því.
+
+## Persónuvernd
+
+Þetta er app fyrir börn. Gættu sérstaklega að eftirfarandi:
+
+- Upptökur barnanna mega aldrei fara í skýið. Þær eru aðeins í IndexedDB á tækinu.
+- Talning á notkun (`storyStats`, `usage`) og villutilkynningar (`errors`) eru nafnlausar. Ekki bæta við auðkennum, nöfnum eða öðrum persónuupplýsingum.
+- Ekki bæta við rakningu, auglýsingum eða þjónustu þriðja aðila (t.d. Google Analytics).
+- Lykilorð foreldra er fjögurra stafa PIN, geymt sem hash og samstillt á milli tækja. Það læsist tímabundið eftir 5 rangar tilraunir.
+
+## Lagatextar
+
+Sami texti er á þremur stöðum og þarf að haldast í samræmi:
+
+- `PERSONUVERND.md` og `SKILMALAR.md`
+- `const LEGAL=` í `index.html`
+- `const LEGAL=` í `app/index.html`
+
+Það sem er í [HORNKLOFUM] á eftir að fylla út áður en appið er opnað almenningi.
