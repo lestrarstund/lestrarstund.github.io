@@ -14,7 +14,7 @@ Allur texti sem notendur sjá er á íslensku. Skrifaðu nýjan texta, athugasem
 - `firestore.rules`: aðgangsreglur fyrir Firestore.
 - `PERSONUVERND.md`, `SKILMALAR.md`: drög að persónuverndarstefnu og skilmálum.
 
-Það er ekkert build-skref, enginn pakkastjóri og engin próf. Skrárnar eru birtar eins og þær eru.
+Það er ekkert build-skref, enginn pakkastjóri og engin próf. Skrárnar eru birtar eins og þær eru með GitHub Pages úr `main`.
 
 ## Að vinna í `app/index.html`
 
@@ -39,6 +39,7 @@ Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara �
 1. Ef `app/index.html` breytist þarf að hækka útgáfunúmerið á tveimur stöðum, annars geta tækin haldið áfram að sýna gömlu útgáfuna:
    - „útgáfa N“ í `app/index.html`. Það sést neðst á velkomnaskjánum og í stillingum. Leitaðu að `útgáfa ` og hækkaðu nýjasta númerið, ekki gömul númer í athugasemdum eins og „Hreyfingar (útgáfa 43)“.
    - `const V='lestrarstund-vN'` efst í `sw.js`.
+   - `const APPV=` í `app/index.html`, sem fylgir villutilkynningum.
 2. Ef heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
 3. Ef sögum fjölgar þarf að uppfæra tölurnar á heimasíðunni (t.d. „89 sögur“) sem eru skrifaðar beint inn í `index.html`.
 4. Ef ný skrá á að virka án nets þarf að bæta henni í `CORE` í `sw.js`.
@@ -71,7 +72,7 @@ Heimasíðan er á `/` og appið á `/app/`.
 Þetta er app fyrir börn. Gættu sérstaklega að eftirfarandi:
 
 - Upptökur barnanna mega aldrei fara í skýið. Þær eru aðeins í IndexedDB á tækinu.
-- Talning á notkun og villutilkynningar eru nafnlausar. Ekki bæta við auðkennum, nöfnum eða öðrum persónuupplýsingum.
+- Talning á notkun (`storyStats`, `usage`) og villutilkynningar (`errors`) eru nafnlausar. Ekki bæta við auðkennum, nöfnum eða öðrum persónuupplýsingum.
 - Ekki bæta við rakningu, auglýsingum eða þjónustu þriðja aðila (t.d. Google Analytics).
 - Lykilorð foreldra er fjögurra stafa PIN, geymt sem hash og samstillt á milli tækja. Það læsist tímabundið eftir 5 rangar tilraunir.
 

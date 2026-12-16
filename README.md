@@ -11,7 +11,7 @@ Gagnvirkt lestrarapp á íslensku fyrir börn. Appið er vefapp (PWA) sem virkar
 | `app/index.html` | Allt appið: útlit, sögur, myndir og virkni í einni skrá. Opnast á lestrarstund.github.io/app/ |
 | `sw.js` | Service worker sem geymir heimasíðuna og appið svo þau virki án nets |
 | `manifest.webmanifest` | Nafn, litir og tákn appsins á heimaskjá. Appið opnast í `app/` |
-| `tolfraedi.html` | Vísar á tölfræðisíðuna í appinu |
+| `tolfraedi.html` | Vísar á falda tölfræðisíðu umsjónarmanns í appinu (`app/#tolfraedi`) |
 | `firestore.rules` | Aðgangsreglur fyrir gagnagrunninn í Firebase |
 | `PERSONUVERND.md`, `SKILMALAR.md` | Drög að persónuverndarstefnu og notkunarskilmálum (sömu textar eru í appinu og á heimasíðunni) |
 | `icon-*.png`, `apple-touch-icon.png` | Tákn appsins |
@@ -28,17 +28,23 @@ npx serve .
 
 ## Útgáfa
 
-Tengdu þetta repo við Netlify. Þá fer ný útgáfa sjálfkrafa í loftið í hvert sinn sem breyting er sett inn á `main`.
+Síðan er birt með GitHub Pages úr `main`. Ný útgáfa fer sjálfkrafa í loftið í hvert sinn sem breyting er sett inn á `main`.
 
-Þegar `app/index.html` breytist þarf að hækka útgáfunúmerið sem sést neðst á velkomnaskjánum og í stillingum (leitaðu að „útgáfa 62“ í `app/index.html`) og útgáfunúmerið efst í `sw.js` (t.d. `lestrarstund-v62` → `lestrarstund-v63`), annars getur tækið haldið áfram að sýna gömlu útgáfuna. Sama gildir um `sw.js` þegar heimasíðan breytist.
+Þegar `app/index.html` breytist þarf að hækka útgáfunúmerið á þessum stöðum, annars getur tækið haldið áfram að sýna gömlu útgáfuna:
+
+- `Lestrarstund · útgáfa 62` í `app/index.html`. Það sést neðst á velkomnaskjánum og í stillingum.
+- `const V='lestrarstund-v62'` efst í `sw.js` (t.d. `v62` → `v63`).
+- `const APPV=` í `app/index.html`. Það er útgáfunúmerið sem fylgir villutilkynningum.
+
+Þegar heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
 
 Tölurnar á heimasíðunni (t.d. „89 sögur“) eru skrifaðar inn í `index.html`. Uppfærðu þær þegar sögum fjölgar.
 
-Firebase er þegar tengt í þessari útgáfu (verkefnið `lestrarstund`).
-
 ## Aðgangar foreldra (Firebase)
 
-Appið virkar án aðgangs. Þá eru öll gögn aðeins á tækinu, eins og áður. Til að foreldrar geti stofnað aðgang og samstillt á milli tækja þarf að tengja Firebase:
+Appið virkar án aðgangs. Þá eru öll gögn aðeins á tækinu. Foreldrar geta stofnað aðgang og samstillt gögnin á milli tækja.
+
+Firebase er þegar tengt (verkefnið `lestrarstund`) og stillingarnar eru í `const FB_CONFIG=` í `app/index.html`. Ef appið er sett upp á öðru Firebase-verkefni, eða ef `FB_CONFIG` er sett aftur á `null` svo appið virki eingöngu á tækinu, eru skrefin þessi:
 
 1. Farðu á [console.firebase.google.com](https://console.firebase.google.com) og stofnaðu nýtt verkefni (t.d. `lestrarstund`). Slökktu á Google Analytics, appið notar það ekki.
 2. **Authentication** → *Get started* → *Sign-in method*: kveiktu á **Email/Password** og **Google**.
@@ -46,7 +52,7 @@ Appið virkar án aðgangs. Þá eru öll gögn aðeins á tækinu, eins og áð
 4. **Firestore Database** → *Create database* → *Production mode*. Veldu staðsetningu í Evrópu, t.d. `europe-west1` (Belgía). Þetta er ekki hægt að breyta seinna.
 5. **Firestore Database** → *Rules*: afritaðu innihald `firestore.rules` yfir það sem er þar og ýttu á *Publish*.
 6. **Project settings** (tannhjólið) → *Your apps* → veldu vefapp (`</>`), gefðu því nafn og afritaðu `firebaseConfig`.
-7. Opnaðu `app/index.html`, leitaðu að `const FB_CONFIG=null;` og settu stillingarnar inn í staðinn, t.d.:
+7. Opnaðu `app/index.html`, leitaðu að `const FB_CONFIG=` og settu nýju stillingarnar inn í staðinn, t.d.:
 
    ```js
    const FB_CONFIG={apiKey:"…",authDomain:"lestrarstund.firebaseapp.com",projectId:"lestrarstund",appId:"…"};
@@ -59,11 +65,23 @@ Appið virkar án aðgangs. Þá eru öll gögn aðeins á tækinu, eins og áð
 
 - `users/{uid}` vísar á fjölskyldu foreldrisins.
 - `families/{fid}` geymir lista af foreldrum (`members`).
-- `families/{fid}/parts/{hluti}` geymir gögnin: `shared` (krukka, jóladagatal, PIN sem hash), `ubooks`, `made` og eitt skjal fyrir hvern lesanda (`p_p7`, `p_p9`, `p_u…`). Þannig getur hvert barn lesið á sínu tæki án þess að tækin skrifi yfir gögn hvors annars.
+- `families/{fid}/parts/{hluti}` geymir gögnin: `shared` (krukka, jóladagatal, PIN sem hash og aðrar sameiginlegar stillingar), `ubooks`, `made` og eitt skjal fyrir hvern lesanda (`p_p7`, `p_p9`, `p_u…`). Þannig getur hvert barn lesið á sínu tæki án þess að tækin skrifi yfir gögn hvors annars.
 - `invites/{kóði}` geymir boðskóða sem gilda í 7 daga.
 - Upptökur barnanna eru aldrei sendar í skýið. Þær eru aðeins í IndexedDB á tækinu.
 
 Appið hleður Firebase-forritasöfnunum (útgáfa 13.1.0) frá `www.gstatic.com` aðeins ef `FB_CONFIG` er stillt.
+
+### Nafnlaus tölfræði og villutilkynningar
+
+Ef `FB_CONFIG` er stillt sendir appið líka nafnlausa talningu í Firestore, hvort sem foreldri er með aðgang eða ekki. Þetta er sent beint gegnum REST, án Firebase-safnanna. Ekkert nafn, auðkenni, aðgangur eða tæki fylgir.
+
+- `storyStats/{saga}` telur hve oft saga var byrjuð og kláruð, eftir aldurshópi. Undirsöfnin `ends/{síða}` og `quits/{síða}` telja hvaða endi var náð og á hvaða síðu var hætt. Sögur úr Sögusmiðjunni eru ekki taldar.
+- `usage/{ÁÁÁÁ-MM-DD}` telur tæki sem opnuðu appið (`dev`), með aðgang (`acc`), sem lásu síðu (`read`) og ný tæki (`newdev`). Hvert tæki hækkar hvern teljara í mesta lagi einu sinni á dag.
+- `errors/` geymir stuttar villutilkynningar: villuboð, skrá og línu, útgáfu appsins, tegund vafra, gerð tækis, dagsetningu og skjá. Í mesta lagi 5 í hverri heimsókn.
+
+Aðgangsreglurnar leyfa aðeins að hækka teljarana um einn. Aðeins umsjónarmaður má lesa gögnin, og það gerir hann á tölfræðisíðunni (`tolfraedi.html`). Netfang umsjónarmanns er í `STATS_ADMIN` í `app/index.html` og í `isAdmin()` í `firestore.rules`.
+
+Talningin í `storyStats` og `usage` er ekki send þegar appið keyrir á `localhost`, en villutilkynningar eru sendar þaðan líka.
 
 ## Lykilorð foreldra
 
@@ -71,6 +89,6 @@ Foreldrar velja sitt eigið fjögurra stafa lykilorð. Það er geymt sem hash o
 
 ## Áður en appið er opnað almenningi
 
-- Fylla út allt í [HORNKLOFUM] í `PERSONUVERND.md`, `SKILMALAR.md` og sama texta í `index.html` (leitaðu að `const LEGAL=`).
+- Fylla út allt í [HORNKLOFUM] í `PERSONUVERND.md`, `SKILMALAR.md` og sama texta í `index.html` og `app/index.html` (leitaðu að `const LEGAL=` í báðum).
 - Láta lögfræðing lesa textana yfir.
 - Prófa nýskráningu, innskráningu á öðru tæki, boðskóða og eyðingu aðgangs með prufuaðgöngum.
