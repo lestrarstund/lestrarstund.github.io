@@ -32,8 +32,8 @@ Síðan er birt með GitHub Pages úr `main`. Ný útgáfa fer sjálfkrafa í lo
 
 Þegar `app/index.html` breytist þarf að hækka útgáfunúmerið á þessum stöðum, annars getur tækið haldið áfram að sýna gömlu útgáfuna:
 
-- `Lestrarstund · útgáfa 65` í `app/index.html`. Það sést neðst á velkomnaskjánum og í stillingum.
-- `const V='lestrarstund-v65'` efst í `sw.js` (t.d. `v65` → `v66`).
+- `Lestrarstund · útgáfa 66` í `app/index.html`. Það sést neðst á velkomnaskjánum og í stillingum.
+- `const V='lestrarstund-v66'` efst í `sw.js` (t.d. `v66` → `v67`).
 - `const APPV=` í `app/index.html`. Það er útgáfunúmerið sem fylgir villutilkynningum.
 
 Þegar heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
@@ -77,11 +77,14 @@ Ef `FB_CONFIG` er stillt sendir appið líka nafnlausa talningu í Firestore, hv
 
 - `storyStats/{saga}` telur hve oft saga var byrjuð og kláruð, eftir aldurshópi. Undirsöfnin `ends/{síða}` og `quits/{síða}` telja hvaða endi var náð og á hvaða síðu var hætt. Sögur úr Sögusmiðjunni eru ekki taldar.
 - `usage/{ÁÁÁÁ-MM-DD}` telur tæki sem opnuðu appið (`dev`), með aðgang (`acc`), sem lásu síðu (`read`) og ný tæki (`newdev`). Hvert tæki hækkar hvern teljara í mesta lagi einu sinni á dag.
+- `usageDim/{ÁÁÁÁ-MM-DD}` skiptir notkuninni nánar fyrir stjórnborðið. Einu sinni á dag á tæki: stýrikerfi (`os_ios` …), gerð tækis (`t_simi`, `t_spjald`, `t_tolva`), vafri (`b_safari` …), útgáfa (`v66`) og hvort appið er opnað af heimaskjá (`pwa`). Þegar lesið er: klukkustund (`h0`–`h23`) og aldurshópur (`a5`, `a7`, `a9`). Fyrir hverja lestrarstund: `ses`, valin lengd (`m5`–`m60`) og `full` ef allur tíminn var lesinn. Hver skrif hækka einn teljara og nefna hann í reitnum `k`, og reglurnar leyfa aðeins teljara á listanum í `dimOk()`.
 - `errors/` geymir stuttar villutilkynningar: villuboð, skrá og línu, útgáfu appsins, tegund vafra, gerð tækis, dagsetningu og skjá. Í mesta lagi 5 í hverri heimsókn.
 
 Aðgangsreglurnar leyfa aðeins að hækka teljarana um einn. Aðeins umsjónarmaður má lesa gögnin, og það gerir hann á tölfræðisíðunni (`tolfraedi.html`). Netfang umsjónarmanns er í `STATS_ADMIN` í `app/index.html` og í `isAdmin()` í `firestore.rules`.
 
-Talningin í `storyStats` og `usage` er ekki send þegar appið keyrir á `localhost`, en villutilkynningar eru sendar þaðan líka.
+Á stjórnborðinu er hægt að velja tímabil (7, 30 eða 90 daga eða allt) og sækja allar tölurnar sem Markdown-skrá með JSON neðst (hnappurinn „Sækja gögn“).
+
+Talningin í `storyStats`, `usage` og `usageDim` er ekki send þegar appið keyrir á `localhost`, en villutilkynningar eru sendar þaðan líka.
 
 ## Lykilorð foreldra
 
