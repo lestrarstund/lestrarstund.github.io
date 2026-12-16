@@ -80,7 +80,7 @@ Heimasíðan er á `/` og appið á `/app/`.
 Þetta er app fyrir börn. Gættu sérstaklega að eftirfarandi:
 
 - Upptökur barnanna mega aldrei fara í skýið. Þær eru aðeins í IndexedDB á tækinu.
-- Talning á notkun (`storyStats`, `usage`) og villutilkynningar (`errors`) eru nafnlausar. Ekki bæta við auðkennum, nöfnum eða öðrum persónuupplýsingum.
+- Talning á notkun (`storyStats`, `usage`, `usageDim`) og villutilkynningar (`errors`) eru nafnlausar. Ekki bæta við auðkennum, nöfnum eða öðrum persónuupplýsingum.
 - Ekki bæta við rakningu, auglýsingum eða þjónustu þriðja aðila (t.d. Google Analytics).
 - Lykilorð foreldra er fjögurra stafa PIN, geymt sem hash og samstillt á milli tækja. Það læsist tímabundið eftir 5 rangar tilraunir.
 

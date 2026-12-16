@@ -90,6 +90,22 @@ service cloud.firestore {
         && updStep('dev') && updStep('acc') && updStep('read') && updStep('newdev');
     }
 
+    // Nafnlaus skipting á notkun: usageDim/{ÁÁÁÁ-MM-DD}. Hver skrif hækka einn teljara um einn og segja
+    // í reitnum k hvaða teljara (t.d. os_ios, t_spjald, b_safari, v66, pwa, h17, a7, ses, m15, full).
+    // Engin persónuauðkenni. Aðeins umsjónarmaður les.
+    function dimOk(k) {
+      return k is string && k.matches('^(os_(ios|android|mac|win|cros|linux|other)|t_(simi|spjald|tolva)|b_(chrome|safari|edge|firefox|samsung|other)|pwa|v[0-9]{1,4}|h([0-9]|1[0-9]|2[0-3])|a[579]|ses|full|m(5|10|15|20|30|60))$');
+    }
+    match /usageDim/{day} {
+      allow read: if isAdmin();
+      allow create: if day.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$') && dimOk(request.resource.data.k)
+        && request.resource.data.keys().hasOnly(['k', request.resource.data.k])
+        && request.resource.data[request.resource.data.k] == 1;
+      allow update: if day.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$') && dimOk(request.resource.data.k)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['k', request.resource.data.k])
+        && request.resource.data[request.resource.data.k] == resource.data.get(request.resource.data.k, 0) + 1;
+    }
+
     // Nafnlausar villutilkynningar: hver sem er má búa til stutta tilkynningu,
     // aðeins umsjónarmaður má lesa og eyða. Engin persónuauðkenni.
     function shortStr(k, n) { return !(k in request.resource.data) || (request.resource.data[k] is string && request.resource.data[k].size() <= n); }
