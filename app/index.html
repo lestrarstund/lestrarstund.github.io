@@ -2159,7 +2159,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
         <div class="ngh">Sameiginlegt</div><div class="ngrp" id="pNavShared"></div>
         <div class="ngh">Gögn</div><div class="ngrp" id="pNavData"></div>
         <div class="ngh">Hjálp</div><div class="ngrp" id="pNavHelp"></div>
-        <p class="pver" id="pVer">Lestrarstund · útgáfa 63</p>
+        <p class="pver" id="pVer">Lestrarstund · útgáfa 64</p>
       </nav>
       <div class="pmain">
         <button class="pback pback2" id="pBack2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stillingar</button>
@@ -8267,10 +8267,10 @@ function usageBoot(){try{useMark('dev');if(FRESH)useMark('newdev');if(AC.mode===
    Ef villa kemur upp í appinu er send stutt tilkynning í errors/: villuboðin, skrá og lína, útgáfa appsins,
    tegund vafra (t.d. Safari), gerð tækis (sími/spjald/tölva), dagsetning og skjámynd. Ekkert um notandann.
    Mest 5 tilkynningar í hverri heimsókn og hver villa aðeins einu sinni. */
-const APPV='63';
+const APPV='64';
 const ERRSEEN=new Set();
 function errBrowser(){const u=navigator.userAgent||'';return /Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/Firefox\//.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Annað'}
-function errSend(msg,src){try{if(!FB_CONFIG||window.__LS_NOSTAT||navigator.onLine===false)return;msg=String(msg||'').slice(0,300);src=String(src||'').replace(/^https?:\/\/[^/]+\//,'').slice(0,160);
+function errSend(msg,src){try{if(!FB_CONFIG||window.__LS_NOSTAT||navigator.onLine===false)return;msg=String(msg||'').slice(0,300);src=String(src||'').replace(/^https?:\/\/[^/]+\//,'').replace(/[?#][^:]*/,'').slice(0,160);
   if(!msg||/^Script error\.?$/i.test(msg)||/ResizeObserver loop|extension:\/\/|chrome-extension/i.test(msg+src))return;
   const k=msg+'|'+src;if(ERRSEEN.has(k)||ERRSEEN.size>=5)return;ERRSEEN.add(k);
   const w=Math.min(screen.width||0,screen.height||0),sc=(typeof SECTIONS!=='undefined'?SECTIONS.find(s=>{const e=document.getElementById(s);return e&&!e.hidden}):'')||'';
@@ -8286,7 +8286,7 @@ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;if(r&&/(net
 const STATS_ADMIN='aronamagnusson@gmail.com';
 let SFB=null,SDATA=null,SSORT='started',SERR=null;
 function errorsHTML(){if(SERR===null)return '<div class="pcard"><h3>Villur í appinu</h3><p class="pmuted">Ekki tókst að sækja villutilkynningar.</p></div>';
-  const g={};SERR.forEach(e=>{const k=e.m+'|'+e.s;const x=g[k]||(g[k]={m:e.m,s:e.s,n:0,last:'',v:new Set(),b:new Set(),w:new Set(),sc:new Set(),ids:[]});x.n++;if(e.d>x.last)x.last=e.d;x.v.add(e.v);x.b.add(e.b);x.w.add(e.w);if(e.sc)x.sc.add(e.sc);x.ids.push(e.id)});
+  const g={};SERR.forEach(e=>{const es=String(e.s||'').replace(/[?#][^:]*/,''),k=e.m+'|'+es;const x=g[k]||(g[k]={m:e.m,s:es,n:0,last:'',v:new Set(),b:new Set(),w:new Set(),sc:new Set(),ids:[]});x.n++;if(e.d>x.last)x.last=e.d;x.v.add(e.v);x.b.add(e.b);x.w.add(e.w);if(e.sc)x.sc.add(e.sc);x.ids.push(e.id)});
   const rows=Object.values(g).sort((a,b)=>b.last.localeCompare(a.last)||b.n-a.n);
   return `<div class="pcard"><h3>Villur í appinu</h3>${rows.length?`<p class="pmuted">${SERR.length} tilkynningar, ${rows.length} mismunandi villur. Nýjustu efst.</p>${rows.map(x=>`<details class="srow"><summary><span class="stt"><b>${esc(x.m)}</b><small>${esc(x.s||'óþekkt staðsetning')}</small></span><span class="snum">${x.n}×</span><span class="snum">${esc(x.last)}</span><span class="snum"></span></summary><div class="sdet"><p><b>Útgáfur:</b> ${[...x.v].map(esc).join(', ')} · <b>Vafrar:</b> ${[...x.b].map(esc).join(', ')} · <b>Tæki:</b> ${[...x.w].map(esc).join(', ')}${x.sc.size?` · <b>Skjámynd:</b> ${[...x.sc].map(esc).join(', ')}`:''}</p></div></details>`).join('')}<div class="actions"><button class="btn ghost small" id="errClear" type="button">Eyða öllum villutilkynningum</button></div>`:'<p class="pmuted">Engar villur hafa verið tilkynntar.</p>'}</div>`}
 function statsFb(){if(!SFB)SFB=(async()=>{const b=`https://www.gstatic.com/firebasejs/${FBV}/`;
@@ -8396,7 +8396,7 @@ function startSession(min){
   document.body.classList.add('session');setPauseUI(false);$('pauseWrap').hidden=false;$('pauseBtn').hidden=false;
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}
 }
-function readingActive(){return !$('read').hidden&&!document.hidden&&!(T.active&&!T.done&&!T.running)}
+function readingActive(){const r=$('read');return !!r&&!r.hidden&&!document.hidden&&!(T.active&&!T.done&&!T.running)}
 function tick(){
   const now=performance.now();if(readingActive())R.ms+=Math.min(1000,now-R.last);R.last=now;
   if(!T.active||T.done)return;
@@ -10301,7 +10301,7 @@ try{$('wlArt').innerHTML=wlArt()}catch(e){}
 const WLTAGS=['Hver lestrardagur er nýtt ævintýri.','Lestu, veldu og ferðastu um heiminn.','Litlar lestrarstundir, stór ævintýri.','Þar sem lesturinn verður að ævintýri.','Sögur sem krakkar vilja klára.'];
 let WLI=0;try{WLI=(+localStorage.getItem('lestrarstund.tag')+1||0)%WLTAGS.length;localStorage.setItem('lestrarstund.tag',WLI)}catch(e){WLI=Math.floor(Math.random()*WLTAGS.length)}
 $('wlTag').textContent=WLTAGS[WLI];
-setInterval(()=>{if($('welcome').hidden||document.hidden)return;const t=$('wlTag'),go=()=>{WLI=(WLI+1)%WLTAGS.length;t.textContent=WLTAGS[WLI];t.classList.remove('fade')};
+setInterval(()=>{const w=$('welcome');if(!w||w.hidden||document.hidden)return;const t=$('wlTag'),go=()=>{WLI=(WLI+1)%WLTAGS.length;t.textContent=WLTAGS[WLI];t.classList.remove('fade')};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return go();t.classList.add('fade');setTimeout(go,450)},7000);
 
 let MAPBACK=false;
@@ -10767,7 +10767,7 @@ $('acAuto').addEventListener('change',()=>{S.autolock=$('acAuto').checked;save()
 /* ---------- Sjálfvirk læsing foreldrasvæðis ---------- */
 let PLAST=Date.now();
 ['pointerdown','keydown','input','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{PLAST=Date.now()},{capture:true,passive:true}));
-setInterval(()=>{if(!$('parent').hidden&&S.autolock!==false&&Date.now()-PLAST>120000){renderStart();show('start');toast('Foreldrasvæðinu var læst','Það læsist sjálfkrafa eftir 2 mínútur án notkunar.')}},10000);
+setInterval(()=>{const pa=$('parent');if(pa&&!pa.hidden&&S.autolock!==false&&Date.now()-PLAST>120000){renderStart();show('start');toast('Foreldrasvæðinu var læst','Það læsist sjálfkrafa eftir 2 mínútur án notkunar.')}},10000);
 
 $('pauseIc').innerHTML=PAUSE;
 if(location.hash==='#tolfraedi'){window.__LS_NOSTAT=true;openStats()}else if(FRESH)showWelcome();else{renderStart();show('start')}
