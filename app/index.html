@@ -2173,7 +2173,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
         <div class="ngh">Sameiginlegt</div><div class="ngrp" id="pNavShared"></div>
         <div class="ngh">Gögn</div><div class="ngrp" id="pNavData"></div>
         <div class="ngh">Hjálp</div><div class="ngrp" id="pNavHelp"></div>
-        <p class="pver" id="pVer">Lestrarstund · útgáfa 67</p>
+        <p class="pver" id="pVer">Lestrarstund · útgáfa 68</p>
       </nav>
       <div class="pmain">
         <button class="pback pback2" id="pBack2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stillingar</button>
@@ -8545,7 +8545,7 @@ function dimSession(min){try{dimMark('ses');dimMark('m'+(min<=5?5:min<=10?10:min
    Ef villa kemur upp í appinu er send stutt tilkynning í errors/: villuboðin, skrá og lína, útgáfa appsins,
    tegund vafra (t.d. Safari), gerð tækis (sími/spjald/tölva), dagsetning og skjámynd. Ekkert um notandann.
    Mest 5 tilkynningar í hverri heimsókn og hver villa aðeins einu sinni. */
-const APPV='67';
+const APPV='68';
 const ERRSEEN=new Set();
 function errBrowser(){const u=navigator.userAgent||'';return /Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/Firefox\//.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Annað'}
 function errSend(msg,src){try{if(!FB_CONFIG||window.__LS_NOSTAT||navigator.onLine===false)return;msg=String(msg||'').slice(0,300);src=String(src||'').replace(/^https?:\/\/[^/]+\//,'').replace(/[?#][^:]*/,'').slice(0,160);
@@ -10064,7 +10064,17 @@ $('dysTint').addEventListener('click',e=>{const b=e.target.closest('[data-tint]'
 function applyTextPrefs(){dysApply(PR);const st=$('storyText'),fs=PR.settings.fs||0;st.classList.remove('fsm1','fs1','fs2');if(fs)st.classList.add(fs<0?'fsm1':'fs'+fs);
   $('fsDown').disabled=fs<=-1;$('fsUp').disabled=fs>=2;const on=rulerOn();$('rulerBtn').setAttribute('aria-pressed',String(on));$('ruler').hidden=!on;$('rulerNav').hidden=!on;if(on)setRuler(rulerLine)}
 let rulerLine=0;
-function setRuler(n){const st=$('storyText'),lh=parseFloat(getComputedStyle(st).lineHeight)||40,lines=Math.max(1,Math.round(st.scrollHeight/lh));rulerLine=Math.max(0,Math.min(lines-1,n));const r=$('ruler');r.style.top=(st.offsetTop+rulerLine*lh)+'px';r.style.height=lh+'px'}
+/* Lesstikan mælir hvar hver lína er í raun. Línur með atkvæða- og orðahnöppum eru hærri en aðrar,
+   svo ekki má gera ráð fyrir að allar línur séu jafnháar. Skilar miðju hverrar línu miðað við textann. */
+function rulerLines(){const st=$('storyText'),top=st.getBoundingClientRect().top,rg=document.createRange(),R=[];
+  const w=document.createTreeWalker(st,NodeFilter.SHOW_TEXT);let nd;
+  while((nd=w.nextNode())){if(!nd.textContent.trim())continue;rg.selectNodeContents(nd);for(const b of rg.getClientRects())if(b.width>0&&b.height>0)R.push([b.top-top,b.bottom-top])}
+  if(!R.length)return [];const hs=R.map(r=>r[1]-r[0]).sort((a,b)=>a-b),med=hs[hs.length>>1];
+  const L=[];R.filter(r=>r[1]-r[0]<=med*1.5).sort((a,b)=>a[0]-b[0]).forEach(([t,b])=>{const m=(t+b)/2,l=L[L.length-1];if(l&&m>l.t&&m<l.b){l.t=Math.min(l.t,t);l.b=Math.max(l.b,b)}else L.push({t,b})});
+  return L.map(l=>(l.t+l.b)/2)}
+function setRuler(n){const st=$('storyText'),lh=parseFloat(getComputedStyle(st).lineHeight)||40,L=rulerLines();
+  const lines=L.length||Math.max(1,Math.round(st.scrollHeight/lh));rulerLine=Math.max(0,Math.min(lines-1,n));
+  const mid=L.length?L[rulerLine]:rulerLine*lh+lh/2,r=$('ruler');r.style.top=(st.offsetTop+mid-lh/2)+'px';r.style.height=lh+'px'}
 $('fsDown').addEventListener('click',()=>{PR.settings.fs=Math.max(-1,(PR.settings.fs||0)-1);save();applyTextPrefs()});
 $('fsUp').addEventListener('click',()=>{PR.settings.fs=Math.min(2,(PR.settings.fs||0)+1);save();applyTextPrefs()});
 $('rulerBtn').addEventListener('click',()=>{PR.settings.ruler=!rulerOn();save();rulerLine=0;applyTextPrefs()});
@@ -10072,7 +10082,8 @@ $('rlAa').addEventListener('click',()=>{const o=$('page').classList.toggle('aaop
 $('rulerUp').addEventListener('click',()=>setRuler(rulerLine-1));
 $('rulerDn').addEventListener('click',()=>setRuler(rulerLine+1));
 $('textWrap').addEventListener('click',e=>{const s=e.target.closest('.syl');if(s){const on=s.classList.toggle('split');s.textContent=on?s.dataset.s:s.dataset.s.replace(/·/g,'');return}
-  if(rulerOn()&&!e.target.closest('button')){const st=$('storyText'),lh=parseFloat(getComputedStyle(st).lineHeight)||40;setRuler(Math.floor((e.clientY-st.getBoundingClientRect().top)/lh))}});
+  if(rulerOn()&&!e.target.closest('button')){const st=$('storyText'),y=e.clientY-st.getBoundingClientRect().top,L=rulerLines(),lh=parseFloat(getComputedStyle(st).lineHeight)||40;
+    setRuler(L.length?L.reduce((bi,m,i)=>Math.abs(m-y)<Math.abs(L[bi]-y)?i:bi,0):Math.floor(y/lh))}});
 window.addEventListener('resize',()=>{if(PR&&rulerOn()&&!$('read').hidden)setRuler(rulerLine)});
 
 /* ---------- Hvað gerist næst? ---------- */

@@ -32,8 +32,8 @@ Síðan er birt með GitHub Pages úr `main`. Ný útgáfa fer sjálfkrafa í lo
 
 Þegar `app/index.html` breytist þarf að hækka útgáfunúmerið á þessum stöðum, annars getur tækið haldið áfram að sýna gömlu útgáfuna:
 
-- `Lestrarstund · útgáfa 67` í `app/index.html`. Það sést neðst á velkomnaskjánum og í stillingum.
-- `const V='lestrarstund-v67'` efst í `sw.js` (t.d. `v67` → `v68`).
+- `Lestrarstund · útgáfa 68` í `app/index.html`. Það sést neðst á velkomnaskjánum og í stillingum.
+- `const V='lestrarstund-v68'` efst í `sw.js` (t.d. `v68` → `v69`).
 - `const APPV=` í `app/index.html`. Það er útgáfunúmerið sem fylgir villutilkynningum.
 
 Þegar heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
