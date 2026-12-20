@@ -1406,7 +1406,7 @@ button.wps{cursor:pointer}
 body.session.inread:is(.rl-A,.rl-B,.rl-C,.rl-D):has(#pauseWrap)::before{display:none}
 
 /* A: Opin bók */
-body.inread.rl-A{background:radial-gradient(120% 80% at 50% 0%,#8A5A3B,#4E321F) fixed #5B3A26}
+body.inread.rl-A{background:radial-gradient(120% 80% at 50% 0%,#8A5A3B,#4E321F) fixed no-repeat #4E321F}
 body.rl-A #read .readhead{color:#F7E9D4}
 body.rl-A #read .readhead .rs{color:#FBF4E6;font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:0;font-size:1.45rem}
 body.rl-A #rPage,body.rl-A .rtime{background:rgba(255,248,236,.92);color:#5B3A26;box-shadow:none}
@@ -1462,7 +1462,7 @@ body.rl-B .choice::after{border-color:#fff;opacity:.9}
 }
 
 /* C: Ævintýrastígur */
-body.inread.rl-C{background:linear-gradient(180deg,#BFE3FF 0%,#E4F4FF 45%,#FFF6E0 100%) fixed #E4F4FF}
+body.inread.rl-C{background:linear-gradient(180deg,#BFE3FF 0%,#E4F4FF 45%,#FFF6E0 100%) fixed no-repeat #FFF6E0}
 body.rl-C #read .readhead{color:#2B4A6B}
 body.rl-C #read .readhead .rs{color:#1C3A5C}
 body.rl-C #rPage{display:none}
@@ -1644,7 +1644,7 @@ body:is(.rl-A,.rl-C,.rl-D) #read .endbox .btn.ghost{background:#F2F2F7;color:#1C
 body.rl-D .readtools .tool{color:#2E5A41}
 
 /* D: Rólegt og einbeitt */
-body.inread.rl-D{--rlbg:color-mix(in srgb,var(--rlt,#CFEBD9) 30%,#F6FAF7);background:radial-gradient(90% 70% at 15% 5%,color-mix(in srgb,var(--rlt,#CFEBD9) 55%,#fff),transparent 60%),radial-gradient(80% 70% at 95% 95%,#FFF0C9,transparent 60%) fixed var(--rlbg)}
+body.inread.rl-D{--rlbg:color-mix(in srgb,var(--rlt,#CFEBD9) 30%,#F6FAF7);background:radial-gradient(90% 70% at 15% 5%,color-mix(in srgb,var(--rlt,#CFEBD9) 55%,#fff),transparent 60%),radial-gradient(80% 70% at 95% 95%,#FFF0C9,transparent 60%) fixed no-repeat var(--rlbg)}
 body.rl-D #read .readhead{align-items:center}
 body.rl-D #read .readhead .rs{font-size:1.05rem;color:#2E5A41;font-weight:700;order:2}
 body.rl-D #rPage{display:none}
@@ -1710,6 +1710,10 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
 /* tíminn búinn: toastið ljómar */
 .toast.done:not(.out){animation-name:tin,mGlow;animation-duration:.6s,1.6s;animation-delay:0s,.3s;animation-timing-function:ease-out,ease-in-out}
 @keyframes mGlow{0%,100%{box-shadow:var(--shadow-lg,0 10px 30px rgba(0,0,0,.15))}50%{box-shadow:0 0 0 6px rgba(255,201,60,.45),0 10px 30px rgba(0,0,0,.15)}}
+/* útgáfa 69: stjarnan í spurningunum kviknar, næsta spurning rennur inn og umbunin er fyrir miðju */
+.qdots i.pop svg{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.qcard.qturn{animation:turn .36s ease-out both}
+#reward:not([hidden]),#done:not([hidden]){min-height:calc(100dvh - 150px);display:grid;align-content:center}
 @media (prefers-reduced-motion:reduce){.motfx,.motspark,.motfloat,.motstar,.motunlock{display:none!important}#choices .choice.mfade{opacity:1}}
 </style>
 </head>
@@ -1835,10 +1839,10 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
       <div class="wlside">
         <div class="wlmark"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i>Lestrarstund</div>
         <h1>Lestrarstund fyrir alla fjölskylduna</h1>
-        <p class="wllead">Íslenskt lestrarapp fyrir krakka 7–10 ára. Barnið les, velur hvernig sagan fer og safnar stjörnum.</p>
-        <ul class="wlft"><li><i style="background:#0A60D6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><div><b>Sögur þar sem barnið velur leiðina</b><span>Yfir 50 sögur á tveimur þyngdarstigum</span></div></li><li><i style="background:#AF52DE"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0012 3z"/></svg></i><div><b>Byggir upp lesskilning</b><span>Spurningar í lok hverrar sögu dýpka skilning á textanum</span></div></li><li><i style="background:#1E8E3E"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b>Yfirlit fyrir foreldra</b><span>Lestrardagar, mínútur og leshraði</span></div></li><li><i style="background:#C25E00"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r="1"/></svg></i><div><b>Virkar líka án nets</b><span>Í spjaldtölvu og síma</span></div></li></ul>
+        <p class="wllead">Íslenskt lestrarapp fyrir krakka 3–10 ára. Barnið les, velur hvernig sagan fer og safnar stjörnum.</p>
+        <ul class="wlft"><li><i style="background:#0A60D6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><div><b>Sögur þar sem barnið velur leiðina</b><span>Yfir 90 sögur á þremur þyngdarstigum</span></div></li><li><i style="background:#AF52DE"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0012 3z"/></svg></i><div><b>Byggir upp lesskilning</b><span>Spurningar í lok hverrar sögu dýpka skilning á textanum</span></div></li><li><i style="background:#1E8E3E"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b>Yfirlit fyrir foreldra</b><span>Lestrardagar, mínútur og leshraði</span></div></li><li><i style="background:#C25E00"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r="1"/></svg></i><div><b>Virkar líka án nets</b><span>Í spjaldtölvu og síma</span></div></li></ul>
         <div class="wlacts"><button class="obbtn primary" id="wlNew" type="button">Stofna aðgang</button><button class="obbtn soft" id="wlLogin" type="button">Ég er með aðgang: skrá inn</button><button class="obbtn plain" id="wlLocal" type="button">Prófa fyrst án aðgangs</button><button class="obbtn plain wlguide" id="wlGuide" type="button">Hvernig virkar appið?</button></div>
-        <p class="wlfoot"><button type="button" class="oblink" data-legal="privacy">Persónuvernd</button> · <button type="button" class="oblink" data-legal="terms">Skilmálar</button><span class="wlver">Útgáfa 62</span></p>
+        <p class="wlfoot"><button type="button" class="oblink" data-legal="privacy">Persónuvernd</button> · <button type="button" class="oblink" data-legal="terms">Skilmálar</button><span class="wlver" id="wlVer"></span></p>
       </div>
     </div>
   </section>
@@ -2173,7 +2177,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
         <div class="ngh">Sameiginlegt</div><div class="ngrp" id="pNavShared"></div>
         <div class="ngh">Gögn</div><div class="ngrp" id="pNavData"></div>
         <div class="ngh">Hjálp</div><div class="ngrp" id="pNavHelp"></div>
-        <p class="pver" id="pVer">Lestrarstund · útgáfa 68</p>
+        <p class="pver" id="pVer">Lestrarstund · útgáfa 69</p>
       </nav>
       <div class="pmain">
         <button class="pback pback2" id="pBack2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stillingar</button>
@@ -8545,7 +8549,8 @@ function dimSession(min){try{dimMark('ses');dimMark('m'+(min<=5?5:min<=10?10:min
    Ef villa kemur upp í appinu er send stutt tilkynning í errors/: villuboðin, skrá og lína, útgáfa appsins,
    tegund vafra (t.d. Safari), gerð tækis (sími/spjald/tölva), dagsetning og skjámynd. Ekkert um notandann.
    Mest 5 tilkynningar í hverri heimsókn og hver villa aðeins einu sinni. */
-const APPV='68';
+const APPV='69';
+{const e=document.getElementById('wlVer');if(e)e.textContent='Útgáfa '+APPV}
 const ERRSEEN=new Set();
 function errBrowser(){const u=navigator.userAgent||'';return /Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/Firefox\//.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Annað'}
 function errSend(msg,src){try{if(!FB_CONFIG||window.__LS_NOSTAT||navigator.onLine===false)return;msg=String(msg||'').slice(0,300);src=String(src||'').replace(/^https?:\/\/[^/]+\//,'').replace(/[?#][^:]*/,'').slice(0,160);
@@ -8757,6 +8762,10 @@ document.addEventListener('click',async e=>{const s=e.target.closest('[data-ssor
 
 const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const stjornur=n=>n%10===1&&n%100!==11?`${n} stjarna`:`${n} stjörnur`;
+/* nafn lesandans, eða tómt ef það er sjálfgefið (t.d. „9 ára“) */
+const eigiNafn=p=>p&&p.name&&!/\d/.test(p.name)?p.name:'';
+/* þolfall, t.d. „Þú fékkst eina stjörnu“, „21 stjörnu“, „3 stjörnur“ */
+const stjornurTf=n=>n===1?'eina stjörnu':n%10===1&&n%100!==11?`${n} stjörnu`:`${n} stjörnur`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const richText=t=>esc(t).replace(/\{([^|}]+)\|([^}]+)\}/g,(m,w,d)=>`<button type="button" class="word" data-def="${d}">${w}</button>`);
 const plain=t=>t.replace(/\{([^|}]+)\|[^}]+\}/g,'$1');
@@ -8822,7 +8831,7 @@ function finishReading(){
   if(cur){cur.done=full;cur.read=Math.round(el/1000)}
   pg=null;endSession();$('toasts').innerHTML='';
   $('doneStars').innerHTML=full?STARSVG:'';
-  $('doneTitle').textContent=`Vel gert, ${PR.name}!`;
+  $('doneTitle').textContent=eigiNafn(PR)?`Vel gert, ${eigiNafn(PR)}!`:'Vel gert!';
   const mt=mins===1?'eina mínútu':`${mins} mínútur`;
   $('doneText').textContent=full?`Þú last í ${mt} í dag. Lestrardagurinn er kominn í vikuna.`:`Þú last í ${mt} í dag. Til að fá stjörnu í vikuna þarf að lesa allan tímann.`;
   show('done');
@@ -8955,10 +8964,14 @@ const THC=new Map();let THIO=null,THT=0;
 function bgFill(){const els=[...document.querySelectorAll('.lazyth')].slice(0,6);els.forEach(fillThumb);if(document.querySelector('.lazyth'))THT=setTimeout(bgFill,80)}
 const thumbKey=st=>`${st.thumb}|${st.id}|${PR?`${PR.avatar||''}${JSON.stringify(PR.avMine||'')}`:''}`;
 function thumbHTML(st){return THC.get(thumbKey(st))||`<span class="lazyth" data-th="${st.id}"></span>`}
-function fillThumb(el){const st=STORIES[el.dataset.th];if(!st||!el.isConnected)return;const k=thumbKey(st);let h=THC.get(k);if(!h){h=svgWrap(drawScene(st.thumb,st.id),'');THC.set(k,h)}el.outerHTML=h}
+/* fade: kápan birtist mjúklega þegar hún kemur inn á skjáinn (útgáfa 69) */
+function fillThumb(el,fade){const st=STORIES[el.dataset.th];if(!st||!el.isConnected)return;const k=thumbKey(st);let h=THC.get(k);if(!h){h=svgWrap(drawScene(st.thumb,st.id),'');THC.set(k,h)}
+  if(!fade||!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){el.outerHTML=h;return}
+  const t=document.createElement('template');t.innerHTML=h;const n=t.content.firstElementChild;if(!n){el.outerHTML=h;return}
+  el.replaceWith(n);n.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out'})}
 function lazyThumbs(){const els=document.querySelectorAll('.lazyth:not([data-obs])');if(!els.length)return;clearTimeout(THT);THT=setTimeout(bgFill,1500);
   if(!('IntersectionObserver' in window)){els.forEach(fillThumb);return}
-  if(!THIO)THIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){THIO.unobserve(e.target);fillThumb(e.target)}}),{rootMargin:'400px 0px'});
+  if(!THIO)THIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){THIO.unobserve(e.target);fillThumb(e.target,true)}}),{rootMargin:'400px 0px'});
   els.forEach(el=>{el.dataset.obs='1';THIO.observe(el)})}
 function card(st){const found=(PR.endings[st.id]||[]).length,total=st.endings.length,bp=(PR.books||{})[st.id]||0;
   const meta=st.book?`<span class="bkpos">${bp?`Næst: kafli ${bp+1} af ${st.len}`:`${st.len} kaflar`}</span>`:`<span class="ends" title="Endar fundnir: ${found} af ${total}">${Array.from({length:total},(_,i)=>`<i class="${i<found?'on':''}">${STARSVG}</i>`).join('')}</span>`;
@@ -8991,13 +9004,13 @@ function renderHome(){
   if(jo&&!PR.jumpSeen&&PR.settings.jump!=='on'){PR.jumpSeen=true;save();setTimeout(()=>toast('Nýjar sögur opnuðust!','Þú lest svo vel að nú máttu prófa sögur fyrir 9–10 ára.',{kind:'done',ms:9000}),400)}
   $('shelf').innerHTML=shelfHTML(PR);
   const nw=wordList(PR).length;$('wordCnt').textContent=nw;$('wordDueDot').hidden=!wordsDue(PR);
-  if(PR.homeNote){const h=PR.homeNote;PR.homeNote=null;save();setTimeout(()=>toast('Heimalesturinn þinn var skráður!',(h.n?`Þú fékkst ${stjornur(h.n)} fyrir ${h.min} mínútur.`:`${h.min} mínútur bættust við.`)+(h.day?(worldOpen(PR)?' Þú flaugst líka til næsta lands.':' Þú færðist líka á næsta stað á Íslandskortinu.'):''),{kind:'done',ms:9000}),700)}
-  if(PR.gift>0){const n=PR.gift;PR.gift=0;save();toast(`Þú fékkst ${stjornur(n)} frá mömmu eða pabba!`,'Vel gert að lesa!',{kind:'done',ms:9000})}
+  if(PR.homeNote){const h=PR.homeNote;PR.homeNote=null;save();setTimeout(()=>toast('Heimalesturinn þinn var skráður!',(h.n?`Þú fékkst ${stjornurTf(h.n)} fyrir ${h.min} mínútur.`:`${h.min} mínútur bættust við.`)+(h.day?(worldOpen(PR)?' Þú flaugst líka til næsta lands.':' Þú færðist líka á næsta stað á Íslandskortinu.'):''),{kind:'done',ms:9000}),700)}
+  if(PR.gift>0){const n=PR.gift;PR.gift=0;save();toast(`Þú fékkst ${stjornurTf(n)} frá mömmu eða pabba!`,'Vel gert að lesa!',{kind:'done',ms:9000})}
   $('advCard').hidden=!S.xmas.on;if(S.xmas.on){$('advCount').textContent=`${advCount(PR)} af 24 gluggum opnaðir`;if(!$('advThumb').firstChild)$('advThumb').innerHTML=svgWrap(drawScene('adv_thumb',null,false),'')}
   worldNote();$('tripCard').innerHTML=worldOpen(PR)?worldCardHTML(PR):tripHTML(PR);$('tripOpen').onclick=()=>{if(worldOpen(PR)){renderWorld();show('world')}else{renderTrip();show('trip')}};{const b=$('wCurBtn');if(b)b.onclick=()=>openCountry(wpos(PR)-1,'home')}worldIntro();
   const nine=PR.age===9;$('buddyOpen').hidden=!nine||!!S.profiles.p7.off;$('mkOpen').hidden=!nine;$('buddyLbl').textContent='Lesa fyrir litla bróður';
-  if(PR.bud>0){const n=PR.bud;PR.bud=0;save();setTimeout(()=>toast(`${PR.budFrom||'Stóri bróðir'} las fyrir þig!`,n===1?'Þú færð eina stjörnu.':`Þú færð ${stjornur(n)}.`,{kind:'done',ms:9000}),600)}
-  if(PR.madeNote){const m=PR.madeNote;PR.madeNote=null;save();setTimeout(()=>toast(`${m.from} las söguna þína!`,`„${m.title}“. Þú færð eina stjörnu.`,{kind:'done',ms:9000}),900)}
+  if(PR.bud>0){const n=PR.bud;PR.bud=0;save();setTimeout(()=>toast(`${PR.budFrom||'Stóri bróðir'} las fyrir þig!`,`Þú færð ${stjornurTf(n)}.`,{kind:'done',ms:9000}),600)}
+  if(PR.madeNote){const m=PR.madeNote;PR.madeNote=null;save();setTimeout(()=>toast(m.from?`${m.from} las söguna þína!`:'Sagan þín var lesin!',`„${m.title}“. Þú færð eina stjörnu.`,{kind:'done',ms:9000}),900)}
 }
 
 /* ---------- Útlit A: hringir og haus ---------- */
@@ -9178,13 +9191,14 @@ function startQuiz(){
   Q={items,i:0,score:0,res:[],mode:'story'};
   show('quiz');renderQ();
 }
-function dots(){$('qDots').innerHTML=Q.items.map((_,i)=>`<i class="${i<Q.score?'on':''}">${STARSVG}</i>`).join('')}
+function dots(){const was=Q.lit||0;Q.lit=Q.score;$('qDots').innerHTML=Q.items.map((_,i)=>`<i class="${i<Q.score?'on':''}${i>=was&&i<Q.score?' pop':''}">${STARSVG}</i>`).join('')}
 function renderQ(){
   const it=Q.items[Q.i],n=Q.items.length;dots();
   $('qNum').textContent=`Spurning ${Q.i+1} af ${n}`+(it.type==='seq'?' · Ýttu fyrst á það sem gerðist fyrst.':'');
   $('qText').textContent=pers(it.text);$('qFeed').textContent='';$('qNext').hidden=true;
   if(it.type==='mc')$('qOpts').innerHTML=it.opts.map((o,i)=>`<button class="qopt" type="button" data-i="${i}">${esc(o.t)}</button>`).join('');
   else $('qOpts').innerHTML=it.events.map((ev,i)=>`<button class="qopt seq" type="button" data-i="${i}"><span class="badge"></span><span>${esc(ev.t)}</span></button>`).join('');
+  const qc=$('qOpts').parentElement;qc.classList.remove('qturn');if(Q.i>0){void qc.offsetWidth;qc.classList.add('qturn')}
   $('qOpts').querySelector('button').focus({preventScroll:true});
 }
 function afterAnswer(){dots();const last=Q.i===Q.items.length-1;$('qNext').textContent=last?'Sjá stjörnurnar':'Næsta spurning';$('qNext').hidden=false;$('qNext').focus({preventScroll:true})}
@@ -9216,7 +9230,7 @@ function finishQuiz(){
   if(Q.mode==='words'){const earned=Math.max(1,Math.ceil(Q.score/2));addStars(PR,earned);PR.wordRev=Date.now();save();
     $('bigStars').innerHTML=Array.from({length:earned},()=>STARSVG).join('');
     $('rTitle').textContent=Q.score===n0?'Þú kannt öll orðin!':Q.score>0?'Vel gert!':'Gott að æfa sig!';
-    $('rText').textContent=`Þú svaraðir ${Q.score} af ${n0} rétt og færð ${stjornur(earned)} fyrir upprifjunina.`;
+    $('rText').textContent=`Þú svaraðir ${Q.score} af ${n0} rétt og færð ${stjornurTf(earned)} fyrir upprifjunina.`;
     $('rTotal').textContent=`Stjörnusafnið þitt: ${stjornur(PR.stars)}`;rJarSet();
     show('reward');return}
   if(Q.mode==='chapter'){const earned=Q.score;if(earned)addStars(PR,earned);(PR.books=PR.books||{})[run.story]=Q.ch;
@@ -9224,20 +9238,20 @@ function finishQuiz(){
     $('rAgain').hidden=true;$('rPick').textContent=`Lesa kafla ${Q.ch+1}`;
     $('bigStars').innerHTML=Array.from({length:earned},()=>STARSVG).join('');
     $('rTitle').textContent=`Kafli ${Q.ch} er búinn!`;
-    $('rText').textContent=earned?`Þú svaraðir ${Q.score} af ${n0} rétt og færð ${stjornur(earned)}.`:'Gott að reyna! Þú getur flett aftur í bókinni og rifjað upp kaflann.';
+    $('rText').textContent=earned?`Þú svaraðir ${Q.score} af ${n0} rétt og færð ${stjornurTf(earned)}.`:'Gott að reyna! Þú getur flett aftur í bókinni og rifjað upp kaflann.';
     $('rTotal').textContent=`Stjörnusafnið þitt: ${stjornur(PR.stars)}`;rJarSet();
     show('reward');return}
   const earned=Q.score+1;addStars(PR,earned);const fst=STORIES[run.story];if(fst.book)(PR.books=PR.books||{})[run.story]=0;
   if(fst.advent){PR.advent[fst.advent]=true;Q.advent=true;$('rAgain').hidden=true;$('rPick').textContent='Aftur í jóladagatalið';if(advCount(PR)===24&&!PR.certs.some(c=>c.what==='Jóladagatalið'))lastCert=addCert(PR,'Jóladagatalið','fyrir að hjálpa Kertasníki að finna leyniorðið JÓLALJÓS og kveikja á jólaluktinni.')}
   else if(fst.book)lastCert=addCert(PR,fst.title,'fyrir að lesa alla bókina og svara spurningum úr henni.');
   else if(run.allEnds)lastCert=addCert(PR,fst.title,'fyrir að finna alla endana í sögunni.');
-  if(fst.made&&PR.age===7){const au=S.profiles[fst.author];if(au&&au!==PR){addStars(au,1);au.madeNote={from:PR.name,title:fst.title}}}
+  if(fst.made&&PR.age===7){const au=S.profiles[fst.author];if(au&&au!==PR){addStars(au,1);au.madeNote={from:eigiNafn(PR),title:fst.title}}}
   $('rCert').hidden=!lastCert;
   if(curStory){const qq=STORIES[run.story].book&&curStory.quiz?curStory.quiz:[0,0];curStory.quiz=[qq[0]+Q.score,qq[1]+Q.items.length];curStory.qd=(STORIES[run.story].book?(curStory.qd||[]):[]).concat(Q.res)}save();
   $('bigStars').innerHTML=Array.from({length:earned},()=>STARSVG).join('');
   const n=Q.items.length;
   $('rTitle').textContent=T.done?'Lestri dagsins lokið!':Q.score===n?'Frábært!':Q.score>0?'Vel gert!':'Gott hjá þér!';
-  $('rText').textContent=(n?`Þú fékkst ${stjornur(earned)}: eina fyrir lesturinn og ${Q.score===1?'eina':Q.score} fyrir rétt svör.`:'Þú fékkst eina stjörnu fyrir að klára bókina.')+(T.done?' Sjáumst aftur á morgun!':'');
+  $('rText').textContent=(!n?'Þú fékkst eina stjörnu fyrir að klára bókina.':!Q.score?'Þú fékkst eina stjörnu fyrir lesturinn. Prófaðu aftur, þá nærðu kannski fleiri stjörnum!':`Þú fékkst ${stjornurTf(earned)}: eina fyrir lesturinn og ${Q.score===1?'eina fyrir rétt svar':Q.score+' fyrir rétt svör'}.`)+(T.done?' Sjáumst aftur á morgun!':'');
   $('rTotal').textContent=`Stjörnusafnið þitt: ${stjornur(PR.stars)}`;
   rJarSet();
   show('reward');
@@ -9337,7 +9351,7 @@ function renderParent(){
 $('giveBtns').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;
   const n=+b.dataset.n,before=PP.stars;PP.stars=Math.max(0,PP.stars+n);const real=PP.stars-before;
   PP.gift=Math.max(0,PP.gift+real);if(jarOn()){const J=jarOf(PP);J.n=Math.max(0,J.n+real)}if(real)PP.log.push({t:Date.now(),n:real});save();renderParent();
-  $('giveFeed').textContent=real>0?`${stjornur(real)} bætt við. Samtals: ${stjornur(PP.stars)}.`:real<0?`Ein stjarna tekin af. Samtals: ${stjornur(PP.stars)}.`:'Engin stjarna til að taka af.'});
+  $('giveFeed').textContent=real>0?`${real===1?'Einni stjörnu':real+' stjörnum'} bætt við. Samtals: ${stjornur(PP.stars)}.`:real<0?`Ein stjarna tekin af. Samtals: ${stjornur(PP.stars)}.`:'Engin stjarna til að taka af.'});
 $('wipeBtn').addEventListener('click',()=>{$('wipeBtn').hidden=true;$('wipeConfirm').hidden=false;$('wipeNo').focus()});
 $('wipeNo').addEventListener('click',()=>{$('wipeConfirm').hidden=true;$('wipeBtn').hidden=false});
 $('wipeYes').addEventListener('click',()=>{if(REC.ok)recAll(pidOf(PP)).then(L=>Promise.all(L.map(r=>recDel(r.id)))).catch(()=>{});const keep=PP.settings,nm=PP.name;Object.assign(PP,DEFP(PP.age,nm),{settings:keep});if(PP===PR){cur=null;curStory=null}save();$('wipeConfirm').hidden=true;$('wipeBtn').hidden=false;renderParent();$('giveFeed').textContent='Öllum lestrargögnum var eytt.'});
@@ -9637,7 +9651,7 @@ function renderHomeRead(){const L=hrBooks();
   $('hrMinVal').textContent=`${HR.min} mín`;$('hrMinus').disabled=HR.min<=1;$('hrPlus').disabled=HR.min>=240;
   $('hrWhen').innerHTML=['Í dag','Í gær','Í fyrradag'].map((l,i)=>`<button type="button" class="chip" role="radio" aria-checked="${HR.when===i}" data-hw="${i}">${l}</button>`).join('');
   const k=hrKey(),left=homeStarsLeft(PR,k),n=Math.min(Math.floor(HR.min/HR_PER),left);
-  $('hrPrev').innerHTML=n?`Þú færð <b>${stjornur(n)}</b> fyrir ${HR.min} mínútur.`:left?`Lestu í að minnsta kosti 5 mínútur til að fá stjörnu.`:`Þú hefur þegar fengið ${HR_MAX} stjörnur fyrir heimalestur ${hrWhenTx()}. Mínúturnar teljast samt með!`;
+  $('hrPrev').innerHTML=n?`Þú færð <b>${stjornurTf(n)}</b> fyrir ${HR.min} mínútur.`:left?`Lestu í að minnsta kosti 5 mínútur til að fá stjörnu.`:`Þú hefur þegar fengið ${HR_MAX} stjörnur fyrir heimalestur ${hrWhenTx()}. Mínúturnar teljast samt með!`;
   hrCheck()}
 $('hrBooks').addEventListener('click',e=>{const b=e.target.closest('[data-hb]');if(!b)return;HR.book=b.dataset.hb;renderHomeRead();hrPrefill();if(HR.book==='__other')$('hrOther').focus()});
 function holdRep(btn,fn){let t1=0,t2=0;const stop=()=>{clearTimeout(t1);clearInterval(t2)};
@@ -9660,8 +9674,8 @@ function hrPress(k){
   if(HR.pin.length>=4)return;HR.pin+=k;hrDotsUI();if(HR.pin.length<4)return;
   tryPin(HR.pin).then(r=>{if(r==='ok'){HR.pin='';const book=HR.book==='__other'?$('hrOther').value.trim().slice(0,50):HR.book;const pg=readPages('hrPf','hrPt');const e=addHome(PR,hrKey(),HR.min,book,false,pg.err?null:pg);
     $('hrLock').hidden=true;$('hrDone').hidden=false;$('hrStars').innerHTML=STARSVG.repeat(Math.max(1,Math.min(4,e.stars)));
-    $('hrDoneT').textContent=`Vel gert, ${PR.name}!`;const ptx=pagesTx(e);
-    $('hrDoneTx').textContent=(e.stars?`Þú fékkst ${stjornur(e.stars)} fyrir að lesa${book?' '+book:''}${ptx?` (${ptx})`:''} í ${HR.min} mínútur.`:`${HR.min} mínútur${ptx?` (${ptx})`:''} bættust við lesturinn ${hrWhenTx()}.`)+(e.day?' Þetta telst sem lestrardagur og þú færist á næsta stað á Íslandskortinu!':'');
+    $('hrDoneT').textContent=eigiNafn(PR)?`Vel gert, ${eigiNafn(PR)}!`:'Vel gert!';const ptx=pagesTx(e);
+    $('hrDoneTx').textContent=(e.stars?`Þú fékkst ${stjornurTf(e.stars)} fyrir að lesa${book?' '+book:''}${ptx?` (${ptx})`:''} í ${HR.min} mínútur.`:`${HR.min} mínútur${ptx?` (${ptx})`:''} bættust við lesturinn ${hrWhenTx()}.`)+(e.day?' Þetta telst sem lestrardagur og þú færist á næsta stað á Íslandskortinu!':'');
     return}
   $('hrErr').textContent=pinErrText(r);const d=$('hrDots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');setTimeout(()=>{HR.pin='';hrDotsUI()},500)})}
 $('hrPad').addEventListener('click',e=>{const b=e.target.closest('.key[data-hk]');if(b)hrPress(b.dataset.hk)});
@@ -9675,7 +9689,7 @@ $('phAdd').addEventListener('click',()=>{const k=$('phDate').value,m=Math.round(
   if(!(m>=1&&m<=180)){$('phFeed').textContent='Skráðu mínútur á bilinu 1 til 180.';return}
   const pg=readPages('phPf','phPt');if(pg.err){$('phFeed').textContent=pg.err;return}
   const e=addHome(PP,k,m,$('phBook').value.trim().slice(0,50),true,pg);$('phPf').value='';$('phPt').value='';PP.homeNote={n:(PP.homeNote?PP.homeNote.n:0)+e.stars,min:(PP.homeNote?PP.homeNote.min:0)+m,day:(PP.homeNote&&PP.homeNote.day)||e.day};save();
-  $('phFeed').textContent=`Skráð: ${m} mín.${e.stars?` ${PP.name} fær ${stjornur(e.stars)}.`:' Stjörnuhámarki dagsins var þegar náð.'}${e.day?' Dagurinn telst sem lestrardagur.':''}`;renderParent()});
+  $('phFeed').textContent=`Skráð: ${m} mín.${e.stars?` ${PP.name} fær ${stjornurTf(e.stars)}.`:' Stjörnuhámarki dagsins var þegar náð.'}${e.day?' Dagurinn telst sem lestrardagur.':''}`;renderParent()});
 $('phList').addEventListener('click',e=>{const b=e.target.closest('[data-hdel]');if(!b)return;delHome(PP,b.dataset.hdel);$('phFeed').textContent='Færslunni var eytt og stjörnurnar dregnar frá.';renderParent()});
 
 /* ---------- Fleiri lesendur ---------- */
@@ -10432,7 +10446,7 @@ $('wpBack').addEventListener('click',()=>{renderWorld();show('world')});
 
 /* Hringnum lokið: heimsferðin opnast */
 function renderWOpen(){const p=PR,early=(p.trip||0)<TRIP.length;
-  $('woH').textContent=early?'Nú getur þú ferðast um heiminn!':`Þú fórst allan hringinn, ${p.name}!`;
+  $('woH').textContent=early?'Nú getur þú ferðast um heiminn!':(eigiNafn(p)?`Þú fórst allan hringinn, ${eigiNafn(p)}!`:'Þú fórst allan hringinn!');
   $('woEy').textContent=early?'Ný ferð opnaðist':'Ferðalaginu um Ísland er lokið';
   $('woLead').textContent=(early?'Mamma eða pabbi opnuðu ferðalagið um heiminn fyrir þig. ':`Þú last í ${TRIP.length} daga og heimsóttir alla staðina á Íslandi. `)+'Nú færð þú vegabréf og getur flogið út í heim. Á hverjum lestrardegi ferðu til nýs lands.';
   $('woFlags').innerHTML=WORLD.slice(0,11).map(w=>wflag(w.k,34)).join('')+`<span>+ ${WTOT-11} lönd og bónus</span>`}
@@ -10866,7 +10880,7 @@ $('buddyOpen').addEventListener('click',()=>{renderBuddy();show('buddy')});
 $('buddyBack').addEventListener('click',()=>{renderHome();show('home')});
 $('cardsM').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
 $('cardsBud').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story,{buddy:true})});
-function buddyFinish(){const kid7=S.profiles.p7;addStars(PR,2);addStars(kid7,1);kid7.bud=(kid7.bud||0)+1;kid7.budFrom=PR.name;save();
+function buddyFinish(){const kid7=S.profiles.p7;addStars(PR,2);addStars(kid7,1);kid7.bud=(kid7.bud||0)+1;kid7.budFrom=eigiNafn(PR);save();
   $('rAgain').hidden=true;$('rCert').hidden=true;$('rPick').textContent='Aftur á forsíðuna';Q={mode:'buddy',items:[],i:0,score:0};
   $('bigStars').innerHTML=STARSVG+STARSVG;$('rTitle').textContent='Takk fyrir upplesturinn!';
   $('rText').textContent=`Þú last „${STORIES[run.story].title}“ upphátt fyrir litla bróður þinn. Þú færð tvær stjörnur og ${nm(kid7)} fær eina.`;
