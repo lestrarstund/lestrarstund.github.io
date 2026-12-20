@@ -345,7 +345,7 @@ dialog::backdrop{background:rgba(20,24,32,.45);-webkit-backdrop-filter:blur(4px)
   </div>
   <div class="wrap">
     <div class="stats" role="list" aria-label="Lestrarstund í tölum">
-      <div role="listitem"><b style="color:var(--blue)">89</b><span>sögur á þremur þyngdarstigum</span></div>
+      <div role="listitem"><b style="color:var(--blue)">93</b><span>sögur á þremur þyngdarstigum</span></div>
       <div role="listitem"><b style="color:var(--orange)">23</b><span>staðir á Íslandskortinu</span></div>
       <div role="listitem"><b style="color:var(--green)">30</b><span>lönd í ferðinni um heiminn</span></div>
       <div role="listitem"><b style="color:var(--pink)">24</b><span>gluggar í jóladagatalinu</span></div>
@@ -712,9 +712,9 @@ dialog::backdrop{background:rgba(20,24,32,.45);-webkit-backdrop-filter:blur(4px)
         <li>Ýttu á Deila-táknið <span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></span> neðst eða efst á skjánum.</li>
         <li>Veldu „Bæta á heimaskjá“ og ýttu á „Bæta við“.</li></ol></details>
       <details data-os="android"><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg>Android</summary><ol>
-        <li>Opnaðu þessa síðu í Chrome.</li>
-        <li>Ýttu á ⋮ efst í horninu.</li>
-        <li>Veldu „Setja upp forrit“ eða „Bæta á heimaskjá“.</li></ol></details>
+        <li>Opnaðu þessa síðu í Chrome eða Samsung Internet.</li>
+        <li>Í Chrome: ýttu á ⋮ efst í horninu og veldu „Setja upp forrit“ eða „Bæta á heimaskjá“.</li>
+        <li>Í Samsung Internet: ýttu á valmyndina ☰ og veldu að bæta síðunni við heimaskjáinn (á ensku „Add page to“ og svo „Home screen“).</li></ol></details>
       <details data-os="desktop"><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM2 19h20"/></svg>Tölva</summary><ol>
         <li>Í Chrome eða Edge: ýttu á uppsetningartáknið hægra megin í vefslóðarstikunni.</li>
         <li>Í Safari á Mac: veldu Skrá → „Bæta við Dock“.</li>
@@ -743,7 +743,7 @@ const LEGAL={"privacy": {"title": "Persónuverndarstefna", "html": "<p>Síðast 
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#instBtn').hidden=false});
   window.addEventListener('appinstalled',()=>{deferred=null;$('#instBtn').hidden=true;$('#instOk').hidden=false});
   $('#instBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{const r=await deferred.userChoice;if(r&&r.outcome==='accepted'){$('#instBtn').hidden=true;$('#instOk').hidden=false}}catch(e){}deferred=null});
-  const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua)||(/Linux/.test(ua)&&!/CrOS/.test(ua)&&navigator.maxTouchPoints>1);
   const os=ios?'ios':android?'android':'desktop';
   const box=$('.howto'),mine=box.querySelector(`[data-os="${os}"]`);box.prepend(mine);
   document.addEventListener('click',e=>{
