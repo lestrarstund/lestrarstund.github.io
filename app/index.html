@@ -3840,13 +3840,12 @@ Object.assign(SC,{
   rf_mom:()=>mynd('refur7/rf_mom.webp'),
   rf_beach:()=>mynd('refur7/rf_beach.webp')+hitR('fish','Lítill fiskur',205,219,36,20)+hitR('shell','Skel',271,218,22,20)+hitR('rock','Steinn',365,221,30,18),
   rf_play:()=>mynd('refur7/rf_play.webp'),
-  rf_puffin:()=>`${sky()}${cloud(80,30,.7)}<rect y="130" width="400" height="110" fill="url(#gSea)"/><path d="M180 240 L200 120 Q260 96 330 110 L400 120 V240Z" fill="#7E7A8A"/><path d="M200 120 Q260 96 330 110 L400 120 V132 L196 140Z" fill="#7DBB62"/>`+hit('puffin','Lundinn með fiskana',puffin(300,128,.8)+`<g transform="translate(306 72)">${fishIcon(0,0)}</g>`,300,100,30)+hit('gull','Fugl',swallow(110,60,1),110,60,24)+fox(110,236,.6,{sit:true}),
+  rf_puffin:()=>mynd('refur7/rf_puffin.webp',0,'#DEE8EA')+hitR('puffin','Lundinn með fiskana',250,108,32,42)+hitR('puffin2','Lundi án fiska',340,116,30,42)+hitR('tern','Kría',92,55,40,30),
   rf_gull:()=>mynd('refur7/rf_gull.webp'),
   rf_berries:()=>mynd('refur7/rf_berries.webp')+hitR('blue','Bláberin',195,183,55,28)+hitR('crow','Krækiberin',310,186,48,26),
   rf_snow:()=>mynd('refur7/rf_snow.webp',0,'#C3D6DE'),
   rf_white:()=>mynd('refur7/rf_white.webp',0,'#C3D6DE')+hitR('rock','Steinn í snjónum',89,209,32,18)+hitR('fox','Mói í snjónum',242,192,32,34)+hitR('hare','Snjóskafl',336,186,48,18),
-  /* Sama greni og á fyrstu síðunni, speglað: nú er Mói sjálfur orðinn pabbi */
-  rf_family:()=>mynd('refur7/rf_den.webp',true),
+  rf_family:()=>mynd('refur7/rf_family.webp'),
   rf_hiker:()=>mynd('refur7/rf_hiker.webp'),
 
   /* Fyrirliðinn (9) */
@@ -4713,7 +4712,7 @@ Object.assign(STORIES,{
     {task:{type:'tap',prompt:'Ýttu á minnsta yrðlinginn.',answer:'moi',hint:'Lestu aftur. Hver er minnstur?',good:'Rétt! Þetta er Mói.'}}),
   rf2a:P('Mói stingur trýninu út úr greninu og læðist svo út. Úti er bjart, þótt klukkan sé orðin margt. Á Íslandi er nefnilega bjart nánast allan sólarhringinn á sumrin. Mói sér fjöll, læk og fullt af blómum.','rf_out',
     [['Fara með pabba í fjöruna','rf3a'],['Leika við systkinin','rf3b']],['Hvenær er bjart nánast allan sólarhringinn?',['Á sumrin','Á veturna','Aldrei']],'Mói kíkir út úr greninu'),
-  rf2b:P('Mói kúrir hjá mömmu sinni. Feldurinn hennar er brúnn og mjúkur. Hún sleikir hann á eyranu. Pabbi er úti að sækja mat. Hjá refum hjálpast bæði mamman og pabbinn við að gæta unganna.','rf_mom',
+  rf2b:P('Mói kúrir hjá mömmu sinni. Feldurinn hennar er grábrúnn og mjúkur. Hún sleikir hann á eyranu. Pabbi er úti að sækja mat. Hjá refum hjálpast bæði mamman og pabbinn við að gæta unganna.','rf_mom',
     [['Fara með pabba í fjöruna','rf3a'],['Leika við systkinin','rf3b']],['Hver hjálpar til við að gæta unganna?',['Bæði mamman og pabbinn','Enginn','Bara afinn']],'Mói kúrir hjá mömmu'),
   rf3a:P('Pabbi fer með Móa niður í fjöru. Þar er margt gott að borða. Pabbi finnur lítinn fisk sem skolaðist á land. Mói finnur skel og þefar af henni. Refir borða margt, til dæmis fugla, egg, fisk og ber.','rf_beach',
     [['Hitta lundann','rf4a'],['Fela sig fyrir mávinum','rf4b']],['Hvað fann pabbi í fjörunni?',['Lítinn fisk','Bolta','Skó']],'Pabbi og Mói fara í fjöruna',
@@ -10033,7 +10032,7 @@ góð·hjart heil·brigð hrí·fu·skaft hús·rá·ðend hús·vegg lang·stæ
 næ·tur·skúf ofn·op sam·stund stein·efn svefn·eit tin·nu·stein trjá·grein tö·fra·svefn ul·lar·á·breið upp·ur ör·skots·stund
 þak·skíf þrek·vax spjóts·odd
 `);
-const SYLB=['ein|egg','strætis|vagn','jólasveina|hjálp','mjólkur|glas','stekkja|staur','við|skil','baksturs|keppn','jóla|bak','piparköku|karl','hreindýrs|kálf','|kálf','skóla|dag','bóka|safn','sjó|ræningj','|kepp','|ferð','at|vinn','af|greiðsl','aska|sleik','beina|grind','bíla|stæð','bý|flug','eld|jötn','fimleika|stjarn','fjólu|blá','fjöl|skyld','fótbolta|skól',
+const SYLB=['ein|egg','grá|brún','strætis|vagn','jólasveina|hjálp','mjólkur|glas','stekkja|staur','við|skil','baksturs|keppn','jóla|bak','piparköku|karl','hreindýrs|kálf','|kálf','skóla|dag','bóka|safn','sjó|ræningj','|kepp','|ferð','at|vinn','af|greiðsl','aska|sleik','beina|grind','bíla|stæð','bý|flug','eld|jötn','fimleika|stjarn','fjólu|blá','fjöl|skyld','fótbolta|skól',
  'fót|spor','fugla|skít','gang|stétt','geim|skip','geim|stöð','gjósku|strók','gler|aug','gull|skegg','göngu|skíð','hafra|graut','heið|skír','horn|strönd',
  'hurða|skell','ís|skáp','í|þrótt','kerta|sník','liðs|treyj','land|spend','lang|af','lang|amm','laufa|brauð','ljós|blá','lof|orð','marka|skor','manns|treyj',
  'meistara|flokk','ná|grann','ljósa|spá','ný|sleg','ó|sköp','pálma|tré','pálma|trj','pítsu|sneið','potta|skef','reiki|stjarn','renn|blaut','renni|braut',

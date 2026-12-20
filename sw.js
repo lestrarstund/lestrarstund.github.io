@@ -2,7 +2,7 @@ const V='lestrarstund-v70';
 // Heimasíðan er í ./ og appið í ./app/
 const CORE=['./','./index.html','./app/','./app/index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 // Teiknaðar myndir í bókunum. Reynt er að vista þær strax, en uppsetningin stöðvast ekki þótt ein mynd náist ekki.
-const PICS=['rf_den','rf_out','rf_mom','rf_beach','rf_play','rf_gull','rf_berries','rf_snow','rf_white','rf_hiker'].map(n=>`./app/myndir/refur7/${n}.webp`);
+const PICS=['rf_den','rf_out','rf_mom','rf_beach','rf_play','rf_puffin','rf_gull','rf_berries','rf_snow','rf_white','rf_family','rf_hiker'].map(n=>`./app/myndir/refur7/${n}.webp`);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>Promise.all(PICS.map(u=>c.add(u).catch(()=>{}))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
