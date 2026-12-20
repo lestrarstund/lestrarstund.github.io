@@ -8,6 +8,7 @@ Allur texti sem notendur sjá er á íslensku. Skrifaðu nýjan texta, athugasem
 
 - `index.html`: heimasíðan á lestrarstund.github.io, með „Opna appið“ og „Sækja appið“. Myndirnar hennar eru í `assets/`.
 - `app/index.html`: allt appið í einni skrá (útlit, sögur, myndir og virkni). Opnast á `/app/`.
+- `app/myndir/`: teiknaðar myndir (WebP, 1600×960) í bókum sem hafa fengið nýjar myndskreytingar, ein mappa fyrir hverja bók. Senan sýnir myndina með `mynd()` og snertisvæðin eru merkt með `hitR()`.
 - `sw.js`: service worker sem vistar heimasíðuna og appið svo þau virki án nets.
 - `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`: nafn, litir og tákn appsins á heimaskjá. Appið opnast í `app/`.
 - `tolfraedi.html`: vísar á tölfræðisíðuna í appinu (`#tolfraedi`).
@@ -50,7 +51,7 @@ Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara �
    - `const APPV=` í `app/index.html`, sem fylgir villutilkynningum.
 2. Ef heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
 3. Ef sögum fjölgar þarf að uppfæra tölurnar á heimasíðunni (t.d. „89 sögur“) sem eru skrifaðar beint inn í `index.html`.
-4. Ef ný skrá á að virka án nets þarf að bæta henni í `CORE` í `sw.js`.
+4. Ef ný skrá á að virka án nets þarf að bæta henni í `CORE` í `sw.js`. Nýjar myndir í `app/myndir/` fara í `PICS`.
 5. Settu útgáfunúmerið í commit-skilaboðin, t.d. „… (útgáfa 63)“.
 
 ## Keyra á eigin tölvu

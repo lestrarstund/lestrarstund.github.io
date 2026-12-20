@@ -9,6 +9,7 @@ Gagnvirkt lestrarapp á íslensku fyrir börn. Appið er vefapp (PWA) sem virkar
 | `index.html` | Heimasíðan sem tekur á móti fólki á lestrarstund.github.io, með „Opna appið“ og „Sækja appið“ |
 | `assets/` | Myndir á heimasíðunni (skjámyndir úr appinu og myndskreytingar úr sögunum) |
 | `app/index.html` | Allt appið: útlit, sögur, myndir og virkni í einni skrá. Opnast á lestrarstund.github.io/app/ |
+| `app/myndir/` | Teiknaðar myndir (WebP) í bókum sem hafa fengið nýjar myndskreytingar, ein mappa fyrir hverja bók, t.d. `app/myndir/refur7/` |
 | `sw.js` | Service worker sem geymir heimasíðuna og appið svo þau virki án nets |
 | `manifest.webmanifest` | Nafn, litir og tákn appsins á heimaskjá. Appið opnast í `app/` |
 | `tolfraedi.html` | Vísar á falda tölfræðisíðu umsjónarmanns í appinu (`app/#tolfraedi`) |
@@ -32,8 +33,8 @@ Síðan er birt með GitHub Pages úr `main`. Ný útgáfa fer sjálfkrafa í lo
 
 Þegar `app/index.html` breytist þarf að hækka útgáfunúmerið á þessum stöðum, annars getur tækið haldið áfram að sýna gömlu útgáfuna:
 
-- `Lestrarstund · útgáfa 69` í `app/index.html`. Það sést neðst á velkomnaskjánum og í stillingum.
-- `const V='lestrarstund-v69'` efst í `sw.js` (t.d. `v69` → `v70`).
+- `Lestrarstund · útgáfa 70` í `app/index.html`. Það sést neðst á velkomnaskjánum og í stillingum.
+- `const V='lestrarstund-v70'` efst í `sw.js` (t.d. `v70` → `v71`).
 - `const APPV=` í `app/index.html`. Það er útgáfunúmerið sem fylgir villutilkynningum.
 
 Þegar heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
