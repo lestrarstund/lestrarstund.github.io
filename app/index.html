@@ -51,6 +51,9 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+/* Android: ekkert grátt blikk við snertingu (hnapparnir þrýstast sjálfir inn) og lesturinn endurhleðst ekki ef togað er niður */
+html{-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:contain}
 body{
   background:var(--bg); color:var(--ink); font-family:var(--f-display);
   background-image:radial-gradient(circle at 8% -8%, var(--blob-a) 0, transparent 42%),radial-gradient(circle at 105% 12%, var(--blob-b) 0, transparent 36%);
@@ -8532,9 +8535,9 @@ function usageBoot(){try{useMark('dev');if(FRESH)useMark('newdev');if(AC.mode===
    og ekkert nafn, auðkenni né aðgangur fylgir. Skrifin segja aðeins hvaða teljara á að hækka (k). */
 function devOS(){const u=navigator.userAgent||'',p=navigator.platform||'';
   if(/iPhone|iPad|iPod/.test(u)||(/Mac/.test(p)&&navigator.maxTouchPoints>1))return 'ios';
-  return /Android/.test(u)?'android':/CrOS/.test(u)?'cros':/Windows/.test(u)?'win':/Mac/.test(u)?'mac':/Linux/.test(u)?'linux':'other'}
+  return /Android/.test(u)?'android':/CrOS/.test(u)?'cros':/Windows/.test(u)?'win':/Mac/.test(u)?'mac':/Linux/.test(u)?(navigator.maxTouchPoints>1?'android':'linux'):'other'}
 function devType(){const w=Math.min(screen.width||0,screen.height||0);return w<600?'simi':w<1000?'spjald':'tolva'}
-function devPWA(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function devPWA(){try{return ['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true}catch(e){return false}}
 function dimMark(k,once){if(!FB_CONFIG||window.__LS_NOSTAT||statLocal()||!/^[a-z0-9_]{2,12}$/.test(k)||(typeof navigator!=='undefined'&&navigator.onLine===false))return;
   const d=dkey(new Date());if(once){let u={};try{u=JSON.parse(localStorage.getItem(USEKEY)||'{}')||{}}catch(e){}
     if(u.d!==d)u={d,s:{}};if(u.s['x_'+k])return;u.s['x_'+k]=1;try{localStorage.setItem(USEKEY,JSON.stringify(u))}catch(e){return}}
@@ -10484,7 +10487,7 @@ const HB=[
  {id:'byrja',ic:'hblue',t:'Fyrstu skrefin',d:'Heimaskjár, aðgangur, börn og lykilorð',b:`
 <h3>Setja appið á heimaskjáinn</h3>
 <p>Lestrarstund er vefapp. Þegar það er komið á heimaskjáinn opnast það eins og venjulegt app og virkar líka án nettengingar.</p>
-<ul><li><b>iPad og iPhone:</b> Opnaðu slóðina í Safari, ýttu á Deila-táknið og veldu „Bæta á heimaskjá“.</li><li><b>Android:</b> Opnaðu slóðina í Chrome, ýttu á ⋮ og veldu „Setja upp forrit“ eða „Bæta á heimaskjá“.</li></ul>
+<ul><li><b>iPad og iPhone:</b> Opnaðu slóðina í Safari, ýttu á Deila-táknið og veldu „Bæta á heimaskjá“.</li><li><b>Android:</b> Opnaðu slóðina í Chrome, ýttu á ⋮ og veldu „Setja upp forrit“ eða „Bæta á heimaskjá“.</li><li><b>Samsung Internet:</b> Ýttu á valmyndina ☰ og veldu að bæta síðunni við heimaskjáinn (á ensku „Add page to“ og svo „Home screen“).</li></ul>
 <h3>Aðgangur</h3>
 <p>Með aðgangi geymist lesturinn í skýinu og samstillist á milli tækja. Þú getur líka prófað appið án aðgangs. Þá eru þrjár sögur opnar í hverjum flokki og hinar eru læstar, gögnin eru aðeins á þessu tæki og hægt er að stofna aðgang seinna undir Stillingar → Aðgangur. Þá opnast allar sögurnar og það sem búið er að lesa fylgir með.</p>
 <h3>Börnin</h3>
@@ -10602,7 +10605,7 @@ const FAQ=[
  ['Af hverju eru sumar sögur læstar?','Án aðgangs eru þrjár sögur opnar í hverjum flokki svo hægt sé að prófa appið. Þegar þú stofnar aðgang undir Stillingar → Aðgangur opnast allar sögurnar og það sem börnin hafa þegar lesið fylgir með.'],
  ['Ég gleymdi lykilorði foreldra. Hvað geri ég?','Ýttu á „Gleymt lykilorð?“ á lykilorðsskjánum. Þú skráir þig inn með netfanginu þínu og velur nýtt lykilorð. Ef appið er notað án aðgangs þarf að sækja afrit eða byrja upp á nýtt.'],
  ['Getum við bæði foreldrin notað appið?','Já. Farðu í Stillingar → Aðgangur og búðu til boðskóða. Hitt foreldrið stofnar aðgang í sínu tæki og slær inn kóðann. Kóðinn gildir í sjö daga.'],
- ['Hvernig set ég appið á heimaskjáinn?','Á iPad og iPhone opnar þú slóðina í Safari, ýtir á Deila-táknið og velur „Bæta á heimaskjá“. Á Android opnar þú slóðina í Chrome, ýtir á ⋮ og velur „Setja upp forrit“.'],
+ ['Hvernig set ég appið á heimaskjáinn?','Á iPad og iPhone opnar þú slóðina í Safari, ýtir á Deila-táknið og velur „Bæta á heimaskjá“. Á Android opnar þú slóðina í Chrome, ýtir á ⋮ og velur „Setja upp forrit“. Í Samsung Internet ýtir þú á valmyndina ☰ og bætir síðunni við heimaskjáinn („Add page to“ og svo „Home screen“).'],
  ['Hvernig færi ég barn á milli þyngdarstiga?','Veldu barnið í stillingunum, opnaðu flipann Stillingar og veldu Styttri sögur (7–8 ára) eða Lengri sögur (9–10 ára) undir Aldur og sögur.'],
  ['Hvað gerist ef barnið missir úr degi?','Sjálfgefið ekkert. Barnið færist áfram á kortinu fyrir hvern lestrardag. Ef þið hafið valið að barnið þurfi að lesa samfleytt fer það einn reit til baka eða aftur heim til Íslands.'],
  ['Hvernig skrái ég mig út?','Farðu í Stillingar → Aðgangur og ýttu á „Skrá út af þessu tæki“. Lesturinn er geymdur í aðganginum og kemur aftur þegar þú skráir þig inn. Upptökur eru aðeins á tækinu og eyðast, svo vistaðu afrit fyrst ef þú vilt halda þeim.'],
@@ -10839,6 +10842,26 @@ function lockDlg(id){const st=id?STORIES[id]:null,busy=T.active&&!T.done;let d=$
   d.hidden=false;d.onclick=e=>{const b=e.target.closest('[data-lk]');if(!b&&e.target!==d)return;d.hidden=true;if(b&&b.dataset.lk==='go'){LOCKNEXT='acct';openLock()}};
   setTimeout(()=>{const b=d.querySelector('[data-lk]');if(b)b.focus()},50)}
 
+/* ---------- Bakkhnappurinn á Android (útgáfa 69) ----------
+   Í uppsettu appi á Android lokar bakkhnappurinn (eða strok frá skjábrún) appinu, því vafrasagan er tóm.
+   Því geymum við eina aukafærslu í sögunni. Bakkið lokar opnum glugga eða ýtir á „Til baka“ á skjánum.
+   Í lestri og spurningum gerist ekkert, svo barnið detti ekki óvart út úr sögunni. Á upphafssíðunni lokast
+   appið ef ýtt er aftur á bakka. Í venjulegum vafraflipa og á tölvu er bakkhnappurinn óbreyttur. */
+(()=>{if(!devPWA()||!(navigator.maxTouchPoints>0)||!history.pushState)return;
+  const BK={mapall:['maBack'],guide:['guideBack'],legal:['lgBack'],homeread:['hrLockBack','hrBack','hrHome'],stats:['statsClose'],words:['wordsClose'],wgame:['wgClose'],pgame:['pgClose'],
+    advent:['advBack'],trip:['tripBack'],world:['wBack'],wcountry:['wcBack'],wpass:['wpBack'],buddy:['buddyBack'],maker:['mkBack'],done:['doneHome'],lock:['lockBack'],parent:['pBack','pBack2','parentClose']};
+  const ROOT=['welcome','start','home'],vis=el=>!!el&&!el.disabled&&el.getClientRects().length>0;
+  let href=location.href;
+  const arm=()=>{if(history.state&&history.state.ls)return;try{history.pushState({ls:1},'');href=location.href}catch(e){}};
+  arm();document.addEventListener('pointerdown',arm,{capture:true,passive:true});
+  addEventListener('popstate',e=>{if((e.state&&e.state.ls)||location.href!==href)return;
+    const dl=[...document.querySelectorAll('.mdlg')].find(x=>!x.hidden);if(dl){dl.click();arm();return}
+    const tip=$('wordTip');if(tip&&!tip.hidden){tip.hidden=true;arm();return}
+    const id=SECTIONS.find(s=>!$(s).hidden),b=(BK[id]||[]).map(x=>$(x)).find(vis);
+    if(b){b.click();arm();return}
+    if(ROOT.includes(id)){toast('Ýttu aftur til að loka appinu','',{ms:2500});return}
+    arm()})})();
+
 /* ---------- Nýjar bækur: tilkynning eftir uppfærslu á bókasafninu ----------
    Hver viðbót við bókasafnið fær auðkenni (LIBNEWS.id). Hver lesandi sér tilkynninguna einu sinni,
    næst þegar hann opnar heimasíðuna sína. Nýju bækurnar fá merkið „Nýtt“ þar til barnið opnar þær,
@@ -10862,7 +10885,7 @@ function newsDlg(p,L){let d=$('newsDlg');if(!d){d=document.createElement('div');
   const n=L.length,cnt=n===1?'Ein ný saga bíður':`${['','','Tvær','Þrjár','Fjórar','Fimm','Sex','Sjö','Átta','Níu','Tíu'][n]||n} nýjar sögur bíða`;
   d.innerHTML=`<div class="mbox nwbox" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="nwT" aria-describedby="nwD">
     <div class="nwhd"><span class="nwtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Nýtt í bókasafninu</span>
-    <h3 id="nwT">${cnt} þín</h3><p id="nwD">${esc(p.name)}, við vorum að bæta nýjum sögum í bókasafnið. Ýttu á bók til að byrja að lesa.</p></div>
+    <h3 id="nwT">${cnt} þín</h3><p id="nwD">${eigiNafn(p)?esc(eigiNafn(p))+', v':'V'}ið vorum að bæta nýjum sögum í bókasafnið. Ýttu á bók til að byrja að lesa.</p></div>
     <div class="nwrow">${L.map(st=>`<button type="button" class="nwbk" data-nw="${st.id}" aria-label="Lesa ${esc(st.title)}"><span class="bcov" style="--c:${bkCol(st.id)}"><span class="bimg">${svgWrap(drawScene(st.thumb,st.id),'')}</span><span class="btb"><b>${esc(st.title)}</b></span></span></button>`).join('')}</div>
     <div class="actions"><button type="button" class="btn primary" data-nw="lib">Skoða bókasafnið</button><button type="button" class="btn ghost" data-nw="x">Seinna</button></div></div>`;
   const close=()=>{d.hidden=true;p.news=LIBNEWS.id;save();document.removeEventListener('keydown',onKey)};
