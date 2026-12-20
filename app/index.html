@@ -170,6 +170,13 @@ body.is-paused .page{opacity:.45}
 @keyframes glowp{50%{filter:drop-shadow(0 0 9px #FFE45C) drop-shadow(0 0 3px #fff)}}
 .illus .nope{animation:nope .4s}
 @keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.illus .hring{stroke:#fff;stroke-width:4;stroke-opacity:0;transition:stroke-opacity .25s}
+.illus.tasking .hitr:focus-visible .hring{stroke:#2F5BD3;stroke-opacity:1}
+.illus .hitr.nope .hring{stroke:#FF7A59;stroke-opacity:.95;animation:ringno 1.1s ease-out forwards}
+@keyframes ringno{0%,45%{stroke-opacity:.95}100%{stroke-opacity:0}}
+.illus .hitr.help .hring{stroke:#FFC21A;stroke-opacity:1;animation:ringhelp 1.4s ease-in-out infinite}
+@keyframes ringhelp{50%{stroke-width:7}}
+.illus .hitr.hitok .hring{stroke:#2FB463;stroke-opacity:1;stroke-width:5;animation:none}
 .illus .lift,.illus .picked{filter:drop-shadow(0 6px 6px rgba(0,0,0,.35)) drop-shadow(0 0 6px #FFE45C)}
 
 /* Pása */
@@ -2180,7 +2187,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
         <div class="ngh">Sameiginlegt</div><div class="ngrp" id="pNavShared"></div>
         <div class="ngh">Gögn</div><div class="ngrp" id="pNavData"></div>
         <div class="ngh">Hjálp</div><div class="ngrp" id="pNavHelp"></div>
-        <p class="pver" id="pVer">Lestrarstund · útgáfa 69</p>
+        <p class="pver" id="pVer">Lestrarstund · útgáfa 70</p>
       </nav>
       <div class="pmain">
         <button class="pback pback2" id="pBack2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stillingar</button>
@@ -2438,6 +2445,11 @@ const hit=(id,label,inner,cx,cy,r=28)=>`<g class="hit" data-hit="${id}" aria-lab
 const dragI=(id,label,inner,x,y,cls='')=>`<g class="drag ${cls}" data-drag="${id}" data-x="${x}" data-y="${y}" aria-label="${label}"><g class="dragmove">${inner}<circle cx="${x}" cy="${y}" r="30" fill="#fff" fill-opacity="0"/></g></g>`;
 const dropZ=(id,label,x,y,r,inner='')=>`<g class="drop" data-drop="${id}" data-x="${x}" data-y="${y}" data-r="${r}" aria-label="${label}">${inner}<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity="0"/></g>`;
 const rv=s=>`<g class="reveal">${s}</g>`;
+/* Teiknaðar myndir (vatnslitir). Myndin fyllir 400×240 og snertisvæðin eru sporbaugar ofan á henni.
+   Hringurinn sést aðeins þegar barnið ýtir rangt, fær hjálp eða svarar rétt. */
+/* bg: litur himinsins, sést meðan myndin hleðst og litar bakgrunninn í útliti B og D */
+const mynd=(src,flip,bg='#D0E1E5')=>`<rect width="400" height="240" fill="${bg}"/><image href="myndir/${src}" width="400" height="240" preserveAspectRatio="xMidYMid slice"${flip?' transform="matrix(-1 0 0 1 400 0)"':''}/>`;
+const hitR=(id,label,cx,cy,rx,ry=rx)=>`<g class="hit hitr" data-hit="${id}" aria-label="${label}"><ellipse class="hring" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" fill-opacity="0"/></g>`;
 
 /* ================= Persónur ================= */
 const SKIN={t:['gSkinT','#E3A77C'],l:['gSkinL','#F2BE9A'],d:['gSkinD','#A9693F'],g:['gSkinG','#8FCB72']};
@@ -3823,18 +3835,19 @@ Object.assign(SC,{
   lk_car:()=>`${sky('gDusk')}<path d="M0 150 Q100 120 200 140 T400 132 V240 H0Z" fill="#7DBB62"/><rect width="400" height="240" fill="#2B2F45" opacity=".0"/><path d="M0 0 H400 V40 H0Z M0 200 H400 V240 H0Z" fill="#3B4478"/><rect x="0" y="40" width="20" height="160" fill="#3B4478"/><rect x="380" y="40" width="20" height="160" fill="#3B4478"/><rect x="190" y="40" width="20" height="160" fill="#3B4478"/>`+kid(110,250,.92,{...OLI,eyes:'closed',num:null})+kid(290,250,.92,{...YOU7,num:null,medal:true}),
 
   /* Litli refurinn (7) */
-  rf_den:()=>greenCoast()+`<path d="M120 220 Q200 120 300 220Z" fill="#7A6A5A"/><ellipse cx="210" cy="214" rx="54" ry="28" fill="#2B2420"/>`+fox(120,232,.9,{sit:true})+hit('big1','Stór yrðlingur',fox(190,226,.55,{}),196,212,22)+hit('big2','Yrðlingur',fox(250,228,.5,{flip:true}),248,214,22)+hit('moi','Minnsti yrðlingurinn',fox(310,232,.36,{sit:true}),314,214,22),
-  rf_out:()=>greenCoast()+`<path d="M330 120 L360 150 L300 150Z" fill="#6E8A9A" opacity=".0"/><path d="M-10 230 Q60 200 120 230" fill="#7A6A5A"/><path d="M200 196 Q260 186 320 200" stroke="#7FC8F5" stroke-width="10" fill="none" stroke-linecap="round"/>${[[60,196],[90,206],[350,214],[372,198],[150,220]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4" fill="#FFF" /><circle cx="${a}" cy="${b}" r="1.6" fill="#FFC64A"/>`).join('')}`+fox(180,232,.5,{sit:true}),
-  rf_mom:()=>greenCoast()+`<ellipse cx="200" cy="214" rx="120" ry="30" fill="#6E5A4A"/>`+fox(200,230,1.1,{sit:true})+fox(260,234,.42,{sit:true,sleep:true}),
-  rf_beach:()=>bgBeach()+fox(120,232,.95,{})+hit('fish','Lítill fiskur',fishIcon(220,214),220,212,22)+hit('shell','Skel',shell(300,226,1.2,'#F7B7A3'),300,212,20)+hit('rock','Steinn',rockBlob(360,224,18,10),360,220,20)+fox(260,234,.42,{flip:true}),
-  rf_play:()=>greenCoast()+fox(120,228,.5,{})+fox(200,214,.5,{flip:true})+fox(260,232,.42,{sit:true})+fox(330,226,.5,{flip:true})+`<path d="M150 200 q10 -16 20 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>`,
+  rf_den:()=>mynd('refur7/rf_den.webp')+hitR('big1','Stór yrðlingur',182,182,32,22)+hitR('moi','Minnsti yrðlingurinn',241,184,25)+hitR('big2','Yrðlingur',304,186,24,28),
+  rf_out:()=>mynd('refur7/rf_out.webp'),
+  rf_mom:()=>mynd('refur7/rf_mom.webp'),
+  rf_beach:()=>mynd('refur7/rf_beach.webp')+hitR('fish','Lítill fiskur',205,219,36,20)+hitR('shell','Skel',271,218,22,20)+hitR('rock','Steinn',365,221,30,18),
+  rf_play:()=>mynd('refur7/rf_play.webp'),
   rf_puffin:()=>`${sky()}${cloud(80,30,.7)}<rect y="130" width="400" height="110" fill="url(#gSea)"/><path d="M180 240 L200 120 Q260 96 330 110 L400 120 V240Z" fill="#7E7A8A"/><path d="M200 120 Q260 96 330 110 L400 120 V132 L196 140Z" fill="#7DBB62"/>`+hit('puffin','Lundinn með fiskana',puffin(300,128,.8)+`<g transform="translate(306 72)">${fishIcon(0,0)}</g>`,300,100,30)+hit('gull','Fugl',swallow(110,60,1),110,60,24)+fox(110,236,.6,{sit:true}),
-  rf_gull:()=>greenCoast()+`<path d="M200 230 Q260 160 330 230Z" fill="#7A6A5A"/><ellipse cx="268" cy="226" rx="34" ry="16" fill="#2B2420"/>`+`<g transform="translate(150 70)"><path d="M0 0 C-40 -30 -70 -10 -84 4 C-50 -6 -20 4 0 10Z M0 0 C40 -30 70 -10 84 4 C50 -6 20 4 0 10Z" fill="#F2F4F8" stroke="#9AA3B4" stroke-width="2"/><ellipse cx="0" cy="6" rx="16" ry="9" fill="#fff" stroke="#9AA3B4" stroke-width="1.5"/><path d="M14 6 l12 2 l-12 3z" fill="#FFC64A"/></g>`+fox(270,232,.38,{sit:true}),
-  rf_berries:()=>`${sky()}${sun(70,40)}<path d="M-10 140 Q80 100 170 130 Q260 90 410 140 V240 H-10Z" fill="#B0763E"/><path d="M0 170 Q200 150 400 172 V240 H0Z" fill="#8A5A2E"/>`+[[60,200],[150,214],[330,206]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="50" ry="16" fill="#9A3A2A" opacity=".55"/>`).join('')+hit('blue','Bláberin',[[230,200],[242,206],[236,194],[250,198],[226,208]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="6" fill="#3A4C9E"/><circle cx="${a-2}" cy="${b-2}" r="1.6" fill="#AAB8F0"/>`).join(''),238,200,24)+hit('crow','Krækiberin',[[330,190],[342,196],[336,184],[350,188]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="5" fill="#1B1E2E"/><circle cx="${a-1.5}" cy="${b-1.5}" r="1.2" fill="#fff"/>`).join(''),340,190,22)+fox(130,234,.75,{}),
-  rf_snow:()=>`<rect width="400" height="240" fill="#C9D7E6"/>${Array.from({length:40},(_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%170}" r="${2+(i%3)}" fill="#fff"/>`).join('')}<path d="M-10 150 L70 96 L140 140 L220 90 L300 136 L410 100 V240 H-10Z" fill="#F2F6FA"/><path d="M0 190 Q200 170 400 192 V240 H0Z" fill="#FFFFFF"/>`+fox(200,226,.7,{flip:true}),
-  rf_white:()=>`<rect width="400" height="240" fill="#DDE6F0"/><path d="M-10 140 L70 90 L140 130 L220 80 L300 126 L410 92 V240 H-10Z" fill="#F7F9FC"/><path d="M0 180 Q200 160 400 182 V240 H0Z" fill="#FFFFFF"/>${Array.from({length:30},(_,i)=>`<circle cx="${(i*71)%400}" cy="${(i*43)%150}" r="2" fill="#fff"/>`).join('')}`+hit('rock','Steinn í snjónum',`<ellipse cx="90" cy="210" rx="26" ry="14" fill="#B9C3D6"/>`,90,206,24)+hit('fox','Mói í snjónum',fox(250,212,.8,{white:true,sit:true,noShadow:true}),258,176,36)+hit('hare','Snjóskafl',`<ellipse cx="350" cy="200" rx="34" ry="12" fill="#EEF3FA"/>`,350,198,24),
-  rf_family:()=>greenCoast()+`<path d="M120 220 Q200 130 290 220Z" fill="#7A6A5A"/><ellipse cx="206" cy="214" rx="46" ry="24" fill="#2B2420"/>`+fox(110,232,.95,{})+fox(310,232,.9,{flip:true,c:'#7A5A44'})+fox(180,234,.4,{sit:true})+fox(220,232,.36,{})+fox(250,234,.32,{sit:true}),
-  rf_hiker:()=>`${sky()}${cloud(80,30,.7)}<path d="M-10 140 L60 70 L120 110 L200 50 L290 108 L350 74 L410 120 V240 H-10Z" fill="#8A9AAA"/><path d="M0 170 Q200 150 400 172 V240 H0Z" fill="#7DBB62"/>`+kid(300,238,.8,{skin:'l',hair:'pony',hairGrad:'gHairR',jersey:'gRedKit',pants:'#2B2F3A',iris:'#3E8E5A',shoeColor:'#6B4423',arms:'point'})+kid(360,238,.74,{skin:'d',hair:'short',hairGrad:'gHairB',jersey:'gNavy',pants:'#5C6680',iris:'#3A2414',shoeColor:'#6B4423',mouth:'o'})+rockBlob(130,224,40,16)+fox(130,212,.8,{sit:true,noShadow:true}),
+  rf_gull:()=>mynd('refur7/rf_gull.webp'),
+  rf_berries:()=>mynd('refur7/rf_berries.webp')+hitR('blue','Bláberin',195,183,55,28)+hitR('crow','Krækiberin',310,186,48,26),
+  rf_snow:()=>mynd('refur7/rf_snow.webp',0,'#C3D6DE'),
+  rf_white:()=>mynd('refur7/rf_white.webp',0,'#C3D6DE')+hitR('rock','Steinn í snjónum',89,209,32,18)+hitR('fox','Mói í snjónum',242,192,32,34)+hitR('hare','Snjóskafl',336,186,48,18),
+  /* Sama greni og á fyrstu síðunni, speglað: nú er Mói sjálfur orðinn pabbi */
+  rf_family:()=>mynd('refur7/rf_den.webp',true),
+  rf_hiker:()=>mynd('refur7/rf_hiker.webp'),
 
   /* Fyrirliðinn (9) */
   fy_band:()=>lkPitch()+kid(130,236,.94,{...GUNNA,arms:'reach'})+hit('band','Fyrirliðabandið',armbandIc(196,136,1.1),196,136,24)+kid(270,236,.86,{...YOU9,armband:null,mouth:'o'})+kid(340,236,.78,{...DISA}),
@@ -4698,7 +4711,7 @@ Object.assign(STORIES,{
   rf1:P('Í greni uppi í fjallshlíð fæðast litlir refir. Þeir heita {yrðlingar|refaungar}. Einn þeirra er minnstur og forvitnastur. Hann heitir Mói. Refurinn er eina landspendýrið sem lifði á Íslandi áður en fólk kom.','rf_den',
     [['Kíkja út úr greninu','rf2a'],['Kúra hjá mömmu','rf2b']],['Hvað heita refaungar?',['Yrðlingar','Kálfar','Lömb']],'Mói fæðist í greninu',
     {task:{type:'tap',prompt:'Ýttu á minnsta yrðlinginn.',answer:'moi',hint:'Lestu aftur. Hver er minnstur?',good:'Rétt! Þetta er Mói.'}}),
-  rf2a:P('Mói stingur trýninu út úr greninu. Úti er bjart, þótt klukkan sé orðin margt. Á Íslandi er nefnilega bjart nánast allan sólarhringinn á sumrin. Mói sér fjöll, læk og fullt af blómum.','rf_out',
+  rf2a:P('Mói stingur trýninu út úr greninu og læðist svo út. Úti er bjart, þótt klukkan sé orðin margt. Á Íslandi er nefnilega bjart nánast allan sólarhringinn á sumrin. Mói sér fjöll, læk og fullt af blómum.','rf_out',
     [['Fara með pabba í fjöruna','rf3a'],['Leika við systkinin','rf3b']],['Hvenær er bjart nánast allan sólarhringinn?',['Á sumrin','Á veturna','Aldrei']],'Mói kíkir út úr greninu'),
   rf2b:P('Mói kúrir hjá mömmu sinni. Feldurinn hennar er brúnn og mjúkur. Hún sleikir hann á eyranu. Pabbi er úti að sækja mat. Hjá refum hjálpast bæði mamman og pabbinn við að gæta unganna.','rf_mom',
     [['Fara með pabba í fjöruna','rf3a'],['Leika við systkinin','rf3b']],['Hver hjálpar til við að gæta unganna?',['Bæði mamman og pabbinn','Enginn','Bara afinn']],'Mói kúrir hjá mömmu'),
@@ -4712,15 +4725,15 @@ Object.assign(STORIES,{
     {task:{type:'tap',prompt:'Ýttu á lundann með fiskana.',answer:'puffin',hint:'Lestu aftur. Hver er með fullan gogg?',good:'Rétt! Lundinn er með fiska í gogginum.'}}),
   rf4b:P('Allt í einu heyrist hátt garg. Stór mávur flýgur lágt yfir. Mói skýst inn í grenið og felur sig. Grenið er gott skjól. Þar er Mói alveg öruggur þangað til mávurinn er farinn.','rf_gull',
     [['Tína ber','rf5a'],['Sjá fyrsta snjóinn','rf5b']],['Hvar faldi Mói sig?',['Inni í greninu','Uppi í tré','Í vatninu']],'Mói felur sig fyrir mávinum'),
-  rf5a:P('Í lok sumars verða berin þroskuð. Mói finnur lyng fullt af bláberjum og krækiberjum. Hann borðar og borðar þangað til trýnið er orðið blátt. Berin gefa orku fyrir veturinn.','rf_berries',
-    [['Sjá vetrarfeldinn','rf_e1'],['Stækka','rf_e2']],['Hvernig varð trýnið á Móa?',['Blátt','Rautt','Grænt']],'Mói borðar ber',
-    {task:{type:'tap',prompt:'Ýttu á bláberin.',answer:'blue',hint:'Lestu aftur. Hvernig ber gerðu trýnið blátt?',good:'Rétt! Þetta eru bláber.'}}),
-  rf5b:P('Einn morguninn er allt orðið hvítt. Fyrsti snjórinn er kominn! Mói hleypur út og veltir sér í snjónum. Snjókornin kitla hann í trýnið. Veturinn er að koma.','rf_snow',
+  rf5a:P('Í lok sumars verða berin þroskuð. Mói finnur lyng fullt af bláberjum og krækiberjum. Bláberin eru blá en krækiberin eru svört. Mói borðar og borðar. Berin gefa orku fyrir veturinn.','rf_berries',
+    [['Sjá vetrarfeldinn','rf_e1'],['Stækka','rf_e2']],['Hvernig eru krækiberin á litinn?',['Svört','Rauð','Hvít']],'Mói borðar ber',
+    {task:{type:'tap',prompt:'Ýttu á bláberin.',answer:'blue',hint:'Lestu aftur. Hvaða ber eru blá?',good:'Rétt! Þetta eru bláber.'}}),
+  rf5b:P('Einn morguninn er allt orðið hvítt. Fyrsti snjórinn er kominn! Mói hleypur út og skilur eftir sig lítil spor í snjónum. Snjókornin kitla hann í trýnið. Veturinn er að koma.','rf_snow',
     [['Sjá vetrarfeldinn','rf_e1'],['Hitta ferðafólk','rf_e3']],['Hvað var komið?',['Fyrsti snjórinn','Sumarið','Rigning']],'Fyrsti snjórinn kemur'),
   rf_e1:P('Á veturna gerist dálítið skrýtið. Brúni feldurinn á Móa verður hvítur og þykkur! Nú sést hann varla í snjónum. Hvíti feldurinn heldur á honum hita og felur hann vel.','rf_white',
     null,['Hvernig verður feldurinn hans Móa á litinn á veturna?',['Hvítur','Rauður','Grænn']],'Feldurinn á Móa verður hvítur',{end:'Hvíti vetrarfeldurinn',
     task:{type:'tap',prompt:'Geturðu fundið Móa í snjónum? Ýttu á hann.',answer:'fox',hint:'Lestu aftur. Hvernig er feldurinn á litinn núna?',good:'Rétt! Mói er orðinn hvítur.'}}),
-  rf_e2:P('Næsta vor er Mói orðinn stór. Hann finnur sér maka og saman grafa þau sitt eigið greni. Þegar sumarið kemur fæðast litlir yrðlingar. Sá minnsti er forvitnastur af öllum, alveg eins og Mói var.','rf_family',
+  rf_e2:P('Næsta vor er Mói orðinn stór. Hann finnur sér maka og saman grafa þau sitt eigið greni. Þegar sumarið kemur fæðast litlir yrðlingar. Mói situr við grenið og gætir þeirra. Sá minnsti er forvitnastur af öllum, alveg eins og Mói var.','rf_family',
     null,['Hvað gerðu Mói og makinn hans?',['Grófu greni','Byggðu hús','Fóru í flugvél']],'Mói eignast sína eigin yrðlinga',{end:'Nýir yrðlingar'}),
   rf_e3:P('Á Hornströndum á Vestfjörðum eru refir friðaðir. Þar má enginn veiða þá. Á sumrin kemur fólk þangað til að skoða refina. Mói situr á steini og horfir forvitinn á ferðafólkið. Ferðafólkið horfir forvitið á hann.','rf_hiker',
     null,['Hvar eru refir friðaðir?',['Á Hornströndum','Í Reykjavík','Á tunglinu']],'Mói hittir ferðafólk á Hornströndum',{end:'Friðland refanna'}),
@@ -8552,7 +8565,7 @@ function dimSession(min){try{dimMark('ses');dimMark('m'+(min<=5?5:min<=10?10:min
    Ef villa kemur upp í appinu er send stutt tilkynning í errors/: villuboðin, skrá og lína, útgáfa appsins,
    tegund vafra (t.d. Safari), gerð tækis (sími/spjald/tölva), dagsetning og skjámynd. Ekkert um notandann.
    Mest 5 tilkynningar í hverri heimsókn og hver villa aðeins einu sinni. */
-const APPV='69';
+const APPV='70';
 {const e=document.getElementById('wlVer');if(e)e.textContent='Útgáfa '+APPV}
 const ERRSEEN=new Set();
 function errBrowser(){const u=navigator.userAgent||'';return /Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/Firefox\//.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Annað'}
@@ -9124,7 +9137,7 @@ function wrong(el){
   if(el){el.classList.remove('nope');void el.getBoundingClientRect();el.classList.add('nope')}
   if(task.wrong>=3){const t=fig.querySelector(task.type==='tap'?`[data-hit="${task.answer}"]`:`[data-drop="${task.answer}"]`);t&&t.classList.add('help')}
 }
-function tryHit(el){if(!task||task.solved||task.type!=='tap')return;markRead();if(el.dataset.hit===task.answer)solve();else wrong(el)}
+function tryHit(el){if(!task||task.solved||task.type!=='tap')return;markRead();if(el.dataset.hit===task.answer){el.classList.remove('nope');el.classList.add('hitok');solve()}else wrong(el)}
 function svgPt(e){const svg=fig.querySelector('svg'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
 function pick(el){markRead();if(task.picked)task.picked.classList.remove('picked');task.picked=el;el.classList.add('picked');$('taskFeed').textContent='Ýttu nú þangað sem það á að fara.'}
 function dropAt(el,x,y,forced){
@@ -10866,26 +10879,33 @@ function lockDlg(id){const st=id?STORIES[id]:null,busy=T.active&&!T.done;let d=$
    Hver viðbót við bókasafnið fær auðkenni (LIBNEWS.id). Hver lesandi sér tilkynninguna einu sinni,
    næst þegar hann opnar heimasíðuna sína. Nýju bækurnar fá merkið „Nýtt“ þar til barnið opnar þær,
    þó mest í NEWDAYS daga. Lesendur sem hafa aldrei lesið fá ekki tilkynninguna, því allt er nýtt fyrir þeim.
-   Við næstu viðbót: uppfæra id, date og ids. */
-const LIBNEWS={id:'2026-11-29',date:'2026-11-29',ids:['stekkjastaur7','piparkokur7','hreindyr7','skata7','jolapakki9','gryla9','solstodur9','threttandi9']};
+   Við næstu viðbót: færa núverandi LIBNEWS fremst í LIBNEWS_PREV og uppfæra id, date og ids.
+   Bók sem fær nýjar myndir má líka kynna sem nýja: þá telst hún aðeins opnuð ef hún var opnuð eftir date.
+   h og txt (valkvætt) koma í stað almenna textans þegar tilkynningin sýnir bara þessa einu bók. */
+const LIBNEWS={id:'2026-12-20',date:'2026-12-20',ids:['refur7'],
+  h:'Ný bók bíður þín',txt:nm=>`${nm?nm+', s':'S'}jáðu! Litli refurinn er kominn með nýjar myndir, málaðar með vatnslitum. Ýttu á bókina til að byrja að lesa.`};
 /* fyrri viðbætur: merkið „Nýtt“ helst á þeim út sinn tíma og þær sem lesandinn hefur ekki opnað fylgja með í tilkynningunni ef hann sá hana ekki */
-const LIBNEWS_PREV=[{id:'2026-11-22',date:'2026-11-22',ids:['litir5','telja5','arstidir5','matur5','jol5','fjara5','skoli7','utilega7','sund7','bokasafn9','hestar9','bakstur9']}];
-const prevFresh=b=>Date.now()-new Date(b.date+'T00:00:00').getTime()<NEWDAYS*DAY;
+const LIBNEWS_PREV=[{id:'2026-11-29',date:'2026-11-29',ids:['stekkjastaur7','piparkokur7','hreindyr7','skata7','jolapakki9','gryla9','solstodur9','threttandi9']},
+  {id:'2026-11-22',date:'2026-11-22',ids:['litir5','telja5','arstidir5','matur5','jol5','fjara5','skoli7','utilega7','sund7','bokasafn9','hestar9','bakstur9']}];
+const dayTs=d=>new Date(d+'T00:00:00').getTime();
+const prevFresh=b=>Date.now()-dayTs(b.date)<NEWDAYS*DAY;
 const NEWDAYS=45;
-const newsFresh=()=>Date.now()-new Date(LIBNEWS.date+'T00:00:00').getTime()<NEWDAYS*DAY;
-function storyStarted(p,id){return (p.sessions||[]).some(se=>(se.stories||[]).some(o=>o.s===id))}
-function isNewBook(id){return !!PR&&!storyStarted(PR,id)&&((newsFresh()&&LIBNEWS.ids.includes(id))||LIBNEWS_PREV.some(b=>prevFresh(b)&&b.ids.includes(id)))}
+const newsFresh=()=>Date.now()-dayTs(LIBNEWS.date)<NEWDAYS*DAY;
+/* since: aðeins lestur eftir þann tíma telst með */
+function storyStarted(p,id,since=0){return (p.sessions||[]).some(se=>(se.t||0)>=since&&(se.stories||[]).some(o=>o.s===id))}
+function isNewBook(id){return !!PR&&((newsFresh()&&LIBNEWS.ids.includes(id)&&!storyStarted(PR,id,dayTs(LIBNEWS.date)))||LIBNEWS_PREV.some(b=>prevFresh(b)&&b.ids.includes(id)&&!storyStarted(PR,id,dayTs(b.date))))}
 const NEWBADGE=id=>isNewBook(id)?'<span class="nwbadge">Nýtt</span>':'';
 function newsMaybe(){const p=PR;if(!p||!newsFresh()||p.news===LIBNEWS.id||$('home').hidden)return;
-  const L=LIBNEWS.ids.concat(...LIBNEWS_PREV.filter(b=>prevFresh(b)&&p.news!==b.id).map(b=>b.ids.filter(id=>!storyStarted(p,id)))).map(id=>STORIES[id]).filter((st,i,a)=>st&&st.age===p.age&&a.indexOf(st)===i);
+  const L=LIBNEWS.ids.concat(...LIBNEWS_PREV.filter(b=>prevFresh(b)&&(p.news||'')<b.id).map(b=>b.ids.filter(id=>!storyStarted(p,id,dayTs(b.date))))).map(id=>STORIES[id]).filter((st,i,a)=>st&&st.age===p.age&&a.indexOf(st)===i);
   const neverRead=!(p.sessions||[]).some(se=>se.pages&&se.pages.length);
   if(!L.length||neverRead){p.news=LIBNEWS.id;save();return}
   newsDlg(p,L)}
 function newsDlg(p,L){let d=$('newsDlg');if(!d){d=document.createElement('div');d.id='newsDlg';d.className='mdlg';document.body.appendChild(d)}
   const n=L.length,cnt=n===1?'Ein ný saga bíður':`${['','','Tvær','Þrjár','Fjórar','Fimm','Sex','Sjö','Átta','Níu','Tíu'][n]||n} nýjar sögur bíða`;
+  const eigin=n===1&&LIBNEWS.ids.includes(L[0].id)&&LIBNEWS.h,nm=eigiNafn(p)?esc(eigiNafn(p)):'';
   d.innerHTML=`<div class="mbox nwbox" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="nwT" aria-describedby="nwD">
     <div class="nwhd"><span class="nwtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Nýtt í bókasafninu</span>
-    <h3 id="nwT">${cnt} þín</h3><p id="nwD">${eigiNafn(p)?esc(eigiNafn(p))+', v':'V'}ið vorum að bæta nýjum sögum í bókasafnið. Ýttu á bók til að byrja að lesa.</p></div>
+    <h3 id="nwT">${eigin?LIBNEWS.h:cnt+' þín'}</h3><p id="nwD">${eigin?LIBNEWS.txt(nm):`${nm?nm+', v':'V'}ið vorum að bæta nýjum sögum í bókasafnið. Ýttu á bók til að byrja að lesa.`}</p></div>
     <div class="nwrow">${L.map(st=>`<button type="button" class="nwbk" data-nw="${st.id}" aria-label="Lesa ${esc(st.title)}"><span class="bcov" style="--c:${bkCol(st.id)}"><span class="bimg">${svgWrap(drawScene(st.thumb,st.id),'')}</span><span class="btb"><b>${esc(st.title)}</b></span></span></button>`).join('')}</div>
     <div class="actions"><button type="button" class="btn primary" data-nw="lib">Skoða bókasafnið</button><button type="button" class="btn ghost" data-nw="x">Seinna</button></div></div>`;
   const close=()=>{d.hidden=true;p.news=LIBNEWS.id;save();document.removeEventListener('keydown',onKey)};
