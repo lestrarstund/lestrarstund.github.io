@@ -1544,7 +1544,7 @@ body.rl-C .endbox,body.rl-C .task,body.rl-C .wordtip{color:#1C1C1E}
 .nwtag svg{width:13px;height:13px;fill:#fff}
 .nwbox h3{font-size:1.45rem;letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
 .nwbox .nwhd p{margin:0 0 6px}
-.nwbox:focus{outline:none}
+.nwbox:focus,.mbox:focus,.qtext:focus{outline:none}
 .nwrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,128px));justify-content:center;gap:14px;padding:14px 24px 8px;overflow:auto}
 .nwbk{border:0;background:none;padding:0;cursor:pointer;border-radius:12px;transition:transform .15s}
 .nwbk:hover{transform:translateY(-3px) rotate(-1deg)}
@@ -1675,6 +1675,93 @@ body.rl-D .choice{background:rgba(255,255,255,.85)!important;border-radius:999px
 body.rl-D .choice .ch-ic{order:2;margin-left:auto;background:#34A867;color:#fff}
 body.rl-D .choice::after{display:none}
 body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
+/* ===== Útgáfa 72: nettari heimaskjár og mynd í spurningum ===== */
+.starbadge em{font-style:normal}
+.setupcard{display:grid;grid-template-columns:minmax(0,1fr);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);margin:0 0 28px;overflow:hidden}
+.setupcard .step{margin:0;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.setupcard .step+.step{box-shadow:0 -1px 0 var(--line)}
+@media (min-width:800px){.setupcard{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}.setupcard .step+.step{box-shadow:-1px 0 0 var(--line)}}
+.setupcard .step h2{margin:0;font-size:1.04rem;flex:1 1 0;min-width:0;line-height:1.25;gap:9px}
+.setupcard .num{width:26px;height:26px;font-size:.88rem}
+.setupcard .clockstep{gap:10px}
+.setupcard .clockstep .stepbtn{width:46px;height:46px;background:var(--surface-2);box-shadow:none}
+.setupcard .clockring{width:78px;height:78px}
+.setupcard .clockstep .stepval{font-size:1.4rem}.setupcard .clockstep .stepval small{font-size:.72rem;margin-top:1px}
+.setupcard .chip{min-width:0;padding:10px 13px;font-size:1rem;white-space:nowrap}
+.setupcard .chips{background:var(--surface-2)}
+.qcard{overflow:hidden}
+.qpic{position:relative;margin:-22px -22px 0;height:clamp(150px,30vh,320px);background:var(--surface-2);overflow:hidden}
+.qpi{position:absolute;inset:0}.qpi svg{display:block;width:100%;height:100%}
+.qpic .hring{display:none}
+/* Láréttur skjár: myndin vinstra megin og spurningin hægra megin */
+@media (min-width:900px) and (orientation:landscape){
+  #quiz{max-width:1120px}
+  .qcard:has(.qpic:not([hidden])){position:relative;padding:28px 28px 28px calc(50% + 28px);align-content:center;min-height:min(520px,66vh)}
+  .qcard .qpic:not([hidden]){position:absolute;left:0;top:0;bottom:0;width:50%;height:auto;margin:0}
+}
+@media (max-width:600px){
+  .app{padding-top:16px}
+  .readerbar{justify-content:flex-start;min-height:44px;margin-bottom:10px}.readerbar .linkbtn{padding-inline:0}
+  .hero{position:relative}.me{position:absolute;right:0;top:-54px}
+  #home .eyebrow{font-size:.82rem}
+  #home h1{font-size:clamp(1.7rem,8.4vw,2.2rem);overflow-wrap:anywhere}
+  .starbadge em{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .starbadge{height:40px;font-size:1.05rem;padding:0 14px 0 9px}.starbadge svg{width:20px;height:20px}.ava{width:44px;height:44px}
+  .hero{gap:12px;margin-bottom:14px}.widgets{gap:12px}
+  .ringcard{padding:14px 16px;gap:18px}.ringcard svg{width:104px;height:104px}
+  .rlg{gap:6px}.rlg b{font-size:1.2rem}.rlg span{font-size:.84rem}
+  .weekbox{padding:12px 16px}
+  .homeextra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .homeextra .btn{border-radius:18px;padding:9px 12px;font-size:.94rem;line-height:1.15;text-align:left;justify-content:flex-start;gap:8px;min-height:50px;flex-wrap:nowrap}
+  .homeextra .btn svg{flex:none;width:20px;height:20px}
+  .advcard,.tripcard{flex-wrap:nowrap;gap:14px;padding:12px;margin-bottom:14px;align-items:center}
+  .tripmap{flex:0 0 112px}.tripmap svg{width:112px}.advthumb{flex:0 0 112px}.advthumb svg{width:112px}
+  .advtx,.triptx{flex:1 1 0;gap:3px}
+  .advtx b,.triptx b{font-size:1.08rem}.advtx p,.triptx p{font-size:.88rem;line-height:1.3}
+  .triptx .btn,.advtx .btn{padding:7px 14px;font-size:.92rem;min-height:40px;margin-top:4px}
+  .setupcard{margin-bottom:20px}
+  .setupcard .step{padding:12px 14px;gap:8px}
+  .setupcard .step+.step{box-shadow:0 -1px 0 var(--line)}
+  .setupcard .step h2{font-size:.95rem;gap:7px}
+  .setupcard .num{width:24px;height:24px;font-size:.82rem}
+  .setupcard .clockstep{gap:6px}.setupcard .clockstep .stepbtn{width:44px;height:44px;font-size:1.5rem}
+  .setupcard .clockring{width:62px;height:62px}.setupcard .clockstep .stepval{font-size:1.15rem}.setupcard .clockstep .stepval small{font-size:.64rem}
+  .setupcard .chip{padding:8px 9px;font-size:.9rem}
+  /* „Allar“ í síma: hver flokkur er ein röð sem flett er til hliðar */
+  #libB.allcat .cards{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;margin-inline:-16px;padding:2px 16px 14px;scrollbar-width:none;scroll-padding-inline:16px}
+  #libB.allcat .cards[hidden]{display:none}
+  #libB.allcat .cards::-webkit-scrollbar{display:none}
+  #libB.allcat .cards .card{flex:0 0 138px;scroll-snap-align:start}
+  #libB.allcat .grouphead{margin:12px 0 10px}
+  .qpic{height:clamp(130px,24vh,210px)}
+}
+
+/* fróðleiksmoli á umbunarskjánum */
+.rfact{display:flex;gap:14px;align-items:flex-start;text-align:left;width:min(100%,520px);background:var(--sun-soft);border-radius:20px;padding:16px 18px;margin:4px 0 6px}
+.rfact i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--sun);color:#5A3A00}
+.rfact i svg{width:26px;height:26px}
+.rfact b{display:block;font-family:var(--f-display);font-size:1rem;color:var(--ink)}
+.rfact span{display:block;font-family:var(--f-read);font-size:1.08rem;line-height:1.45;margin-top:2px}
+.rfact.try{background:var(--leaf-soft)}.rfact.try i{background:var(--leaf-deep);color:#fff}
+/* Lifandi myndir */
+.illus{position:relative}
+.lfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.lfx i{position:absolute;display:block;border-radius:50%;width:calc(5px*var(--s));height:calc(5px*var(--s));background:#fff;animation:0s linear infinite}
+.lfx.snjor i{animation-name:lfSnow;opacity:.85;box-shadow:0 0 3px rgba(255,255,255,.7)}
+.lfx.bylur i{animation-name:lfGale;width:calc(14px*var(--s));height:calc(2.4px*var(--s));opacity:.6;border-radius:3px}
+.lfx.regn i{animation-name:lfRain;width:1.6px;height:calc(15px*var(--s));border-radius:2px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.75))}
+.lfx.stjornur i{animation-name:lfStar;animation-timing-function:ease-in-out;width:calc(3.4px*var(--s));height:calc(3.4px*var(--s));background:#FFFBE2;box-shadow:0 0 6px 1px rgba(255,246,200,.9)}
+.lfx.bolur i{animation-name:lfBub;animation-timing-function:ease-in;width:calc(7px*var(--s));height:calc(7px*var(--s));background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.75)}
+.lfx.frae i{animation-name:lfSnow;width:calc(4px*var(--s));height:calc(4px*var(--s));background:#FFF6C9;opacity:.8;box-shadow:0 0 6px 1px rgba(255,244,180,.8)}
+@keyframes lfSnow{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--x),calc(var(--lh)*.5),0)}100%{transform:translate3d(0,var(--lh),0)}}
+@keyframes lfGale{from{transform:translate3d(60vw,-10px,0) rotate(-14deg)}to{transform:translate3d(-60vw,calc(var(--lh)*1.1),0) rotate(-14deg)}}
+@keyframes lfRain{from{transform:translate3d(14px,-20px,0) rotate(8deg)}to{transform:translate3d(-44px,var(--lh),0) rotate(8deg)}}
+@keyframes lfStar{0%,100%{opacity:.08;transform:scale(.6)}50%{opacity:.95;transform:scale(1)}}
+@keyframes lfBub{0%{transform:translate3d(0,0,0) scale(.5);opacity:0}15%{opacity:.9}80%{opacity:.8}100%{transform:translate3d(var(--x),-190px,0) scale(1.15);opacity:0}}
+/* myndin kemur sér mjúklega fyrir þegar flett er */
+#read .illus svg image:not([transform]){transform-box:fill-box;transform-origin:50% 50%;animation:lfSettle 1.9s cubic-bezier(.16,.8,.24,1) both}
+@keyframes lfSettle{from{transform:scale(1.05)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.lfx{display:none}#read .illus svg image:not([transform]){animation:none}}
 </style>
 <style id="motion">
 /* ---------- Hreyfingar (útgáfa 43) ---------- */
@@ -1898,7 +1985,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
     <div class="homeextra"><button class="btn ghost" id="hrOpen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Ég las bók heima</span></button><button class="btn ghost" id="openWords" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Orðabankinn minn</span><span class="cnt" id="wordCnt">0</span><span class="due" id="wordDueDot" hidden>Upprifjun!</span></button><button class="btn ghost" id="buddyOpen" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.6-3.6 2.8-5.6 5.5-5.6s4.9 2 5.5 5.6M13 20c.4-2.6 1.8-4.2 3.5-4.2s3.1 1.6 3.5 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="buddyLbl">Lesa fyrir bróður</span></button><button class="btn ghost" id="mkOpen" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Sögusmiðjan</span></button></div>
     <div class="advcard" id="advCard" hidden><div class="advthumb" id="advThumb"></div><div class="advtx"><span class="kind">Jóladagatalið</span><b>Leyndardómur jólaljóssins</b><p id="advCount"></p><button class="btn primary" id="advOpen" type="button">Opna dagatalið</button></div></div>
     <div class="tripcard" id="tripCard"></div>
-    <div id="setup">
+    <div id="setup" class="setupcard">
       <section class="step">
         <h2><span class="num">1</span>Hvað viltu lesa lengi?</h2>
         <div class="stepper clockstep" role="group" aria-label="Lestrartími">
@@ -1992,8 +2079,9 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
   <section id="quiz" hidden>
     <div class="quizhead"><h2>Manstu?</h2><div class="qdots" id="qDots"></div></div>
     <div class="qcard">
+      <div class="qpic" id="qPic" aria-hidden="true" hidden></div>
       <p class="qnum" id="qNum"></p>
-      <p class="qtext" id="qText"></p>
+      <p class="qtext" id="qText" tabindex="-1"></p>
       <div class="qopts" id="qOpts"></div>
       <p class="qfeed" id="qFeed" aria-live="polite"></p>
       <div class="actions"><button class="btn primary" id="qNext" type="button" hidden></button></div>
@@ -2139,6 +2227,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
       <p id="rText"></p>
       <p class="total" id="rTotal"></p>
       <p class="total" id="rJar"></p>
+      <div class="rfact" id="rFact" hidden></div>
       <div class="actions">
         <button class="btn primary" id="rPick" type="button">Lesa aðra sögu</button>
         <button class="btn ghost" id="rAgain" type="button">Lesa sömu sögu aftur</button>
@@ -8342,6 +8431,434 @@ Object.assign(STORIES,{
 });
 
 
+/* ================= Ný lota (v72): tuttugu nýjar sögur með vatnslitamyndum ================= */
+/* Hver bók er mappa í app/myndir/ með einni mynd fyrir hverja síðu og kapa.webp fyrir bókasafnið. bokSC skráir senurnar;
+   hlutir sem á að finna eru merktir með hitR og LIFA gefur sumum myndunum létta hreyfingu (sjá „Lifandi myndir“). */
+const bokSC=(bok,sidur,bg,yfir={})=>{for(const k of sidur.split(' '))SC['v_'+k]=()=>mynd(`${bok}/${k}.webp`,0,bg)+(yfir[k]?yfir[k]():'');SC['v_cv_'+bok]=()=>mynd(`${bok}/kapa.webp`,0,bg)};
+bokSC('fra5','fr1 fr2 fr3 fr4 fr5 fr6','#E3E8DC');
+bokSC('krummi5','kr1 kr2 kr3 kr4 kr5 kr6','#E3E8DC');
+bokSC('snjokarl5','sn1 sn2 sn3 sn4 sn5 sn6','#E3E8DC');
+bokSC('flytur5','fl1 fl2 fl3 fl4 fl5 fl6','#E3E8DC');
+bokSC('lamb5','la1 la2 la3 la4 la5 la6','#E3E8DC');
+bokSC('tungl5','tu1 tu2 tu3 tu4 tu5 tu6','#E3E8DC');
+bokSC('kindin7','ki1 ki2 ki3 ki4 ki5 ki6','#E3E8DC');
+bokSC('bakka7','ba1 ba2 ba3 ba4 ba5 ba6a ba7a ba6b ba7b','#E3E8DC');
+bokSC('bessadyr7','be1 be2 be3 be4 be5 be6 be7','#E3E8DC');
+bokSC('giraffi7','gi1 gi2 gi3a gi3b gi4 gi5 gi6a gi6b gi7','#E3E8DC');
+bokSC('eldflaug7','el1 el2 el3 el4a el4b el5 el6','#E3E8DC');
+bokSC('selur7','se1 se2 se3a se3b se4 se5 se6 se7','#E3E8DC');
+bokSC('flaska7','fs1 fs2 fs3 fs4 fs5 fs6','#E3E8DC');
+bokSC('mary9','ma1 ma2 ma3 ma4 ma5 ma6 ma7','#E3E8DC');
+bokSC('togo9','to1 to2 to3 to4 to5 to6 to7','#E3E8DC');
+bokSC('mars9','mr1 mr2 mr3 mr4 mr5 mr6 mr7','#E3E8DC');
+bokSC('mammut9','mm1 mm2 mm3 mm4 mm5 mm6 mm7','#E3E8DC');
+bokSC('hakarl9','ha1 ha2 ha3 ha4 ha5 ha6 ha7','#E3E8DC');
+bokSC('kafbatur9','kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9','#E3E8DC');
+bokSC('ormur9','or1 or2 or3 or4 or5a or6a or5b or6b or7 or8','#E3E8DC');
+/* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
+const LIFA={};
+Object.assign(STORIES,{
+ fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
+  fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
+  fr1:P('Una á lítið fræ. Hún setur það í mold.','v_fr1',
+    [['Áfram','fr2']],['Hvað á Una?',['Lítið fræ','Stóran bolta','Nýja skó']],'Una setur fræið í mold',
+    XT('Ýttu á pottinn með moldinni.','Moldin er brún. Hvar er hún?','Rétt! Þarna á fræið heima.')),
+  fr2:P('Una vökvar. Dropp, dropp, dropp.','v_fr2',
+    [['Áfram','fr3']],['Hvað gerir Una?',['Hún vökvar','Hún sefur','Hún syngur']],'Una vökvar fræið',
+    XT('Ýttu á könnuna.','Vatnið kemur úr könnunni.','Rétt! Fræið þarf vatn.')),
+  fr3:P('Una bíður og bíður. Hvar er blómið?','v_fr3',
+    [['Áfram','fr4']],['Eftir hverju bíður Una?',['Blóminu','Strætó','Kökunni']],'Una bíður eftir blóminu'),
+  fr4:P('Sjáðu! Upp úr moldinni kemur lítil, græn {spíra|fyrsti hluti plöntunnar sem sést}.','v_fr4',
+    [['Áfram','fr5']],['Hvernig er spíran á litinn?',['Græn','Blá','Rauð']],'Græn spíra kemur upp',
+    XT('Ýttu á grænu spíruna.','Hún er lítil og kemur upp úr moldinni.','Rétt! Nú er plantan vöknuð.')),
+  fr5:P('Sólin skín. Plantan vex og vex. Nú er hún stærri en kisa!','v_fr5',
+    [['Áfram','fr6']],['Hvað er plantan stærri en?',['Kisa','Húsið','Fjallið']],'Plantan verður stærri en kisa',
+    XT('Ýttu á kisu.','Kisa er grá og mjúk.','Rétt! Plantan er orðin stærri en kisa.')),
+  fr6:P('Nú er blómið stærra en Una! Þetta er sólblóm. Í því eru mörg ný fræ.','v_fr6',
+    null,['Hvað heitir blómið?',['Sólblóm','Rós','Fífill']],'Sólblómið blómstrar',{end:'Stóra sólblómið'}),
+ }},
+ krummi5:{id:'krummi5',age:5,group:'a',title:'Krummi er þyrstur',label:'Dæmisaga',thumb:'v_cv_krummi5',start:'kr1',
+  fact:['Vissir þú?','Þetta geta fuglar í alvöru! Bláhrafnar eru náskyldir krumma. Vísindamenn sáu þá setja steina í vatn til að ná í orm.'],pages:{
+  kr1:P('Það er heitt úti. Krummi er þyrstur. Hvar er vatn?','v_kr1',
+    [['Áfram','kr2']],['Hvernig líður Krumma?',['Hann er þyrstur','Honum er kalt','Hann er syfjaður']],'Krummi leitar að vatni'),
+  kr2:P('Þarna er krukka! Í henni er svolítið vatn.','v_kr2',
+    [['Áfram','kr3']],['Hvað er í krukkunni?',['Vatn','Mjólk','Sandur']],'Krummi finnur krukku',
+    XT('Ýttu á krukkuna.','Krukkan er úr gleri.','Rétt! Þarna er vatnið.')),
+  kr3:P('En krukkan er djúp. Krummi nær ekki í vatnið.','v_kr3',
+    [['Áfram','kr4']],['Af hverju nær Krummi ekki í vatnið?',['Krukkan er djúp','Krukkan er lokuð','Krukkan er tóm']],'Krummi nær ekki í vatnið'),
+  kr4:P('Krummi hugsar og hugsar. Svo tekur hann stein í gogginn.','v_kr4',
+    [['Áfram','kr5']],['Hvað tekur Krummi í gogginn?',['Stein','Ber','Fisk']],'Krummi tekur stein í gogginn',
+    XT('Ýttu á steininn í gogginum.','Steinninn er lítill og kringlóttur.','Rétt! Krummi er með góða hugmynd.')),
+  kr5:P('Plask! Steinninn fer í krukkuna. Svo annar og enn annar. Vatnið hækkar!','v_kr5',
+    [['Áfram','kr6']],['Hvað gerir vatnið?',['Það hækkar','Það hverfur','Það frýs']],'Krummi setur steina í krukkuna'),
+  kr6:P('Nú nær Krummi í vatnið. Hann drekkur og drekkur. {Klóki|sem er sniðugur} Krummi!','v_kr6',
+    null,['Hvernig er Krummi?',['Klókur','Latur','Reiður']],'Krummi drekkur vatnið',{end:'Klóki Krummi'}),
+ }},
+ snjokarl5:{id:'snjokarl5',age:5,group:'c',title:'Snjókarlinn Kubbur',label:'Veturinn',thumb:'v_cv_snjokarl5',start:'sn1',
+  fact:['Prófaðu heima','Settu ísmola á disk. Hvað heldur þú að hann sé lengi að bráðna?'],pages:{
+  sn1:P('Ari býr til snjókarl. Hann heitir Kubbur.','v_sn1',
+    [['Áfram','sn2']],['Hvað heitir snjókarlinn?',['Kubbur','Ari','Snati']],'Ari býr til snjókarl'),
+  sn2:P('Kubbur er með rauða húfu. Nefið er gulrót!','v_sn2',
+    [['Áfram','sn3']],['Hvað er nefið á Kubbi?',['Gulrót','Epli','Steinn']],'Kubbur fær húfu og nef',
+    XT('Ýttu á nefið á Kubbi.','Nefið er gulrót.','Rétt! Þetta er flott nef.')),
+  sn3:P('Svo kemur sólin. Drip, drip! Kubbi er heitt.','v_sn3',
+    [['Áfram','sn4']],['Hvernig líður Kubbi?',['Honum er heitt','Honum er kalt','Hann er svangur']],'Sólin skín á Kubb'),
+  sn4:P('Kubbur {bráðnar|verður að vatni}. Hann minnkar og minnkar.','v_sn4',
+    [['Áfram','sn5']],['Hvað gerir Kubbur?',['Hann minnkar','Hann stækkar','Hann hleypur']],'Kubbur bráðnar og minnkar'),
+  sn5:P('Nú er Kubbur horfinn. Þarna er pollur, húfa og gulrót.','v_sn5',
+    [['Áfram','sn6']],['Að hverju varð Kubbur?',['Polli','Steini','Skýi']],'Kubbur er orðinn að polli',
+    XT('Ýttu á húfuna.','Húfan er rauð.','Rétt! Þetta er húfan hans Kubbs.')),
+  sn6:P('Ari hoppar í pollinn. Plask! Bless, Kubbur. Sjáumst næsta vetur!','v_sn6',
+    null,['Hvað gerir Ari?',['Hann hoppar í pollinn','Hann fer að sofa','Hann les bók']],'Ari hoppar í pollinn',{end:'Plask!'}),
+ }},
+ flytur5:{id:'flytur5',age:5,group:'c',title:'Flýtur eða sekkur?',label:'Tilraun',thumb:'v_cv_flytur5',start:'fl1',
+  fact:['Prófaðu heima','Settu appelsínu í skál með vatni. Hún flýtur! Taktu börkinn af og prófaðu aftur. Hvað gerist?'],pages:{
+  fl1:P('Nói er með stóra skál. Hún er full af vatni.','v_fl1',
+    [['Áfram','fl2']],['Hvað er í skálinni?',['Vatn','Sandur','Grautur']],'Nói er með skál fulla af vatni'),
+  fl2:P('Nói setur bolta í vatnið. Boltinn {flýtur|er ofan á vatninu}!','v_fl2',
+    [['Áfram','fl3']],['Hvað gerir boltinn?',['Hann flýtur','Hann sekkur','Hann springur']],'Boltinn flýtur'),
+  fl3:P('Nói setur stein í vatnið. Plúmp! Steinninn {sekkur|fer niður á botn}.','v_fl3',
+    [['Áfram','fl4']],['Hvað gerir steinninn?',['Hann sekkur','Hann flýtur','Hann bráðnar']],'Steinninn sekkur',
+    XT('Hvað sökk? Ýttu á það.','Leitaðu á botninum á skálinni.','Rétt! Steinninn sökk.')),
+  fl4:P('En eplið? Það er stórt. Nei sko! Eplið flýtur.','v_fl4',
+    [['Áfram','fl5']],['Hvað gerir eplið?',['Það flýtur','Það sekkur','Það hverfur']],'Eplið flýtur'),
+  fl5:P('En skeiðin? Hún er lítil. Plúmp! Skeiðin sekkur.','v_fl5',
+    [['Áfram','fl6']],['Hvað gerir skeiðin?',['Hún sekkur','Hún flýtur','Hún syndir']],'Skeiðin sekkur',
+    XT('Hvað flýtur? Ýttu á það.','Leitaðu efst í vatninu.','Rétt! Eplið flýtur.')),
+  fl6:P('Voff! Depill tekur eplið og hleypur burt. Nói skellihlær.','v_fl6',
+    null,['Hvað tekur Depill?',['Eplið','Steininn','Skeiðina']],'Depill tekur eplið',{end:'Depill fær epli'}),
+ }},
+ lamb5:{id:'lamb5',age:5,group:'c',title:'Lambið Lukka',label:'Í sveitinni',thumb:'v_cv_lamb5',start:'la1',
+  fact:['Vissir þú?','Lamb getur staðið á fætur áður en það er orðið klukkutíma gamalt.'],pages:{
+  la1:P('Það er vor. Í fjárhúsinu er {nýfætt|nýkomið í heiminn} lamb.','v_la1',
+    [['Áfram','la2']],['Hvar er lambið?',['Í fjárhúsinu','Í skólanum','Í bílnum']],'Lamb fæðist í fjárhúsinu'),
+  la2:P('Lambið er hvítt en svart í framan. Það heitir Lukka.','v_la2',
+    [['Áfram','la3']],['Hvernig er Lukka í framan?',['Svört','Blá','Græn']],'Lambið fær nafnið Lukka',
+    XT('Hvar er Lukka? Ýttu á hana.','Lukka er svört í framan.','Rétt! Þetta er Lukka.')),
+  la3:P('Lukka reynir að standa upp. Æ! Hún dettur.','v_la3',
+    [['Áfram','la4']],['Hvað gerist?',['Lukka dettur','Lukka flýgur','Lukka syngur']],'Lukka dettur'),
+  la4:P('Hún reynir aftur. Og aftur. Nú stendur hún!','v_la4',
+    [['Áfram','la5']],['Hvað getur Lukka núna?',['Staðið','Lesið','Synt']],'Lukka getur staðið'),
+  la5:P('Lukka er svöng. Hún fær mjólk hjá mömmu sinni.','v_la5',
+    [['Áfram','la6']],['Hvað fær Lukka?',['Mjólk','Gras','Köku']],'Lukka drekkur mjólk'),
+  la6:P('Nú er sumar. Lukka hoppar og skoppar í grasinu!','v_la6',
+    null,['Hvar hoppar Lukka?',['Í grasinu','Í rúminu','Í snjónum']],'Lukka hoppar úti í grasi',{end:'Sumar hjá Lukku'}),
+ }},
+ tungl5:{id:'tungl5',age:5,group:'c',title:'Tunglið eltir mig',label:'Himinninn',thumb:'v_cv_tungl5',start:'tu1',
+  fact:['Vissir þú?','Tunglið er mjög langt í burtu. Ef flugvél gæti flogið þangað tæki ferðin meira en tvær vikur!'],pages:{
+  tu1:P('Það er kvöld. Embla og pabbi eru í bílnum.','v_tu1',
+    [['Áfram','tu2']],['Hverjir eru í bílnum?',['Embla og pabbi','Afi og amma','Kisa og mús']],'Embla og pabbi leggja af stað'),
+  tu2:P('Embla sér tunglið. Það er stórt og bjart.','v_tu2',
+    [['Áfram','tu3']],['Hvað sér Embla?',['Tunglið','Sólina','Regnboga']],'Embla sér tunglið',
+    XT('Ýttu á tunglið.','Tunglið er kringlótt og bjart.','Rétt! Þarna er tunglið.')),
+  tu3:P('Bíllinn fer fram hjá fjalli. Tunglið kemur með!','v_tu3',
+    [['Áfram','tu4']],['Fram hjá hverju fer bíllinn?',['Fjalli','Kastala','Skipi']],'Bíllinn fer fram hjá fjalli'),
+  tu4:P('Bíllinn fer yfir brú. Tunglið kemur líka!','v_tu4',
+    [['Áfram','tu5']],['Yfir hvað fer bíllinn?',['Brú','Hús','Tré']],'Bíllinn fer yfir brú'),
+  tu5:P('„Tunglið eltir okkur!“ segir Embla. „Nei,“ segir pabbi. „Það er bara svo langt í burtu.“','v_tu5',
+    [['Áfram','tu6']],['Hvar er tunglið?',['Langt í burtu','Uppi á þaki','Í skottinu']],'Pabbi segir Emblu frá tunglinu'),
+  tu6:P('Nú er Embla komin í rúmið. Tunglið er enn þá úti. Góða nótt, tungl!','v_tu6',
+    null,['Hvar er Embla núna?',['Í rúminu','Í bílnum','Í skólanum']],'Embla fer að sofa',{end:'Góða nótt'}),
+ }},
+ kindin7:{id:'kindin7',age:7,group:'c',title:'Kindin sem flaug',label:'Sönn saga',thumb:'v_cv_kindin7',start:'ki1',
+  fact:['Vissir þú?','Tveimur mánuðum á eftir kindinni flugu tveir menn yfir París í loftbelg. Þeir voru um 25 mínútur í loftinu.'],pages:{
+  ki1:P('Fyrir meira en 200 árum áttu tveir bræður í Frakklandi stóran draum. Þeir vildu láta eitthvað fljúga. Einn daginn kveiktu þeir eld undir risastórum poka úr taui og pappír. Pokinn fylltist af heitu lofti, tútnaði út og sveif upp! Heitt loft er nefnilega {léttara|ekki eins þungt} en kalt loft.','v_ki1',
+    [['Hvað gerðist svo?','ki2']],['Af hverju sveif pokinn upp?',['Heitt loft er léttara en kalt','Hann var með vængi','Fugl hélt í hann']],'Bræðurnir láta poka svífa'),
+  ki2:P('Kóngurinn frétti af þessu og vildi fá að sjá. Bræðurnir bjuggu til nýjan {loftbelg|stór poki fullur af heitu lofti sem getur flogið}, bláan og gylltan. En hver átti að fljúga með? Enginn vissi hvort hægt væri að anda þarna uppi. Þess vegna fengu þrjú dýr að prófa fyrst: kind, önd og hani.','v_ki2',
+    [['Fylgjast með dýrunum','ki3']],['Hvaða dýr áttu að fljúga?',['Kind, önd og hani','Hundur og köttur','Hestur og svín']],'Dýrin þrjú eru valin',
+    XT('Ýttu á fuglinn sem kann að synda.','Hún segir bra, bra.','Rétt! Öndin kann bæði að synda og fljúga.')),
+  ki3:P('Einn haustdag kom mikill mannfjöldi að höll kóngsins. Dýrin fóru í körfu sem hékk neðan í belgnum. Á jörðinni brann {hálmur|þurr strá af korni} og ull og belgurinn fylltist af heitu lofti. Reykurinn var svartur og lyktin hræðileg! Fínu frúrnar héldu fyrir nefið. Svo var skotið úr fallbyssu. Búmm!','v_ki3',
+    [['Af stað!','ki4']],['Hvernig var lyktin?',['Hræðileg','Góð','Það var engin lykt']],'Dýrin fara í körfuna'),
+  ki4:P('Belgurinn lyftist frá jörðinni. „Me-e-e!“ sagði kindin. Þau fóru hærra og hærra, miklu hærra en hæstu trén. Fólkið niðri varð eins og litlir maurar. Allir stóðu með opinn munninn og horfðu. Aldrei áður hafði kind séð höll kóngsins ofan frá!','v_ki4',
+    [['Hvar lenda þau?','ki5']],['Hvernig leit fólkið út ofan frá?',['Eins og litlir maurar','Eins og stór tré','Eins og fuglar']],'Belgurinn svífur upp í loftið',
+    XT('Ýttu á farþegana.','Þeir eru í körfu undir belgnum.','Rétt! Þarna eru dýrin.')),
+  ki5:P('Eftir átta mínútur seig belgurinn niður og lenti úti í skógi. Menn þeystu þangað á hestum. Hvernig skyldi dýrunum líða? Kindin var komin úr körfunni. Hún stóð úti á engi og beit gras, eins og ekkert hefði í skorist! Öndin var líka hress. Haninn var með litla {rispu|smásár} á vængnum.','v_ki5',
+    [['Hvað varð um dýrin?','ki6']],['Hvað var kindin að gera?',['Bíta gras','Sofa','Synda']],'Dýrin lenda í skóginum',
+    XT('Hver flaug með öndinni og hananum? Ýttu á hana.','Hún er hvít og bítur gras.','Rétt! Þetta er hugrakka kindin.')),
+  ki6:P('Nú vissu allir að hægt var að anda þarna uppi. Kindin hét Montauciel, sem þýðir „klifrar til himins“. Að launum fengu dýrin að búa í dýragarði kóngsins. Tveimur mánuðum síðar flugu menn í fyrsta sinn með loftbelg. En kindin var á undan þeim!','v_ki6',
+    null,['Hverjir flugu á undan mönnunum?',['Kindin, öndin og haninn','Kóngurinn og drottningin','Bræðurnir tveir']],'Dýrin fá að búa hjá kónginum',{end:'Kindin var fyrst'}),
+ }},
+ bakka7:{id:'bakka7',age:7,group:'a',title:'Bakkabræður bera inn sólskin',label:'Þjóðsaga',thumb:'v_cv_bakka7',start:'ba1',
+  fact:['Vissir þú?','Ljósið frá sólinni er um átta mínútur á leiðinni til okkar. Það kemst sem betur fer inn um glugga.'],pages:{
+  ba1:P('Á bænum Bakka í Svarfaðardal bjuggu þrír bræður. Þeir hétu Gísli, Eiríkur og Helgi. Þeir voru góðir og duglegir en fengu stundum skrýtnar hugmyndir. Eitt kvöldið var ískalt í bænum. „Nú veit ég það!“ sagði Gísli. „Kuldinn kemur inn um gluggana.“','v_ba1',
+    [['Hvað gera þeir?','ba2']],['Hvað hélt Gísli um kuldann?',['Hann kæmi inn um gluggana','Hann kæmi úr eldhúsinu','Hann kæmi úr skónum']],'Bræðrunum er kalt'),
+  ba2:P('Um vorið byggðu þeir nýtt hús. Það var stórt og sterkt en á því var enginn gluggi. „Nú verður okkur aldrei aftur kalt,“ sagði Eiríkur. Þeir gengu inn og lokuðu á eftir sér. „Hver slökkti ljósið?“ spurði Helgi. Inni var {kolniðamyrkur|svo dimmt að ekkert sést}.','v_ba2',
+    [['Hvað er til ráða?','ba3']],['Hvað vantaði á húsið?',['Glugga','Þak','Hurð']],'Bræðurnir byggja gluggalaust hús',
+    XT('Hvar komast bræðurnir inn? Ýttu þar.','Það er eina opið á húsinu.','Rétt! Þetta er hurðin.')),
+  ba3:P('Úti skein sól. „Þarna er nóg af birtu,“ sagði Gísli. „Við berum hana bara inn!“ Þeir fylltu húfurnar sínar af myrkri, hlupu með þær út og helltu úr þeim á hlaðið. Svo héldu þeir húfunum upp í sólina, fylltu þær af sólskini og flýttu sér inn aftur.','v_ba3',
+    [['Tekst þetta hjá þeim?','ba4']],['Í hverju báru þeir sólskinið?',['Húfunum sínum','Fötum og pottum','Skónum sínum']],'Bræðurnir bera sólskin í húfum',
+    XT('Hvað nota bræðurnir til að bera sólskin? Ýttu á það.','Þeir hafa hana venjulega á hausnum.','Rétt! En sólskin tollir illa í húfu.')),
+  ba4:P('Þeir hvolfdu úr húfunum á gólfið. „Er orðið bjart?“ spurði Eiríkur. „Nei,“ sagði Helgi, „en það hlýtur að koma.“ Þeir báru sólskin inn allan daginn. Um kvöldið voru þeir þreyttir og kófsveittir. En í húsinu var alveg jafn dimmt og áður.','v_ba4',
+    [['Næsta dag','ba5']],['Hvernig var í húsinu um kvöldið?',['Alveg jafn dimmt','Mjög bjart','Fullt af vatni']],'Það birtir ekki í húsinu'),
+  ba5:P('Morguninn eftir kom Rósa af næsta bæ. Hún var sjö ára. „Hvað eruð þið að gera með húfurnar?“ spurði hún. Bræðurnir sögðu henni alla söguna. Rósa reyndi að hlæja ekki. „Það er ekki hægt að bera sólskin í húfu,“ sagði hún. Bræðurnir litu hver á annan.','v_ba5',
+    [['Spyrja Rósu ráða','ba6a'],['Finna nýtt ráð sjálfir','ba6b']],['Hvað var Rósa gömul?',['Sjö ára','Tuttugu ára','Þriggja ára']],'Rósa kemur í heimsókn'),
+  ba6a:P('„Ljósið fer beint áfram,“ sagði Rósa. „Það kemst ekki í gegnum vegg. En það kemst í gegnum gat!“ Helgi sótti sög. Hann sagaði ferkantað gat á vegginn. Um leið kom sólin inn, alveg sjálf, og settist á mitt gólfið. „Ó!“ sögðu bræðurnir allir í einu.','v_ba6a',
+    [['Hvað á gatið að heita?','ba7a']],['Hvernig komst sólin inn?',['Í gegnum gat á veggnum','Í gegnum lokaða hurð','Í fötu']],'Helgi sagar gat á vegginn',
+    XT('Hvar kemur ljósið inn? Ýttu þar.','Leitaðu að ferkantaða gatinu.','Rétt! Ljósið fer beint í gegnum gatið.')),
+  ba7a:P('„Þetta er merkilegt gat,“ sagði Gísli. „Við verðum að gefa því nafn.“ Rósa skellihló. „Það er til nafn á því. Það heitir gluggi!“ Um kvöldið bökuðu bræðurnir pönnukökur handa henni. Svo settu þeir gler í gatið, því að kuldinn átti auðvitað ekki að komast inn.','v_ba7a',
+    null,['Hvað heitir gatið?',['Gluggi','Strompur','Skúffa']],'Bræðurnir setja gler í gluggann',{end:'Merkilegt gat'}),
+  ba6b:P('„Við tökum bara þakið af!“ sagði Gísli. Það þótti bræðrum hans frábær hugmynd. Þeir rifu þakið af húsinu og settust á gólfið. Sólin skein beint á nefið á þeim. „Nú er sko bjart hjá okkur!“ sagði Eiríkur. Hann hallaði sér aftur og lokaði augunum.','v_ba6b',
+    [['Hvað er þetta á nefinu?','ba7b']],['Hvað tóku þeir af húsinu?',['Þakið','Hurðina','Gólfið']],'Bræðurnir taka þakið af'),
+  ba7b:P('Plopp! Dropi datt á nefið á Helga. Svo kom annar dropi og enn annar. Brátt var komin {hellirigning|mjög mikil rigning}. Bræðurnir settu á sig húfurnar. „Þarna sjáið þið,“ sagði Gísli. „Húfur eru fyrir rigningu en ekki fyrir sólskin.“ Og þá hafði hann loksins rétt fyrir sér!','v_ba7b',
+    null,['Fyrir hvað eru húfur, sagði Gísli?',['Rigningu','Sólskin','Myrkur']],'Það rignir á bræðurna',{end:'Rigning í stofunni',...XT('Hvað vantar á húsið? Ýttu þangað sem það á að vera.','Horfðu upp fyrir bræðurna.','Rétt! Það vantar þakið.')}),
+ }},
+ bessadyr7:{id:'bessadyr7',age:7,group:'c',title:'Minnsti björn í heimi',label:'Vísindi',thumb:'v_cv_bessadyr7',start:'be1',
+  fact:['Vissir þú?','Vísindamenn í Japan vöktu bessadýr sem höfðu verið frosin í 30 ár. Eitt þeirra fór svo að verpa eggjum!'],pages:{
+  be1:P('Katla fékk {smásjá|tæki sem sýnir agnarsmáa hluti mjög stóra} í afmælisgjöf. Hún skoðaði hár, sykur og meira að segja fingurinn á ömmu. „Viltu sjá minnsta björn í heimi?“ spurði amma. Katla hló. „Það eru engir birnir á Íslandi, amma!“ „Jú, jú,“ sagði amma. „Þeir búa úti í garði.“','v_be1',
+    [['Leita að birni','be2']],['Hvað fékk Katla í afmælisgjöf?',['Smásjá','Hjól','Bangsa']],'Katla fær smásjá',
+    XT('Ýttu á afmælisgjöfina hennar Kötlu.','Hún horfir í gegnum hana.','Rétt! Þetta er smásjá.')),
+  be2:P('Amma tók svolítinn {mosa|mjúkar, grænar plöntur sem vaxa á steinum} af gömlum steinvegg. Þær settu mosann í skál með vatni og létu hann bíða um nóttina. Daginn eftir kreisti Katla mosann. Einn dropi lenti á litlu gleri. „Ég sé bara vatn,“ sagði hún. „Bíddu róleg,“ sagði amma.','v_be2',
+    [['Horfa í smásjána','be3']],['Hvað settu þær í skál með vatni?',['Mosa','Bangsa','Köku']],'Þær setja mosa í vatn',
+    XT('Ýttu á mosann.','Hann er grænn og mjúkur.','Rétt! Þarna er mosinn.')),
+  be3:P('Katla horfði lengi í smásjána. Fyrst sá hún bara græna flækju. En svo hreyfðist eitthvað! Lítið, þybbið dýr kom gangandi. Það var með átta stutta fætur og klær á hverjum fæti. Það vaggaði eins og bangsi. „Amma! Björninn er hérna!“ hrópaði Katla.','v_be3',
+    [['Hvaða dýr er þetta?','be4']],['Hvað var dýrið með marga fætur?',['Átta','Tvo','Hundrað']],'Katla finnur litla björninn',
+    XT('Ýttu á litla björninn.','Það er þybbið og með átta fætur.','Rétt! Þetta er minnsti björn í heimi.')),
+  be4:P('„Þetta er {bessadýr|agnarsmátt dýr með átta fætur},“ sagði amma. „Bessi er gamalt orð yfir björn. Dýrið er svo lítið að mörg þeirra kæmust fyrir á einum títuprjónshaus.“ „Hvar búa þau?“ spurði Katla. „Næstum alls staðar,“ sagði amma. „Í mosa, í sjó og meira að segja uppi á jöklum!“','v_be4',
+    [['En ef mosinn þornar?','be5']],['Hvað þýðir orðið bessi?',['Björn','Mús','Steinn']],'Amma segir frá bessadýrum'),
+  be5:P('„Hvað gera þau þegar mosinn þornar?“ spurði Katla. „Þá rúlla þau sér saman og verða eins og pínulitlar tunnur,“ sagði amma. „Þau borða ekkert og drekka ekkert. Þannig geta þau beðið í mörg ár. Svo kemur rigning og þá vakna þau aftur og labba af stað!“','v_be5',
+    [['Hvert hafa þau farið?','be6']],['Hvað vekur bessadýrin aftur?',['Rigning','Vekjaraklukka','Tónlist']],'Bessadýrin þorna og sofna',
+    XT('Hvaða bessadýr sefur? Ýttu á það.','Það hefur rúllað sér saman eins og tunna.','Rétt! Það bíður eftir rigningu.')),
+  be6:P('„Veistu hvert þau hafa ferðast?“ spurði amma. „Alla leið út í geim!“ Árið 2007 sendu vísindamenn um 3000 bessadýr upp með {geimfari|farartæki sem fer út í geim}. Þar var ekkert loft og ískalt. Samt lifðu mörg þeirra af. Engin dýr höfðu gert það áður.','v_be6',
+    [['Aftur út í garð','be7']],['Hvert fóru bessadýrin árið 2007?',['Út í geim','Til Afríku','Í skólann']],'Bessadýrin fara út í geim'),
+  be7:P('Um kvöldið fór Katla út með vasaljós. Hún horfði á mosann á steinveggnum. Þar bjuggu mörg hundruð litlir birnir og enginn vissi af þeim nema hún og amma. „Góða nótt, birnir,“ hvíslaði hún. Svo vökvaði hún mosann aðeins. Svona til öryggis.','v_be7',
+    null,['Hverjum bauð Katla góða nótt?',['Litlu björnunum','Stjörnunum','Kisunni']],'Katla býður björnunum góða nótt',{end:'Góða nótt, birnir'}),
+ }},
+ giraffi7:{id:'giraffi7',age:7,group:'a',title:'Gíraffinn á fimmtu hæð',label:'Gamansaga',thumb:'v_cv_giraffi7',start:'gi1',
+  fact:['Vissir þú?','Gíraffakálfur er um 1,8 metrar á hæð þegar hann fæðist. Hann er farinn að standa eftir um það bil klukkutíma.'],pages:{
+  gi1:P('Dagur átti heima á fimmtu hæð. Einn morguninn var bankað á gluggann. Bankað á gluggann, á fimmtu hæð! Úti var gíraffi með græna slaufu. „Góðan dag,“ sagði gíraffinn. „Ég heiti Gíslína og ég var að flytja í kjallarann. Áttu nokkuð sykur?“','v_gi1',
+    [['Heilsa Gíslínu','gi2']],['Hvað vildi Gíslína fá?',['Sykur','Mjólk','Kaffi']],'Gíslína bankar á gluggann',
+    XT('Ýttu á slaufuna hennar Gíslínu.','Hún er græn og er um hálsinn.','Rétt! Þetta er fín slaufa.')),
+  gi2:P('Dagur sótti sykurinn. „Viltu koma upp og fá þér kakó?“ spurði hann. „Já, takk!“ sagði Gíslína. „En hvernig kemst ég upp?“ Dagur hugsaði sig um. Gíraffar geta orðið meira en fimm metra háir. Í húsinu var bæði lyfta og stigi. Hvort var betra?','v_gi2',
+    [['Taka lyftuna','gi3a'],['Ganga upp stigann','gi3b']],['Hvað ætlaði Dagur að gefa henni?',['Kakó','Fisk','Pítsu']],'Dagur býður Gíslínu upp'),
+  gi3a:P('Rassinn á Gíslínu komst inn í lyftuna. Fæturnir komust líka inn. En hálsinn stóð út um dyrnar. „Er nokkuð þröngt?“ spurði Dagur. „Bara svolítið,“ sagði Gíslína og beygði hálsinn eins og {harmonikku|hljóðfæri sem er dregið sundur og saman}. Pling! Lyftan fór af stað.','v_gi3a',
+    [['Upp á fimmtu hæð','gi4']],['Hvað komst ekki inn í lyftuna?',['Hálsinn','Rassinn','Fæturnir']],'Gíslína treður sér í lyftuna'),
+  gi3b:P('Gíslína gekk upp stigann. Hausinn kom alltaf löngu á undan fótunum. Á þriðju hæð sagði nefið góðan dag við frú Jónu. Á fyrstu hæð sagði {halinn|skottið} enn þá bless við hundinn. „Eruð þið ein eða tvær?“ spurði frú Jóna. „Bara ein,“ sagði Gíslína, „en ég er dálítið löng.“','v_gi3b',
+    [['Upp á fimmtu hæð','gi4']],['Hver býr á þriðju hæð?',['Frú Jóna','Hundurinn','Kóngurinn']],'Gíslína gengur upp stigann'),
+  gi4:P('Loksins sat Gíslína á stofugólfinu hjá Degi. Hausinn rakst í ljósið. Þau fengu sér heitt kakó. „Hvað ertu með mörg bein í hálsinum?“ spurði Dagur. „Sjö,“ sagði Gíslína. „Alveg eins og þú!“ Dagur trúði þessu varla. „Það er satt,“ sagði hún. „Mín eru bara miklu lengri.“','v_gi4',
+    [['Hvað heyrist úti?','gi5']],['Hvað eru mörg bein í hálsi gíraffa?',['Sjö','Hundrað','Ekkert']],'Þau drekka kakó'),
+  gi5:P('Þá heyrðust óp að utan. Dagur leit út um gluggann. Kisa var föst uppi í háu tré og mjálmaði. Á þakinu á næsta húsi hékk rauður flugdreki. Enginn stigi var nógu langur. „Þetta er eitthvað fyrir mig,“ sagði Gíslína. „Hverju eigum við að bjarga fyrst?“','v_gi5',
+    [['Kisunni í trénu','gi6a'],['Flugdrekanum á þakinu','gi6b']],['Hvar var kisan föst?',['Uppi í tré','Í lyftunni','Í kassa']],'Kisa og flugdreki eru í vanda',
+    XT('Hver mjálmar? Ýttu á hana.','Hún er efst í trénu.','Rétt! Þarna er kisan.')),
+  gi6a:P('Gíslína fór út og teygði úr hálsinum. „Komdu bara,“ sagði hún við kisuna. Kisan hikaði. Svo stökk hún á hausinn á Gíslínu og renndi sér niður allan hálsinn, eins og í {rennibraut|leiktæki sem maður rennir sér niður}. Vúúú! Öll börnin klöppuðu. Og svo sótti Gíslína flugdrekann líka.','v_gi6a',
+    [['Veisla í húsinu','gi7']],['Hvernig komst kisan niður?',['Hún renndi sér niður hálsinn','Hún flaug','Hún tók lyftuna']],'Kisan rennir sér niður hálsinn'),
+  gi6b:P('Gíslína fór út og teygði hálsinn upp fyrir þakið. Svo rak hún út úr sér tunguna. Hún var næstum hálfur metri á lengd! Hún vafði tungunni um spottann og kippti í. Flugdrekinn sveif niður til barnanna. „Vá!“ sögðu þau. Og svo sótti Gíslína kisuna líka.','v_gi6b',
+    [['Veisla í húsinu','gi7']],['Með hverju náði hún flugdrekanum?',['Tungunni','Halanum','Priki']],'Gíslína nær flugdrekanum',
+    XT('Ýttu á flugdrekann.','Hann er rauður og flýgur í vindi.','Rétt! Nú er hann laus.')),
+  gi7:P('Um kvöldið hélt allt húsið veislu fyrir Gíslínu. Hún fékk fulla fötu af salati og sykurmola í eftirrétt. „Það er gott að búa hérna,“ sagði hún. „Það er bara eitt sem ég skil ekki.“ „Hvað er það?“ spurði Dagur. „Af hverju eru öll húsin hérna svona lág?“','v_gi7',
+    null,['Hvað fékk Gíslína í eftirrétt?',['Sykurmola','Ís','Vínber']],'Allir halda veislu',{end:'Nýi nágranninn'}),
+ }},
+ eldflaug7:{id:'eldflaug7',age:7,group:'c',title:'Eldflaugin hennar Emmu',label:'Tilraun',thumb:'v_cv_eldflaug7',start:'el1',
+  fact:['Prófaðu heima','Blástu upp blöðru og slepptu henni. Loftið þýtur aftur úr henni og blaðran skýst áfram, alveg eins og eldflaug.'],pages:{
+  el1:P('Emma og Sami ætluðu að smíða {eldflaug|farartæki sem skýst upp í loftið}. Þau máluðu tóma flösku rauða og límdu á hana vængi. „Hvað lætur hana fljúga?“ spurði Sami. „{Edik|súr vökvi sem er notaður í mat} og matarsódi,“ sagði Emma. „Þegar þau blandast saman verður til loft sem þarf mikið pláss.“','v_el1',
+    [['Fara út með mömmu','el2']],['Hvernig var flaskan á litinn?',['Rauð','Blá','Græn']],'Emma og Sami smíða eldflaug',
+    XT('Ýttu á eldflaugina.','Hún er rauð og með vængi.','Rétt! Hún er tilbúin í flug.')),
+  el2:P('Svona tilraun má bara gera úti og með fullorðnum. Mamma setti matarsóda í flöskuna, hellti ediki yfir og skellti tappanum í. Svo hlupu þau öll langt í burtu. Þrír, tveir, einn … Flaskan suðaði. Svo sagði hún „prump“ og valt á hliðina.','v_el2',
+    [['Var þetta ónýtt?','el3']],['Hvað gerði fyrsta eldflaugin?',['Hún valt á hliðina','Hún flaug til tunglsins','Hún sprakk']],'Fyrsta tilraunin mistekst'),
+  el3:P('„Þetta var léleg eldflaug,“ sagði Sami. „Nei, þetta var góð {tilraun|þegar maður prófar til að komast að einhverju},“ sagði Emma. „Nú vitum við að eitthvað þarf að breytast. En við breytum bara einu í einu. Annars vitum við ekki hvað virkaði.“ Hverju áttu þau að breyta fyrst?','v_el3',
+    [['Nota meira edik','el4a'],['Festa tappann betur','el4b']],['Af hverju breyta þau bara einu í einu?',['Til að vita hvað virkaði','Af því að þau eru þreytt','Af því að mamma er svöng']],'Emma skrifar í bókina sína'),
+  el4a:P('Þau notuðu meira edik en höfðu allt annað eins. Þrír, tveir, einn … Flaskan suðaði hátt. Hún lyftist upp að hnjám og datt niður. „Hún flaug!“ hrópaði Sami. „Þrjátíu sentimetra,“ sagði Emma og skrifaði töluna í bókina. „Nú prófum við að festa tappann betur líka.“','v_el4a',
+    [['Þriðja tilraun','el5']],['Hvað flaug hún hátt?',['Upp að hnjám','Upp á þak','Upp í ský']],'Eldflaugin flýgur svolítið'),
+  el4b:P('Mamma vafði límbandi um tappann svo hann sæti fastar. Allt annað var eins. Þrír, tveir, einn … PLOPP! Flaskan skaust upp fyrir hausinn á Sama og lenti í runna. „Af hverju virkaði þetta?“ spurði hann. „Loftið safnaðist betur fyrir,“ sagði Emma. „Nú prófum við meira edik líka.“','v_el4b',
+    [['Þriðja tilraun','el5']],['Hvar lenti flaskan?',['Í runna','Í sundlaug','Á borði']],'Flaskan skýst upp í runna'),
+  el5:P('Nú gerðu þau hvort tveggja í einu. Þau notuðu meira edik og festu tappann vel. Loftið í flöskunni þrýsti og þrýsti. Þrír, tveir, einn … VÚÚÚSSS! Froðan spýttist niður og eldflaugin þaut upp. Hún fór hærra en tréð. Hún fór hærra en húsið!','v_el5',
+    [['Hvar lenti hún?','el6']],['Hvað fór eldflaugin hátt?',['Hærra en húsið','Upp að hnjám','Hún fór ekki neitt']],'Eldflaugin fer hærra en húsið',
+    XT('Hvað ýtir eldflauginni upp? Ýttu á það.','Hún spýtist niður úr flöskunni.','Rétt! Froðan fer niður og eldflaugin upp.')),
+  el6:P('„Alvöru eldflaugar gera þetta líka,“ sagði mamma. „Þær spýta heitu gasi niður og þjóta þess vegna upp.“ Eldflaugin lenti í blómabeði nágrannans. Emma skrifaði í bókina: Tilraun þrjú, hærra en húsið. Sami tók blýantinn og bætti við: Næst förum við til tunglsins.','v_el6',
+    null,['Hvert vill Sami fara næst?',['Til tunglsins','Í búðina','Heim að sofa']],'Sami vill fara til tunglsins',{end:'Næst er það tunglið'}),
+ }},
+ selur7:{id:'selur7',age:7,group:'c',title:'Selkópurinn á sandinum',label:'Dýrin',thumb:'v_cv_selur7',start:'se1',
+  fact:['Mundu','Ef þú sérð selkóp einan í fjöru skaltu fara hljóðlega burt og segja fullorðnum frá. Mamma hans er líklega að veiða.'],pages:{
+  se1:P('Hlynur og Birta gengu um fjöruna með pabba. Allt í einu stoppaði Birta. „Sjáið þið steininn þarna,“ sagði hún. „Hann er að horfa á mig!“ Steinninn var með stór, svört augu og löng {veiðihár|stíf hár á trýninu}. Þetta var enginn steinn. Þetta var selkópur!','v_se1',
+    [['Skoða kópinn','se2']],['Hvað hélt Birta að kópurinn væri?',['Steinn','Hundur','Bolti']],'Birta sér selkóp í fjörunni',
+    XT('Ýttu á „steininn“ sem horfir.','Hann er með stór, svört augu.','Rétt! Þetta er selkópur.')),
+  se2:P('Kópurinn lá aleinn á sandinum. „Maaa,“ sagði hann. Það hljómaði næstum eins og hann væri að kalla á mömmu. „Aumingja hann, hann er týndur!“ sagði Hlynur og fór úr peysunni. „Honum er örugglega kalt.“ Hvað áttu þau að gera?','v_se2',
+    [['Fara með peysuna til hans','se3a'],['Bíða langt í burtu','se3b']],['Hvað sagði kópurinn?',['Maaa','Voff','Bra bra']],'Kópurinn kallar á mömmu sína'),
+  se3a:P('Hlynur gekk nær með peysuna. Kópurinn {hvæsti|gaf frá sér reiðilegt hljóð} og mjakaði sér undan. „Stopp!“ sagði pabbi. „Nú er hann hræddur. Ef við erum svona nálægt þorir mamma hans ekki að koma.“ Hlynur bakkaði rólega. Þau settust á klett langt í burtu.','v_se3a',
+    [['Bíða og sjá','se4']],['Af hverju bakkaði Hlynur?',['Kópurinn varð hræddur','Hann varð svangur','Það fór að rigna']],'Hlynur bakkar frá kópnum'),
+  se3b:P('„Hann er ekki týndur,“ sagði pabbi. „Mamma hans er bara að veiða fisk. Selir skilja kópana oft eftir á meðan. En hún þorir ekki að koma ef við erum of nálægt.“ Þau læddust burt og settust á klett. Birta fékk að horfa í gegnum {kíki|tæki til að sjá það sem er langt í burtu}.','v_se3b',
+    [['Bíða og sjá','se4']],['Hvar var mamma kópsins?',['Að veiða fisk','Heima að sofa','Uppi á fjalli']],'Þau setjast á klett og bíða',
+    XT('Hvað notar Birta til að sjá betur? Ýttu á það.','Hún heldur á honum upp að augunum.','Rétt! Með kíki sér maður langt.')),
+  se4:P('Þau biðu lengi. Kópurinn klóraði sér, geispaði og sofnaði. „Er honum ekki kalt?“ spurði Hlynur. „Nei,“ sagði pabbi. „Undir feldinum er þykkt lag af {spiki|fita sem heldur hita á dýrinu}. Það er eins og hlý sæng.“ Hlynur fór aftur í peysuna sína. Honum var orðið kalt!','v_se4',
+    [['Sjáið þið þarna!','se5']],['Hvað heldur hita á kópnum?',['Spik','Peysa','Teppi']],'Kópurinn sofnar'),
+  se5:P('Allt í einu kom haus upp úr sjónum. Svo hvarf hann aftur. „Þarna er hún!“ hvíslaði Birta. Stór selur renndi sér upp á sandinn. Kópurinn vaknaði og hoppaði á maganum til hennar. Þau ráku trýnin saman. Þannig þekkjast þau á lyktinni.','v_se5',
+    [['Kópurinn er svangur','se6']],['Hvernig þekkjast mamman og kópurinn?',['Á lyktinni','Á fötunum','Á nafninu']],'Mamma kópsins kemur úr sjónum',
+    XT('Hver var að koma úr sjónum? Ýttu á hana.','Hún er stærri en kópurinn.','Rétt! Hún kom aftur, alveg eins og pabbi sagði.')),
+  se6:P('Kópurinn fékk mjólk að drekka. „Selamjólk er miklu {feitari|með meiri fitu} en kúamjólk,“ sagði pabbi. „Hún er eins og þykkur rjómi. Þess vegna stækkar kópurinn svona hratt.“ Eftir smástund skreið mamman aftur út í sjó. Kópurinn elti hana. Plask!','v_se6',
+    [['Á leiðinni heim','se7']],['Hvernig er selamjólk?',['Eins og þykkur rjómi','Eins og vatn','Eins og safi']],'Kópurinn drekkur mjólk'),
+  se7:P('Á leiðinni heim var Hlynur hugsi. „Við hjálpuðum honum ekki neitt,“ sagði hann. „Jú,“ sagði Birta. „Við biðum.“ Pabbi brosti. „Það var einmitt það sem hann þurfti,“ sagði hann. Úti á sjónum gægðust tveir hausar upp úr öldunum og horfðu á eftir þeim.','v_se7',
+    null,['Hvernig hjálpuðu þau kópnum?',['Þau biðu','Þau gáfu honum kex','Þau tóku hann með heim']],'Selirnir horfa á eftir þeim',{end:'Þau biðu'}),
+ }},
+ flaska7:{id:'flaska7',age:7,group:'c',title:'Flöskuskeytið',label:'Byggt á sönnum atburði',thumb:'v_cv_flaska7',start:'fs1',
+  fact:['Vissir þú?','Elsta flöskuskeyti sem vitað er um fannst á strönd í Ástralíu árið 2018. Það var orðið 131 árs gamalt!'],pages:{
+  fs1:P('„Afi, hvert fer rusl sem dettur í sjóinn?“ spurði Tumi. Afi er {verkfræðingur|sá sem hannar og reiknar út alls konar hluti} og elskar spurningar. „Það skulum við rannsaka,“ sagði hann. Hann setti tæki í sterka flösku. Tækið lætur vita hvar flaskan er. Tumi setti líka bréf með: Hæ! Hver ert þú?','v_fs1',
+    [['Fara niður á bryggju','fs2']],['Hvað setti Tumi í flöskuna?',['Bréf','Fisk','Nammi']],'Tumi skrifar bréf í flöskuna',
+    XT('Ýttu á flöskuna.','Bréfið á að fara ofan í hana.','Rétt! Hún fer í langt ferðalag.')),
+  fs2:P('Þeir fengu far með báti langt út á sjó. „Það má aldrei henda rusli í sjóinn,“ sagði afi. „En þetta er tilraun og við fylgjumst með flöskunni allan tímann.“ Plask! Flaskan vaggaði á öldunum. Hún varð minni og minni þangað til hún hvarf.','v_fs2',
+    [['Hvert fer hún?','fs3']],['Af hverju mátti setja flöskuna í sjóinn?',['Þetta var tilraun','Hún var ljót','Hún var ónýt']],'Flaskan fer í sjóinn'),
+  fs3:P('Á hverjum degi skoðaði Tumi kort í tölvunni. Þar sást lítill punktur. Það var flaskan! „{Hafstraumar|eins og stórar ár sem renna um hafið} bera hana,“ sagði afi. Flaskan fór fram hjá Grænlandi. Þar flutu {ísjakar|stór ísstykki í sjónum} sem voru stærri en húsið hans Tuma.','v_fs3',
+    [['Hvað er hún komin langt?','fs4']],['Hvað bar flöskuna áfram?',['Hafstraumar','Bátur','Hvalur']],'Flaskan fer fram hjá Grænlandi',
+    XT('Finndu flöskuna á milli ísjakanna.','Hún er lítil og gul.','Rétt! Þarna siglir hún.')),
+  fs4:P('Vikurnar liðu. Flaskan fór alla leið að Kanada. Stundum var brjálað veður og öldurnar eins og fjöll. Stundum var sjórinn sléttur og stjörnurnar spegluðust í honum. Svo sneri straumurinn henni við. Punkturinn stefndi aftur yfir hafið, í átt að Skotlandi.','v_fs4',
+    [['Hver finnur hana?','fs5']],['Til hvaða lands stefndi flaskan?',['Skotlands','Ástralíu','Kína']],'Straumurinn snýr flöskunni við'),
+  fs5:P('Flaskan var næstum heilt ár á ferðinni. Einn vetrarmorgun gekk Isla um strönd í Skotlandi. Hún var að tína rusl. Þarna voru tappar, spottar og gamall skór. Og svo gul flaska með miða! Isla skrúfaði lokið af og las: Hæ! Hver ert þú?','v_fs5',
+    [['Skrifa svar','fs6']],['Hvað var Isla að gera?',['Tína rusl','Synda','Byggja kastala']],'Isla finnur flöskuna',
+    XT('Hvað á EKKI að fara í ruslapokann? Ýttu á það.','Það er bréf í henni.','Rétt! Þetta er flöskuskeytið.')),
+  fs6:P('Tumi fékk bréf með mynd af Islu og flöskunni. Hún hafði ferðast 14.000 kílómetra! „Nú vitum við svarið,“ sagði Tumi. „Ruslið í sjónum hverfur ekki. Það fer bara til einhvers annars.“ Daginn eftir tíndu þeir afi rusl í fjörunni. Og Isla gerði það líka, hinum megin við hafið.','v_fs6',
+    null,['Hvað verður um rusl í sjónum?',['Það fer til einhvers annars','Það hverfur','Það verður að fiski']],'Tumi fær bréf frá Islu',{end:'Bréf frá Islu'}),
+ }},
+ mary9:{id:'mary9',age:9,group:'c',title:'Stelpan sem fann sæskrímslið',label:'Sönn saga',thumb:'v_cv_mary9',start:'ma1',
+  fact:['Vissir þú?','Á Íslandi finnast engin risaeðlubein. Elsta berg landsins er um 16 milljón ára en risaeðlurnar dóu út fyrir 66 milljónum ára.'],pages:{
+  ma1:P('Á suðurströnd Englands er lítill bær sem heitir Lyme Regis. Þar ólst Mary Anning upp fyrir meira en 200 árum. Klettarnir við fjöruna voru fullir af {steingervingum|leifar af dýrum og plöntum sem eru orðnar að steini}. Pabbi Mary kenndi henni að leita að þeim og þau seldu ferðamönnum þá fallegustu. Enginn vissi almennilega hvað þetta var. Sumir héldu að þetta væru snákar sem hefðu breyst í stein.','v_ma1',
+    [['Með hamar í fjörunni','ma2']],['Hvað seldi fjölskylda Mary ferðamönnum?',['Steingervinga','Nýveiddan fisk','Heimagerða skó']],'Pabbi kennir Mary að finna steingervinga'),
+  ma2:P('Þegar Mary var ellefu ára dó pabbi hennar. Fjölskyldan var fátæk og skuldaði mikla peninga. Mary hélt áfram að leita, líka á veturna. Eftir storma og {brim|stórar öldur sem skella á ströndinni} hrundi úr klettunum og þá komu nýir steinar í ljós. En hún varð að flýta sér. Á flóði gat sjórinn lokað hana inni og stundum hrundu stór björg niður í fjöruna.','v_ma2',
+    [['Hvað fann Joseph?','ma3']],['Hvenær var best að leita?',['Eftir storma','Á heitum sumardögum','Þegar það var myrkur']],'Mary leitar í fjörunni eftir storma',
+    XT('Hvaða verkfæri notar Mary? Ýttu á það.','Hún heldur á því í hendinni.','Rétt! Með hamrinum opnar hún steinana.')),
+  ma3:P('Árið 1811 kom Joseph, bróðir Mary, heim með stórfréttir. Hann hafði fundið haus í klettunum! Hausinn var meira en metri á lengd. Kjafturinn var fullur af oddhvössum tönnum og {augntóttin|holan sem augað er í} var á stærð við disk. „Þetta er krókódíll,“ sögðu bæjarbúar. Mary var tólf ára. Hún horfði á hausinn og hugsaði: Hvar er restin af honum?','v_ma3',
+    [['Leita að restinni','ma4']],['Hvað héldu bæjarbúar að þetta væri?',['Krókódíll','Hestur','Hvalur']],'Joseph finnur hausinn',
+    XT('Ýttu á hausinn sem Joseph fann.','Hann er með langan kjaft fullan af tönnum.','Rétt! Þessi haus er meira en metri á lengd.')),
+  ma4:P('Hún leitaði í næstum heilt ár. Einn daginn hrundi úr klettinum og þá sá hún langa röð af beinum. Mary fékk menn til að hjálpa sér að grafa. Smám saman kom heil {beinagrind|öll beinin í líkamanum} í ljós. Hún var rúmlega fimm metrar á lengd! Þetta gat ekki verið krókódíll. Þarna lá dýr sem engin manneskja hafði nokkurn tímann séð á lífi.','v_ma4',
+    [['Hvaða dýr var þetta?','ma5']],['Hvað var beinagrindin löng?',['Rúmlega fimm metrar','Einn metri','Hundrað metrar']],'Mary finnur alla beinagrindina'),
+  ma5:P('Vísindamenn gáfu dýrinu nafn sem þýðir fiskeðla. Það var {skriðdýr|dýr eins og eðlur, slöngur og krókódílar} sem synti í sjónum á tímum risaeðlanna. Mary hélt áfram að leita með hundinum sínum, honum Tray. Hún tók eftir hnúðóttum steinum þar sem maginn á fiskeðlunum hafði verið. Hún braut einn þeirra í sundur og í honum voru fiskbein. Steinninn var eldgamall, steinrunninn kúkur!','v_ma5',
+    [['Næsta sæskrímsli','ma6']],['Hvað var í hnúðóttu steinunum?',['Fiskbein','Gull','Vatn']],'Mary finnur steinrunninn kúk',
+    XT('Hver hjálpar Mary að leita? Ýttu á hann.','Hann er svartur og hvítur.','Rétt! Tray fór með henni í fjöruna.')),
+  ma6:P('Árið 1823 fann Mary annað sæskrímsli. Það var með svo langan háls að frægasti dýrafræðingur Frakklands trúði því ekki. Hann hélt að einhver hefði {falsað|búið til í plati} beinin. Í London var haldinn stór fundur um málið en Mary var ekki boðið. Sérfræðingarnir skoðuðu hvert bein. Þau voru ekta! Frakkinn varð að viðurkenna að hann hefði haft rangt fyrir sér.','v_ma6',
+    [['Hvað segja menn nú?','ma7']],['Af hverju trúði Frakkinn þessu ekki?',['Hálsinn var svo langur','Beinin voru græn','Hann sá ekki beinin']],'Fundur er haldinn í London'),
+  ma7:P('Vísindamenn komu langt að til að læra af Mary. Samt máttu konur ekki vera í félaginu þeirra. Þeir skrifuðu um beinin hennar en gleymdu oft að segja hver hefði fundið þau. Nú er það breytt. Sæskrímslin hennar Mary eru til sýnis á {náttúrusögusafninu|safn með dýrum, steinum og beinum} í London og nafnið hennar stendur við. Þar standa krakkar á hverjum degi og gapa.','v_ma7',
+    null,['Hvar eru sæskrímslin hennar Mary núna?',['Á safni í London','Úti í sjó','Heima hjá Joseph']],'Beinin fara á safn í London',{end:'Nafnið hennar stendur við'}),
+ }},
+ togo9:{id:'togo9',age:9,group:'c',title:'Sleðahundurinn Tógó',label:'Sönn saga',thumb:'v_cv_togo9',start:'to1',
+  fact:['Vissir þú?','Sleðarnir tuttugu fóru samtals 1085 kílómetra með lyfið og voru rúma fimm sólarhringa á leiðinni.'],pages:{
+  to1:P('Tógó var minnsti hvolpurinn í hópnum og oft lasinn. Hann var líka ótrúlega óþekkur. Eigandi hans hét Leonhard Seppala og þjálfaði sleðahunda í Nome, litlum bæ í Alaska. Honum leist ekkert á þennan hvolp og gaf hann burt. En Tógó var ekki sammála. Hann stökk í gegnum lokaðan glugga, svo að glerið {splundraðist|brotnaði í þúsund mola}, og hljóp alla leið heim.','v_to1',
+    [['Hvað gerir Seppala þá?','to2']],['Hvernig komst Tógó aftur heim?',['Hann stökk út um glugga','Hann fór með lest','Seppala sótti hann']],'Tógó stekkur í gegnum gluggann'),
+  to2:P('Tógó elti sleðana hvert sem þeir fóru og truflaði hina hundana. Að lokum setti Seppala á hann {aktygi|ólar sem hundar eða hestar draga sleða með}, bara til að hafa stjórn á honum. Þá gerðist svolítið skrýtið. Tógó róaðist og fór að toga. Hann var átta mánaða og hljóp 120 kílómetra þennan fyrsta dag. Um kvöldið var hann orðinn {forystuhundur|hundurinn sem hleypur fremstur og vísar veginn}.','v_to2',
+    [['Mörgum árum seinna','to3']],['Hvað var Tógó gamall þegar hann byrjaði?',['Átta mánaða','Tíu ára','Eins dags']],'Tógó fær að draga sleðann',
+    XT('Hvar er forystuhundurinn? Ýttu á hann.','Hann hleypur á undan öllum hinum.','Rétt! Tógó vísar veginn.')),
+  to3:P('Árin liðu. Í janúar 1925 veiktust börn í Nome af {barnaveiki|hættulegur sjúkdómur sem nú er bólusett við}. Lyfið við henni var í meira en þúsund kílómetra fjarlægð. Skipin komust ekki fyrir ís og flugvélar þoldu ekki kuldann. Þá var ákveðið að flytja lyfið með hundasleðum. Tuttugu sleðar áttu að skipta leiðinni á milli sín, eins og í boðhlaupi, og fara bæði dag og nótt.','v_to3',
+    [['Seppala leggur af stað','to4']],['Hvernig átti að flytja lyfið?',['Með hundasleðum','Með skipi','Með flugvél']],'Börn í Nome veikjast'),
+  to4:P('Seppala og Tógó fengu lengsta og hættulegasta hlutann. Tógó var þá orðinn tólf ára, sem er hár aldur fyrir sleðahund. Þeir þutu af stað til að sækja lyfið. Til að spara tíma fóru þeir beint yfir breiðan {flóa|eins og fjörður, bara miklu breiðari} þar sem sjórinn var frosinn. Það var miklu styttra. En ísinn gat brotnað hvenær sem var og rekið með þá út á haf.','v_to4',
+    [['Hvar er lyfið?','to5']],['Af hverju fóru þeir yfir ísinn?',['Það var styttra','Þeir villtust','Tógó var svangur']],'Seppala og Tógó fara yfir ísinn',
+    XT('Hvað er hættulegt á leiðinni? Ýttu á það.','Hún er löng og dökk.','Rétt! Ísinn er byrjaður að springa.')),
+  to5:P('Þeir tóku við lyfinu og sneru strax við. Nú var komið myrkur og {blindbylur|snjókoma og rok svo ekkert sést}. Vindurinn var svo kaldur að það var eins og 65 stiga frost! Seppala sá ekkert fram fyrir sig. Hann varð að treysta Tógó. Gamli hundurinn hljóp með trýnið niðri við ísinn og fann leiðina sjálfur. Undir þeim brakaði og brast. Skref fyrir skref færðust þeir nær landi.','v_to5',
+    [['Ná þeir í land?','to6']],['Hver fann leiðina í bylnum?',['Tógó','Seppala','Læknirinn']],'Tógó ratar í blindbyl'),
+  to6:P('Þeir komust í land. Nokkrum klukkustundum síðar brotnaði ísinn og rak út á haf. Þegar næsti maður tók við lyfinu voru hundar Seppala búnir að hlaupa meira en 400 kílómetra, miklu lengra en allir hinir. Að morgni 2. febrúar kom lyfið til Nome. Læknirinn gat loksins hjálpað börnunum og stöðvað veikina. Fólk um allan heim las um {afrekið|eitthvað mjög erfitt sem einhverjum tekst} í blöðunum.','v_to6',
+    [['Hver fékk styttuna?','to7']],['Hvenær kom lyfið til Nome?',['2. febrúar','17. júní','Á jólunum']],'Lyfið kemur til Nome'),
+  to7:P('Síðasta sprettinn hljóp hundur sem hét Baltó. Hann varð heimsfrægur og fékk styttu af sér í New York. Fáir vissu af Tógó og Seppala fannst það {ósanngjarnt|ekki rétt gagnvart einhverjum}. „Ég hef aldrei átt betri hund,“ sagði hann. Nú vita menn hvað Tógó gerði og hann á líka styttu. Margir sleðahundar sem hlaupa í snjónum í dag eru komnir af óþekka hvolpinum.','v_to7',
+    null,['Hvað sagði Seppala um Tógó?',['Hann hefði aldrei átt betri hund','Hann væri of lítill','Hann væri latur']],'Tógó fær líka styttu',{end:'Óþekki hvolpurinn'}),
+ }},
+ mars9:{id:'mars9',age:9,group:'c',title:'Mars-jeppinn sem gafst ekki upp',label:'Sönn saga',thumb:'v_cv_mars9',start:'mr1',
+  fact:['Vissir þú?','Árið 2021 fór lítil þyrla að fljúga á Mars. Hún átti að fara í fimm flugferðir en þær urðu 72!'],pages:{
+  mr1:P('Í janúar 2004 nálgaðist lítill jeppi {reikistjörnuna|hnöttur sem gengur í kringum sólina} Mars. Hann var vélmenni á sex hjólum og hét Opportunity, sem þýðir tækifæri. Níu ára stelpa, Sofi Collis, hafði fundið nafnið. Utan um jeppann voru stórir loftpúðar. Búmm! Hann skall niður, skoppaði eins og bolti, aftur og aftur, og valt svo ofan í lítinn gíg. Á jörðinni héldu vísindamennirnir niðri í sér andanum. Loksins kom merkið: Ég er heill!','v_mr1',
+    [['Opna augun','mr2']],['Hvernig lenti jeppinn?',['Hann skoppaði á loftpúðum','Hann sveif eins og fugl','Hann datt í sjóinn']],'Jeppinn lendir á Mars'),
+  mr2:P('Jeppinn breiddi úr {sólarsellunum|plötur sem breyta sólarljósi í rafmagn} eins og vængjum og leit í kringum sig. Alls staðar var rauður sandur. „Hann endist líklega í níutíu daga,“ sögðu vísindamennirnir. Eftir það yrði hann þakinn ryki og rafmagnið búið. Jeppinn vissi auðvitað ekkert um það. Hann ók bara af stað, löturhægt, og fór að skoða steina.','v_mr2',
+    [['Skoða steinana','mr3']],['Hvað átti jeppinn að endast lengi?',['Níutíu daga','Einn dag','Hundrað ár']],'Jeppinn breiðir úr sólarsellunum',
+    XT('Hvað gefur jeppanum rafmagn? Ýttu á það.','Þær eru flatar og breiða úr sér eins og vængir.','Rétt! Þær breyta sólarljósi í rafmagn.')),
+  mr3:P('Fljótlega fann hann svolítið merkilegt. Úti um allt lágu litlar, gráar kúlur. Vísindamennirnir kölluðu þær bláber. Svona kúlur geta orðið til þegar vatn {seytlar|rennur mjög hægt} í gegnum grjót. Jeppinn skoðaði klettana betur og sendi myndir heim. Þá vissu menn það: Einu sinni hafði verið vatn á Mars! Kannski voru þar pollar og tjarnir, rétt eins og hér hjá okkur.','v_mr3',
+    [['Þá festist hann!','mr4']],['Hvað sögðu „bláberin“ vísindamönnunum?',['Að þarna hefði verið vatn','Að þarna væru kýr','Að það væri sumar']],'Jeppinn finnur „bláber“',
+    XT('Ýttu á „bláberin“ á Mars.','Þær eru litlar og kringlóttar.','Rétt! Þær urðu til í vatni.')),
+  mr4:P('Dagarnir níutíu liðu en jeppinn hélt áfram. Stundum feykti vindurinn rykinu af sólarsellunum, alveg ókeypis. En rúmu ári seinna festist hann. Hjólin {spóluðu|snerust án þess að komast áfram} og sukku í mjúkan sand. Á jörðinni æfðu vísindamennirnir sig í sandi á öðrum jeppa. Svo mjökuðu þeir honum áfram, örfáa sentimetra í einu. Eftir næstum fimm vikur losnaði hann!','v_mr4',
+    [['Lengra og lengra','mr5']],['Hvað tók langan tíma að losa jeppann?',['Næstum fimm vikur','Eina mínútu','Tíu ár']],'Jeppinn festist í sandi'),
+  mr5:P('Árin urðu fimm, svo tíu, svo fjórtán. Eitt hjólið varð stirt og þá ók jeppinn aftur á bak. Hann varð líka gleyminn og vísindamennirnir urðu að laga minnið í honum, alla leið frá jörðinni. Samt ók hann lengra en nokkurt {farartæki|bíll, skip eða geimfar, til dæmis} hafði áður ekið á öðrum hnetti: 45 kílómetra. Það er lengra en heilt {maraþon|hlaup sem er rúmir 42 kílómetrar}!','v_mr5',
+    [['Þá dimmdi yfir','mr6']],['Hvað ók jeppinn langt?',['45 kílómetra','Einn kílómetra','Þúsund kílómetra']],'Jeppinn setur met í akstri'),
+  mr6:P('Sumarið 2018 skall á {rykstormur|hvassviðri sem þyrlar upp ryki}. Hann varð svo stór að hann lagðist yfir alla reikistjörnuna. Um miðjan dag varð dimmt eins og um nótt og sólarsellurnar fengu ekkert ljós. Þann 10. júní sendi jeppinn síðustu tölurnar heim. Rafmagnið var að klárast og himinninn orðinn svartur. Svo þagnaði hann. Vísindamennirnir kölluðu á hann meira en þúsund sinnum. Enginn svaraði.','v_mr6',
+    [['Kalla í síðasta sinn','mr7']],['Af hverju kláraðist rafmagnið?',['Rykið skyggði á sólina','Jeppinn ók of hratt','Það fór að rigna']],'Rykstormurinn skellur á'),
+  mr7:P('Í febrúar 2019 kölluðu þeir í síðasta sinn. Í salnum hljómaði gamalt lag um vini sem eiga eftir að hittast aftur. Margir grétu. Jeppinn sem átti að endast í níutíu daga hafði unnið í {rúm|aðeins meira en} fjórtán ár. Hann stendur enn þá á Mars, þakinn rauðu ryki. Kannski kemur þangað einn daginn einhver sem er níu ára núna, þurrkar af honum rykið og segir: „Vel gert!“','v_mr7',
+    null,['Hvar er jeppinn núna?',['Á Mars','Á safni','Á tunglinu']],'Vísindamennirnir kveðja jeppann',{end:'Vel gert!'}),
+ }},
+ mammut9:{id:'mammut9',age:9,group:'c',title:'Mammútakálfurinn Ljúba',label:'Sönn saga',thumb:'v_cv_mammut9',start:'mm1',
+  fact:['Vissir þú?','Síðustu mammútarnir lifðu á eyju norðan við Síberíu þangað til fyrir um 4000 árum. Þá voru pýramídarnir miklu í Egyptalandi löngu tilbúnir.'],pages:{
+  mm1:P('Fyrir 42.000 árum fæddist lítill mammútakálfur á {túndrunni|köld slétta þar sem engin tré vaxa} í Síberíu. Þetta var stelpa, brún og loðin og á stærð við stóran hund. Raninn var stuttur og hún vissi varla hvað hún átti að gera við hann. Hún drakk mjólk hjá mömmu sinni og elti hjörðina um sléttuna. Á nóttunni svaf hún á milli stóru fótanna, þar sem var hlýjast.','v_mm1',
+    [['Yfir ána','mm2']],['Hvað var kálfurinn stór?',['Eins og stór hundur','Eins og hús','Eins og mús']],'Mammútakálfur fæðist í Síberíu'),
+  mm2:P('Þegar kálfurinn var mánaðargamall fór hjörðin yfir á. Bakkinn var mjúkur eins og blautur leir. Litla mammútastelpan festist í {leðjunni|þykk og blaut drulla}, sökk og komst ekki upp aftur. Kannski reyndi mamma hennar að toga hana upp. Það vitum við ekki. Leðjan lokaðist yfir hana og svo fraus allt. Þar lá hún í jörðinni í tugþúsundir ára, á meðan allir hinir mammútarnir hurfu.','v_mm2',
+    [['Árið 2007','mm3']],['Hvar festist mammútakálfurinn?',['Í leðju við á','Uppi í tré','Í helli']],'Kálfurinn sekkur í leðjuna'),
+  mm3:P('Í maí 2007 gekk hreindýrahirðirinn Júrí Khudi meðfram ánni með sonum sínum. Snjórinn var að bráðna. Á bakkanum lá eitthvað sem líktist litlum fíl. Það var með rana, fætur og meira að segja augnhár! Júrí þorði ekki að snerta það. Hann grunaði að þetta væri {ómetanlegt|svo dýrmætt að það er ekki hægt að kaupa það}. Hann fór langa leið til að sækja hjálp.','v_mm3',
+    [['Hann kemur aftur','mm4']],['Hverju líktist það sem Júrí fann?',['Litlum fíl','Stórum fiski','Steini']],'Júrí finnur mammútinn við ána',
+    XT('Hvað fann Júrí? Ýttu á það.','Hann liggur á bakkanum og er með rana.','Rétt! Þetta er mammútakálfur.')),
+  mm4:P('Þegar Júrí kom aftur var mammúturinn horfinn! Einhver hafði tekið hann. Júrí og vinur hans óku á vélsleða í næsta þorp. Þar stóð mammúturinn fyrir utan búð, eins og {auglýsing|mynd eða skilti sem á að fá fólk til að kaupa}! Frændi Júrís hafði selt búðareigandanum hann. Hundar voru búnir að naga annað eyrað og halann. Lögreglan hjálpaði til og loks komst mammúturinn á safn.','v_mm4',
+    [['Hvað segja vísindin?','mm5']],['Hvar fannst mammúturinn aftur?',['Fyrir utan búð','Í dýragarði','Uppi á þaki']],'Mammúturinn finnst við búð',
+    XT('Ýttu á farartækið sem Júrí notaði.','Það er á skíðum og kemst yfir snjó.','Rétt! Þeir óku á vélsleða.')),
+  mm5:P('Vísindamenn trúðu varla eigin augum. Enginn hafði áður fundið svona heilan mammút. Þeir nefndu hana Ljúbu, eftir konu Júrís. Nafnið þýðir ást. Þeir tóku myndir inn í líkamann án þess að skera í hann. Í tönnunum voru örmjóar línur, ein fyrir hvern dag, svolítið eins og {árhringir|hringir inni í tré sem sýna hvað það er gamalt} í tré. Þeir töldu línurnar. Ljúba hafði lifað í um það bil 35 daga.','v_mm5',
+    [['Hvað var í maganum?','mm6']],['Hvað þýðir nafnið Ljúba?',['Ást','Snjór','Fíll']],'Vísindamenn rannsaka Ljúbu'),
+  mm6:P('Í maganum fundu þeir mjólk úr mömmu hennar, 42.000 ára gamla! En af hverju hafði Ljúba ekki skemmst? Í leðjunni bjuggu {bakteríur|agnarsmáar lífverur} sem búa til {sýru|efni sem er súrt á bragðið}. Sýran fór inn í húðina og varði hana. Við gerum svipað þegar við búum til súrmat fyrir þorrablót. Ljúba var eiginlega súrsuð! Þess vegna eru augnhárin hennar enn þá á sínum stað.','v_mm6',
+    [['Hvar er hún núna?','mm7']],['Hvað varði Ljúbu fyrir skemmdum?',['Sýra frá bakteríum','Plastpoki','Sólskin']],'Mjólk finnst í maganum á Ljúbu'),
+  mm7:P('Nú ferðast Ljúba á milli safna í glerkassa. Árið 2014 kom hún til London og þar stóðu krakkar í langri röð til að hitta hana. Vísindamenn eru enn að læra af henni, til dæmis um matinn og veðrið á {ísöld|tímabil þegar ís lá yfir stórum hluta jarðar}. En flestir sem beygja sig niður að glerinu horfa bara á andlitið. Hún er svo lítil. Og hún lítur út fyrir að vera sofandi.','v_mm7',
+    null,['Hvernig lítur Ljúba út í glerkassanum?',['Eins og hún sofi','Eins og hún hlaupi','Eins og hún sé reið']],'Krakkar skoða Ljúbu á safni',{end:'Sofandi mammútur'}),
+ }},
+ hakarl9:{id:'hakarl9',age:9,group:'c',title:'Hákarlinn sem man allt',label:'Vísindi',thumb:'v_cv_hakarl9',start:'ha1',
+  fact:['Vissir þú?','Til eru dýr sem verða enn eldri en Alda. Kúskel sem veiddist við Ísland árið 2006 reyndist vera 507 ára!'],pages:{
+  ha1:P('Djúpt í köldu hafinu norðan við Ísland syndir hákarl sem heitir Alda. Hún er {grænlandshákarl|stór og hægfara hákarl sem lifir í köldum sjó} og flýtir sér aldrei. Hún syndir hægar en þú gengur. Alda fæddist fyrir nærri 390 árum. Þá var ekkert rafmagn í húsum, engir bílar til og enginn ís með dýfu. Á Íslandi var ekki einn einasti kaupstaður. Reykjavík var bara sveitabær með nokkrum kindum.','v_ha1',
+    [['Þegar Alda var lítil','ha2']],['Hversu hratt syndir Alda?',['Hægar en þú gengur','Hraðar en bíll','Eins og flugvél']],'Alda fæðist í köldum sjó'),
+  ha2:P('Alda var um það bil 40 sentimetrar þegar hún kom í heiminn. Eftir það stækkaði hún um einn sentimetra á ári. Einn! Á fimmtugsafmælinu var hún enn þá styttri en þú. Þorskarnir í kring stækkuðu, eignuðust börn og urðu afar og ömmur. Alda var bara rétt að byrja. „Liggur ykkur eitthvað á?“ spurði hún þegar þeir {þutu|fóru mjög hratt} fram hjá.','v_ha2',
+    [['Skrýtið bragð af sjónum','ha3']],['Hvað stækkaði Alda mikið á ári?',['Einn sentimetra','Einn metra','Ekki neitt']],'Alda stækkar um einn sentimetra á ári',
+    XT('Hvar er Alda? Ýttu á hana.','Hún er grábrún og fer hægar en þorskarnir.','Rétt! Hún er ekkert að flýta sér.')),
+  ha3:P('Sumarið 1783 kom skrýtið bragð af sjónum. Uppi á landi voru {Skaftáreldar|eitt mesta eldgos Íslandssögunnar} byrjaðir. Aska og eitruð móða lagðist yfir landið og sólin sást varla. Þetta voru ein erfiðustu ár sem Íslendingar hafa lifað. Alda vissi ekkert um það. Hún var næstum 150 ára og átti stórafmæli fram undan. Þá verða grænlandshákarlar nefnilega loksins fullorðnir.','v_ha3',
+    [['Krókurinn','ha4']],['Hvenær verða grænlandshákarlar fullorðnir?',['Um 150 ára','Um 2 ára','Um 18 ára']],'Skaftáreldar byrja'),
+  ha4:P('Á nítjándu öld sigldu Norðlendingar út á haf að veiða hákarl, líka á veturna. Úr lifrinni bræddu þeir {lýsi|olía úr lifur} sem logaði á lömpum og götuljósum í stórborgum Evrópu. Eina nóttina sá Alda kjötbita á stórum króki. Mmm! Hún opnaði kjaftinn, rosalega hægt. Þá skaust annar hákarl fram fyrir hana og gleypti bitann. Stundum borgar sig að vera sein.','v_ha4',
+    [['Hávaði í hafinu','ha5']],['Hvað gerðist þegar Alda sá bitann?',['Annar hákarl varð á undan','Hún gleypti krókinn','Bitinn synti burt']],'Alda missir af bitanum',
+    XT('Hvað er hættulegt fyrir Öldu? Ýttu á það.','Það er kjötbiti á honum.','Rétt! Krókurinn er fastur í línu upp í bátinn.')),
+  ha5:P('Tuttugasta öldin var hávaðasöm. Nú komu vélbátar, togarar og kafbátar. Í nóvember 1963 fór sjórinn að sjóða fyrir sunnan land og ný eyja reis úr hafinu. Það var {Surtsey|eyja sem varð til í eldgosi á hafsbotni}. Alda var fyrir norðan og missti af öllu saman. Hvalur sagði henni fréttirnar fjórum árum seinna. „Þá er best að drífa sig,“ sagði Alda. Hún er enn á leiðinni.','v_ha5',
+    [['Leyndarmálið í auganu','ha6']],['Hver sagði Öldu fréttirnar?',['Hvalur','Sjómaður','Þorskur']],'Surtsey rís úr hafinu'),
+  ha6:P('En hvernig vitum við hvað hákarlar verða gamlir? Árið 2016 fundu vísindamenn svarið í augunum. Innst í {augasteininum|glær hluti augans sem safnar ljósinu saman} er kjarni sem verður til áður en hákarlinn fæðist og breytist ekkert eftir það. Þeir mældu efnin í kjarnanum og reiknuðu út aldurinn. Elsti hákarlinn var líklega um 390 ára! Ekkert annað {hryggdýr|dýr með hrygg, til dæmis fiskar, fuglar og menn} verður svona gamalt.','v_ha6',
+    [['Hvar er Alda núna?','ha7']],['Hvar fundu vísindamenn svarið?',['Í auganu','Í halanum','Í tönnunum']],'Vísindamenn skoða augasteina hákarla'),
+  ha7:P('Alda syndir þarna enn þá. Hún er orðin fimm metra löng og henni liggur ekkert á. Kannski er hún einmitt núna að hugsa um kjötbitann sem hún missti af. Ef þú siglir einhvern tímann norður í höf geturðu kallað niður í {djúpið|þar sem sjórinn er mjög djúpur} og boðið góðan dag. Alda svarar örugglega. Það tekur bara smátíma. Svona fjögur eða fimm ár.','v_ha7',
+    null,['Hvað er Alda lengi að svara?',['Fjögur eða fimm ár','Eina mínútu','Hún svarar strax']],'Alda syndir áfram í djúpinu',{end:'Enginn asi'}),
+ }},
+ kafbatur9:{id:'kafbatur9',age:9,group:'c',title:'Kafbáturinn í blóðinu',label:'Líkaminn',thumb:'v_cv_kafbatur9',start:'kb1',
+  fact:['Prófaðu heima','Settu tvo fingur á úlnliðinn og teldu hjartslögin í hálfa mínútu. Hoppaðu svo í eina mínútu og teldu aftur. Hvað breyttist?'],pages:{
+  kb1:P('Vala frænka er {uppfinningamaður|sá sem býr til nýja hluti sem enginn hefur búið til áður}. Í bílskúrnum hennar stendur gulur kafbátur á stærð við rúm. „Hann heitir Dropi,“ sagði hún. „Og þetta er minnkarinn.“ Svo lyfti hún vísifingrinum. Hann var rauður og bólginn. „Ég fékk flís í gær. Mig langar að vita hvað er að gerast þarna inni.“ Sóley og Úlfur litu hvort á annað. Fimm mínútum síðar sátu þau í kafbátnum.','v_kb1',
+    [['Kveikja á minnkaranum','kb2']],['Hvað var að fingrinum á Völu?',['Það var flís í honum','Hann var brotinn','Hann var blár']],'Sóley og Úlfur setjast í kafbátinn'),
+  kb2:P('ZZZIPP! Allt í kringum þau stækkaði. Eða voru það þau sem minnkuðu? Dropi flaut í vatnsglasi og var orðinn minni en rykkorn. Svo dýfði Vala fingrinum ofan í. „Inn um sárið!“ kallaði Úlfur. Kafbáturinn sogaðist inn í rauða á. Allt í kringum þau flutu {rauð blóðkorn|frumur sem flytja súrefni um líkamann}, kringlótt og mjúk eins og litlir púðar.','v_kb2',
+    [['Fljóta með straumnum','kb3']],['Hvernig komust þau inn í líkamann?',['Inn um sárið','Inn um eyrað','Inn um nefið']],'Kafbáturinn fer inn um sárið',
+    XT('Ýttu á kafbátinn.','Hann er gulur og kringlóttur.','Rétt! Þarna eru Sóley og Úlfur.')),
+  kb3:P('Straumurinn varð hraðari og hraðari. BÚMM-BÚMM. BÚMM-BÚMM. „Þetta er hjartað!“ hrópaði Sóley. Risastórar {lokur|eins og hurðir sem opnast bara í aðra áttina} opnuðust fyrir þeim og skelltust svo aftur. Hjartað er vöðvi á stærð við hnefa. Það slær um hundrað þúsund sinnum á dag og tekur sér aldrei frí. Dropi þeyttist í gegn eins og korktappi í á.','v_kb3',
+    [['Inn í lungun','kb4']],['Hvað er hjartað stórt?',['Eins og hnefi','Eins og hús','Eins og baun']],'Dropi þeytist í gegnum hjartað'),
+  kb4:P('Næst komu þau í lungun. Þar voru milljónir af örsmáum blöðrum sem þöndust út og drógust saman. Blóðkornin voru dökk þegar þau komu. Hvert þeirra sótti sér {súrefni|loftefni sem við þurfum til að lifa} og varð skærrautt. „Þetta er eins og bensínstöð,“ sagði Úlfur, „nema hér þarf enginn að borga.“ Stuttu síðar voru þau aftur komin í gegnum hjartað. Þar skiptist leiðin í tvennt.','v_kb4',
+    [['Upp í heilann','kb5a'],['Niður að þörmunum','kb5b']],['Hvað sækja blóðkornin í lungun?',['Súrefni','Vatn','Bensín']],'Blóðkornin sækja súrefni'),
+  kb5a:P('Í heilanum var hálfrökkur. Svo blikkaði ljós. Og annað! Allt í einu leiftraði allt í kringum þau. {Taugafrumurnar|frumur sem senda boð um líkamann} sendu boð sín á milli, hraðar en kappakstursbíll. „Hún er að hugsa,“ hvíslaði Sóley. Úlfur lagði eyrað að glugganum. „Hún er að hugsa um kleinur!“ sagði hann. Heilinn vegur bara rúmt kíló en notar samt fimmtunginn af allri orkunni í líkamanum.','v_kb5a',
+    [['Leita að flísinni','kb6']],['Hvað sagði Úlfur að Vala væri að hugsa um?',['Kleinur','Kafbáta','Fótbolta']],'Þau skoða heilann'),
+  kb5b:P('Blóðið rann meðfram {þörmunum|löng slanga í maganum sem vinnur næringu úr matnum}. Í gegnum þunnan vegg sáu þau inn. Þar mallaði grautur úr öllu sem Vala hafði borðað. „Oj! Er þetta kleina?“ spurði Úlfur. Innan á veggnum voru milljónir af litlum totum, eins og á mjúku teppi. Þær sugu í sig næringuna og settu hana beint út í blóðið. Þarmarnir eru um sjö metra langir og liggja í hlykkjum eins og garðslanga.','v_kb5b',
+    [['Leita að flísinni','kb6']],['Hvað gera litlu toturnar?',['Sjúga í sig næringu','Kitla magann','Búa til loft']],'Þau skoða þarmana'),
+  kb6:P('Að lokum komust þau í fingurinn. Þar var allt í uppnámi! Flísin stóð eins og risastór trjádrumbur út úr veggnum. Í kringum hana iðuðu fjólubláar {bakteríur|agnarsmáar lífverur, sumar þeirra geta gert okkur veik}. Þær skiptu sér í tvennt, svo aftur í tvennt og svo enn aftur. „Þær eru orðnar alltof margar!“ sagði Sóley. Þá kom eitthvað stórt og hvítt svífandi fyrir hornið.','v_kb6',
+    [['Hvað er þetta?','kb7']],['Hvernig fjölga bakteríur sér?',['Þær skipta sér í tvennt','Þær verpa eggjum','Þær kaupa fleiri']],'Þau finna flísina og bakteríurnar',
+    XT('Ýttu á flísina.','Hún er brún og stór eins og drumbur.','Rétt! Þarna er flísin sem þarf að fara.')),
+  kb7:P('„Þetta eru {hvít blóðkorn|frumur sem verja líkamann gegn sýklum}!“ hrópaði Sóley. Þau teygðu sig eins og slím utan um bakteríurnar og gleyptu þær í heilu lagi. „Þess vegna er fingurinn rauður og heitur,“ sagði Úlfur. „Líkaminn sendir auka blóð þangað sem er barist.“ En ein bakterían slapp og stefndi beint á kafbátinn. Hvað áttu þau að gera?','v_kb7',
+    [['Kveikja ljósin og flauta','kb8a'],['Fela sig í storknuðu blóði','kb8b']],['Hvað gera hvítu blóðkornin?',['Gleypa bakteríur','Flytja súrefni','Sofa']],'Hvítu blóðkornin mæta á svæðið',
+    XT('Hver ver líkamann? Ýttu á hann.','Það er stórt, hvítt og mjúkt.','Rétt! Það gleypir bakteríur.')),
+  kb8a:P('Sóley kveikti öll ljósin og Úlfur flautaði eins hátt og hann gat. Hvítt blóðkorn sneri sér við, teygði sig fram og gleypti bakteríuna. Svo starði það á kafbátinn. „Æ, nei,“ sagði Úlfur. „Nú heldur það að við séum {sýkill|baktería eða veira sem gerir okkur veik} líka!“ Sóley setti allt í botn. Blóðkornið elti þau alla leið að sárinu, og það var ótrúlega snöggt.','v_kb8a',
+    [['Út um sárið!','kb9']],['Af hverju elti blóðkornið kafbátinn?',['Það hélt að hann væri sýkill','Það vildi fá far','Það var að leika sér']],'Hvítt blóðkorn eltir kafbátinn'),
+  kb8b:P('Þau földu sig á bak við {blóðflögu|örlítill hluti af blóðinu sem hjálpar til við að loka sárum}. Hún var klístruð og föst við margar aðrar. Saman voru þær að hnýta net yfir sárið. „Svona verður hrúður til!“ sagði Sóley. Bakterían flæktist í netinu og hvítt blóðkorn gleypti hana í einum bita. „Ef netið lokast alveg komumst við ekki út,“ sagði Úlfur. „Fulla ferð áfram!“','v_kb8b',
+    [['Út um sárið!','kb9']],['Hvað gera blóðflögurnar?',['Loka sárinu','Melta matinn','Hugsa']],'Bakterían flækist í netinu'),
+  kb9:P('Vala dró flísina út með {flísatöng|lítil töng til að ná flísum}. Um leið skolaðist Dropi út með einum blóðdropa og lenti í vatnsglasinu. ZZZIPP! Kafbáturinn varð aftur stór og glasið fór í þúsund mola. „Jæja?“ sagði Vala. „Hvað sáuð þið?“ Krakkarnir töluðu báðir í einu í heilan klukkutíma. Vala setti plástur á fingurinn. „Þetta var mjög gagnlegt,“ sagði hún. „Vill einhver kleinu?“','v_kb9',
+    null,['Hvað bauð Vala þeim?',['Kleinu','Kakó','Pítsu']],'Vala nær flísinni út',{end:'Vill einhver kleinu?'}),
+ }},
+ ormur9:{id:'ormur9',age:9,group:'c',title:'Ormurinn í Lagarfljóti',label:'Leyndardómur',thumb:'v_cv_ormur9',start:'or1',
+  fact:['Prófaðu heima','Gerðu eins og Freyja. Skrifaðu spurningu og tilgátu, til dæmis: Hvað koma margir fuglar í garðinn á einni klukkustund? Teldu svo.'],pages:{
+  or1:P('Freyja og Kári voru hjá ömmu sinni við Lagarfljót. Vatnið þar er grábrúnt og svo gruggugt að maður sér ekki sínar eigin hendur ef maður stingur þeim ofan í. „Þarna niðri býr ormurinn,“ sagði amma. „Hann er lengri en fótboltavöllur.“ Kári hló. Freyja hló ekki. Hún sótti minnisbók og blýant. „Segðu okkur allt sem þú veist, amma,“ sagði hún.','v_or1',
+    [['Saga ömmu','or2']],['Hvernig er vatnið í fljótinu?',['Grábrúnt og gruggugt','Tært og blátt','Grænt og heitt']],'Amma segir frá orminum'),
+  or2:P('„Fyrir langa löngu fékk stelpa gullhring,“ sagði amma. „Hún lagði hann í {öskju|lítið box með loki} með litlum ormi ofan á, því að þá átti gullið að vaxa. En það var ormurinn sem óx! Þegar hún opnaði öskjuna var hann að sprengja hana utan af sér. Stelpan varð dauðhrædd og henti öllu saman í fljótið. Þar hélt hann áfram að stækka. Stundum skýtur hann upp kryppu, og það boðar víst ekkert gott.“','v_or2',
+    [['Rannsóknin hefst','or3']],['Hvað óx í öskjunni?',['Ormurinn','Gullhringurinn','Blóm']],'Stelpan hendir orminum í fljótið',
+    XT('Hvað átti að stækka í öskjunni? Ýttu á það.','Það er úr gulli og glansar.','Rétt! En ormurinn stækkaði í staðinn.')),
+  or3:P('„Við rannsökum þetta eins og vísindamenn,“ sagði Freyja. Hún skrifaði í bókina: Spurning: Er ormur í Lagarfljóti? {Tilgáta|svar sem maður giskar á og prófar svo} Kára: Nei. Tilgáta Freyju: Kannski. „Kannski er ekkert svar,“ sagði Kári. „Nei,“ sagði Freyja, „en það er góð byrjun.“ Morguninn eftir settust þau á bakkann með kíki, spotta, krukku og samlokur.','v_or3',
+    [['Bíða á bakkanum','or4']],['Hvað hélt Kári?',['Að það væri enginn ormur','Að ormurinn væri vinur hans','Að ormurinn væri lítill']],'Freyja skrifar tilgátur í bókina'),
+  or4:P('Lengi gerðist ekki neitt. Svo fór vatnið allt í einu að krauma! Stórar loftbólur komu upp í langri röð, eins og einhver væri að synda undir {yfirborðinu|efsti hluti vatnsins}. Kári missti samlokuna út í. „Skrifaðu!“ hvíslaði hann. „Klukkan er tíu mínútur yfir ellefu,“ skrifaði Freyja. Höndin á henni skalf. Hvað var þarna niðri? Það var bara ein leið til að komast að því.','v_or4',
+    [['Róa út að bólunum','or5a'],['Fara upp á hól og mynda','or5b']],['Hvað sáu þau í vatninu?',['Loftbólur í langri röð','Regnboga','Skip']],'Vatnið fer að krauma',
+    XT('Hvað er skrýtið við vatnið? Ýttu á það.','Þær koma upp í langri röð.','Rétt! Eitthvað er þarna niðri.')),
+  or5a:P('Amma reri með þau út á vatnið. Allir voru í björgunarvestum. Freyja hvolfdi krukkunni yfir bólurnar og fyllti hana af lofti. Úff, hvað lyktin var vond! „Þetta er {mýragas|loft sem verður til þegar plöntur rotna undir vatni},“ sagði amma. „Á botninum liggja gömul tré og lauf og rotna. Þá verður til gas. Þegar nóg er komið af því brýst það upp á yfirborðið.“','v_or5a',
+    [['Er málið þá leyst?','or6a']],['Hvaðan kom gasið?',['Frá plöntum sem rotna','Úr bíl','Frá samlokunni']],'Þau safna gasi í krukku'),
+  or6a:P('Kári brosti út að eyrum. „Þá er málið leyst. Enginn ormur, bara botn sem prumpar!“ Freyja skrifaði það orðrétt í bókina. Svo horfði hún lengi ofan í vatnið. „Við vitum hvaðan bólurnar koma,“ sagði hún. „En fljótið er meira en hundrað metra {djúpt|langt niður á botn}. Við vitum ekkert hvað annað er þarna niðri.“ Kári hætti að brosa. Amma reri aðeins hraðar í land.','v_or6a',
+    [['Skrifa niðurstöðu','or7']],['Hvað er fljótið djúpt?',['Meira en hundrað metrar','Einn metri','Tíu sentimetrar']],'Kári heldur að málið sé leyst'),
+  or5b:P('Ofan af hólnum sást langt yfir fljótið. Þarna! Eitthvað dökkt og hlykkjótt virtist synda á móti {straumnum|hreyfing vatnsins niður eftir ánni}. Freyja tók það upp á myndband. „Þetta er hann,“ stamaði Kári. „Þetta er hann!“ Þau horfðu á myndbandið aftur og aftur. Freyja stækkaði myndina eins og hægt var. „Bíddu nú við,“ sagði hún. „Sjáðu þetta. Ormurinn er með greinar!“','v_or5b',
+    [['Skoða „orminn“ betur','or6b']],['Hvað sá Freyja á myndbandinu?',['Að ormurinn var með greinar','Að ormurinn brosti','Að amma var að synda']],'Freyja tekur orminn upp á myndband'),
+  or6b:P('Þau fundu „orminn“ við bakkann neðar við fljótið. Þetta var langur trjádrumbur, flæktur í gamalt net og {þörunga|einfaldar plöntur sem vaxa í vatni}. Netið hafði krækst í stein á botninum. Þess vegna virtist drumburinn synda á móti straumnum. „Þú varðst nú samt hræddur,“ sagði Freyja. „Það var hluti af rannsókninni,“ sagði Kári virðulega.','v_or6b',
+    [['Skrifa niðurstöðu','or7']],['Hvað var „ormurinn“ í raun?',['Trjádrumbur í neti','Stór fiskur','Gömul slanga']],'Þau finna trjádrumb í neti',
+    XT('Ýttu á „orminn“.','Hann er langur og flæktur í net.','Rétt! Þetta var bara drumbur.')),
+  or7:P('Um kvöldið skrifaði Freyja {niðurstöðu|það sem rannsókn sýnir í lokin} í bókina: Það sem við sáum á sér skýringu. Við fundum engan orm. „Þá er enginn ormur,“ sagði Kári. „Það stendur ekki þarna,“ sagði Freyja. „Það stendur bara að við fundum hann ekki.“ Amma kinkaði kolli. „Svona tala vísindamenn,“ sagði hún og slökkti ljósið. „Góða nótt.“','v_or7',
+    [['Ein um nótt','or8']],['Hvað skrifaði Freyja í bókina?',['Að þau hefðu ekki fundið orm','Að ormurinn væri grænn','Að Kári væri svangur']],'Freyja skrifar niðurstöðuna'),
+  or8:P('Fljótið lá spegilslétt í sumarnóttinni. Allir sváfu. Langt úti á vatninu reis eitthvað stórt hægt upp úr djúpinu. Það {deplaði|lokaði og opnaði auga snöggt} einu gulu auga og leit í átt að húsinu þar sem ljósið var nýslökkt. Svo tók það eftir samlokunni hans Kára sem flaut fram hjá. Glomp! Yfirborðið gáraðist aðeins. Og svo varð allt kyrrt á ný.','v_or8',
+    null,['Hvað varð um samlokuna?',['Eitthvað í vatninu át hana','Kári fann hana','Fugl tók hana']],'Eitthvað étur samlokuna',{end:'Glomp!'}),
+ }},
+});
+/* ----- lok lotu v72 ----- */
+
 for(const st of Object.values(STORIES)){
   st.group=st.group||'a';st.age=st.age||7;
   st.endings=Object.keys(st.pages).filter(k=>st.pages[k].end);
@@ -8968,7 +9485,7 @@ function card(st){const found=(PR.endings[st.id]||[]).length,total=st.endings.le
 function renderHome(){
   $('readerName').textContent=`Lesandi: ${PR.name}`;$('switchBtn').hidden=T.active&&!T.done;
   $('groupB').textContent=PR.age===9?'Sannar íþróttasögur':'Sannar sögur um íþróttastjörnur';$('headA').textContent=PR.age===5?'Fyrstu sögurnar':'Ævintýri';$('headC').textContent=PR.age===5?'Stafir og hljóð':'Saga og náttúra';
-  $('starBadge').innerHTML=`${STARSVG}<span>${stjornur(PR.stars)}</span>`;
+  $('starBadge').innerHTML=`${STARSVG}<span>${stjornur(PR.stars).replace(/^(\S+) (.+)$/,'$1<em> $2</em>')}</span>`;
   const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
   let count=0;
   $('week').innerHTML=DAYS.map((d,i)=>{const dt=new Date(mon);dt.setDate(mon.getDate()+i);const k=dkey(dt),done=PR.days.includes(k),today=k===dkey(now);if(done)count++;
@@ -9042,7 +9559,7 @@ function renderPage(){
   const st=STORIES[run.story],id=run.path[run.path.length-1],p=st.pages[id];
   $('rStory').textContent=st.title;$('rPage').textContent=st.book?`Kafli ${p.ch} af ${st.len}`:`Síða ${run.path.length} af ${st.len}`;
   if(REC.mr)recRoll();else $('recFeed').textContent='';
-  fig.innerHTML=svgWrap(drawScene(p.scene,run.story),p.task?'':'Mynd úr sögunni');
+  fig.innerHTML=svgWrap(drawScene(p.scene,run.story),p.task?'':'Mynd úr sögunni')+lifa(p.scene);
   {rlApply();const k=rlook(PR),tot=st.len,n=p.end?tot:Math.max(1,Math.min(tot,st.book?p.ch:run.path.length));$('rProg').innerHTML=rlProgHTML(k,n,tot);
     // Í B fyllir myndin borðann; á síðum með myndaverkefni er hún sýnd heil svo ekkert sem á að finna skerist af
     if(k==='B'){const s=fig.querySelector('svg');if(s)s.setAttribute('preserveAspectRatio',p.task?'xMidYMid meet':'xMidYMid slice')}
@@ -9067,8 +9584,25 @@ function renderPage(){
     $('choices').innerHTML=p.choices.map((c,i)=>`<button class="choice c${i}" type="button" data-next="${c[1]}"><span class="ch-ic">${ARROW}</span><span>${esc(c[0])}</span></button>`).join('');
   }
   const pgEl=$('page');pgEl.classList.remove('turn');void pgEl.offsetWidth;pgEl.classList.add('turn');
-  window.scrollTo(0,0);$('storyText').focus({preventScroll:true});
+  window.scrollTo(0,0);$('storyText').focus({preventScroll:true});nextPics(st,p);
 }
+/* ---------- Lifandi myndir (útgáfa 72) ----------
+   Létt hreyfing ofan á teiknuðum myndum: snjór, bylur, regn, stjörnur, loftbólur eða frjókorn. LIFA (í sögukaflanum) segir hvaða
+   senur fá hana: [tegund, fjöldi, efst %, neðst %]. Hvert korn er eigið lag, svo myndin sjálf er ekki teiknuð upp á nýtt, og lagið hverfur
+   ef stýrikerfið er stillt á minni hreyfingu. */
+function lifa(id){const L=LIFA[id];if(!L)return '';const [k,n,y0=0,y1=100]=L,r=rng(n*31+id.length*7+id.charCodeAt(id.length-1)),R=(a,b)=>f1(a+r()*(b-a));
+  const D={snjor:[9,17],bylur:[1.6,3],regn:[.7,1.2],stjornur:[2.6,5.5],bolur:[6,11],frae:[12,22]}[k];
+  return `<div class="lfx ${k}" aria-hidden="true" style="--lh:${Math.round((fig.clientHeight||400)+30)}px">${Array.from({length:n},()=>{const d=+R(...D);return `<i style="left:${R(-2,100)}%;top:${k==='stjornur'||k==='bolur'?R(y0,y1)+'%':'-14px'};--s:${R(.6,1.5)};--x:${R(-26,34)}px;animation-duration:${d}s;animation-delay:-${f1(r()*d)}s"></i>`}).join('')}</div>`}
+/* Myndin á næstu síðu er sótt fyrir fram svo hún birtist um leið og flett er (útgáfa 72) */
+const PICSEEN=new Set();
+function nextPics(st,p){const go=()=>(p.choices||[]).forEach(c=>{const n=st.pages[c[1]],f=n&&SC[n.scene];if(!f)return;let h='';try{h=drawScene(n.scene,st.id)}catch(e){return}
+  (h.match(/href="(myndir\/[^"]+)"/g)||[]).forEach(m=>{const u=m.slice(6,-1);if(PICSEEN.has(u))return;PICSEEN.add(u);const i=new Image();i.decoding='async';i.src=u})});
+  if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1200});else setTimeout(go,300)}
+/* Myndir bókanna eru sóttar í rólegheitum svo þær séu til án nets, bækur lesandans fyrst (sjá sw.js) */
+if('serviceWorker' in navigator)window.addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.ready.then(r=>{
+  const n=navigator.connection;if(!r.active||(n&&n.saveData))return;
+  const a=PR&&PR.age,ids=Object.values(STORIES).sort((x,y)=>(y.age===a)-(x.age===a)).map(s=>s.id);
+  r.active.postMessage({pics:[...(xmasSeason()?['jol']:[]),...ids]})}).catch(()=>{}),4000));
 $('choices').addEventListener('click',e=>{
   const pb=e.target.closest('[data-pred]');if(pb){const o=run.predOpts[+pb.dataset.pred],right=run.predOpts.find(x=>x.ok);run.pred={page:run.predNext,ok:o.ok,guess:o.t,actual:right.t};run.path.push(run.predNext);renderPage();return}
   const b=e.target.closest('.choice');if(!b)return;commitPage();
@@ -9162,7 +9696,7 @@ function startQuiz(){
     const mk=([text,opts])=>({type:'mc',cat:'skil',text,opts:shuffle(opts.map((t,i)=>({t,ok:i===0})))});
     Q={items:[mk(st.pages[path[n-1]].q),sq,...(st.final||[]).map(mk)],i:0,score:0,res:[],mode:'story'};show('quiz');renderQ();return}
   const mids=path.slice(1,n-1),mid=mids[Math.floor(Math.random()*mids.length)]||path[0];
-  const mc=id=>{const [text,opts]=st.pages[id].q;return {type:'mc',cat:'skil',text:pers(text),opts:shuffle(opts.map((t,i)=>({t:pers(t),ok:i===0})))}};
+  const mc=id=>{const [text,opts]=st.pages[id].q;return {type:'mc',cat:'skil',pg:id,text:pers(text),opts:shuffle(opts.map((t,i)=>({t:pers(t),ok:i===0})))}};
   const nine=st.age===9;
   const idx=nine?[...new Set([0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1])]:[...new Set([0,Math.floor((n-2)/2),n-2])].filter(i=>i>=0);
   const seq={type:'seq',cat:'rod',text:'Í hvaða röð gerðist þetta?',events:idx.map((i,k)=>({t:pers(st.pages[path[i]].ev),pos:k})),order:[]};
@@ -9179,6 +9713,12 @@ function startQuiz(){
   show('quiz');renderQ();
 }
 function dots(){const was=Q.lit||0;Q.lit=Q.score;$('qDots').innerHTML=Q.items.map((_,i)=>`<i class="${i<Q.score?'on':''}${i>=was&&i<Q.score?' pop':''}">${STARSVG}</i>`).join('')}
+/* Mynd efst í spurningunum (útgáfa 72): kápumynd sögunnar og svo myndin af síðunni sem spurt var um þegar barnið hefur svarað */
+function qPic(pid){const st=Q.mode==='words'?null:STORIES[run&&run.story],b=$('qPic'),sc=st&&(pid&&st.pages[pid]?st.pages[pid].scene:st.thumb);b.hidden=!sc;if(!sc){b.innerHTML='';b.dataset.sc='';return}
+  if(b.dataset.sc===st.id+sc)return;b.dataset.sc=st.id+sc;const t=document.createElement('template');t.innerHTML=`<div class="qpi">${svgWrap(drawScene(sc,st.id),'')}</div>`;const n=t.content.firstElementChild,old=[...b.children];
+  n.querySelectorAll('[aria-label]').forEach(x=>x.removeAttribute('aria-label'));b.appendChild(n);
+  if(!pid||!n.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){old.forEach(x=>x.remove());return}
+  n.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'}).onfinish=()=>old.forEach(x=>x.remove())}
 function renderQ(){
   const it=Q.items[Q.i],n=Q.items.length;dots();
   $('qNum').textContent=`Spurning ${Q.i+1} af ${n}`+(it.type==='seq'?' · Ýttu fyrst á það sem gerðist fyrst.':'');
@@ -9186,9 +9726,9 @@ function renderQ(){
   if(it.type==='mc')$('qOpts').innerHTML=it.opts.map((o,i)=>`<button class="qopt" type="button" data-i="${i}">${esc(o.t)}</button>`).join('');
   else $('qOpts').innerHTML=it.events.map((ev,i)=>`<button class="qopt seq" type="button" data-i="${i}"><span class="badge"></span><span>${esc(ev.t)}</span></button>`).join('');
   const qc=$('qOpts').parentElement;qc.classList.remove('qturn');if(Q.i>0){void qc.offsetWidth;qc.classList.add('qturn')}
-  $('qOpts').querySelector('button').focus({preventScroll:true});
+  qPic();$('qText').focus({preventScroll:true});
 }
-function afterAnswer(){dots();const last=Q.i===Q.items.length-1;$('qNext').textContent=last?'Sjá stjörnurnar':'Næsta spurning';$('qNext').hidden=false;$('qNext').focus({preventScroll:true})}
+function afterAnswer(){dots();{const it=Q.items[Q.i];if(it.pg)qPic(it.pg)}const last=Q.i===Q.items.length-1;$('qNext').textContent=last?'Sjá stjörnurnar':'Næsta spurning';$('qNext').hidden=false;$('qNext').focus({preventScroll:true})}
 $('qOpts').addEventListener('click',e=>{
   const b=e.target.closest('.qopt');if(!b||b.disabled)return;
   const it=Q.items[Q.i],btns=[...$('qOpts').children];
@@ -9212,7 +9752,12 @@ $('qOpts').addEventListener('click',e=>{
   afterAnswer();
 });
 $('qNext').addEventListener('click',()=>{if(Q.i<Q.items.length-1){Q.i++;renderQ()}else finishQuiz()});
+/* Eftir spurningarnar: fróðleiksmoli eða tilraun sem tengist sögunni. fact:['Vissir þú?'|'Prófaðu heima','texti'] í sögunni (útgáfa 72) */
+const FACTIC={v:'<path d="M9.5 18.5h5M10.3 21.5h3.4"/><path d="M12 2.8a6.2 6.2 0 0 0-3.6 11.3c.7.5 1.1 1.2 1.1 2v.4h5v-.4c0-.8.4-1.5 1.1-2A6.2 6.2 0 0 0 12 2.8z"/>',p:'<path d="M9.5 3h5M10.5 3v6.2L5 18.6A1.6 1.6 0 0 0 6.4 21h11.2a1.6 1.6 0 0 0 1.4-2.4L13.5 9.2V3"/><path d="M7.6 15h8.8"/>'};
+function factSet(){const el=$('rFact'),st=run&&STORIES[run.story],f=st&&Q&&Q.mode!=='words'&&Q.mode!=='chapter'&&st.fact;el.hidden=!f;if(!f){el.innerHTML='';return}
+  const p=f[0]!=='Vissir þú?';el.classList.toggle('try',p);el.innerHTML=`<i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p?FACTIC.p:FACTIC.v}</svg></i><div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`}
 function finishQuiz(){
+  factSet();
   const n0=Q.items.length;$('rAgain').hidden=Q.mode==='words';$('rPick').textContent=Q.mode==='words'?'Aftur á forsíðuna':'Lesa aðra sögu';lastCert=null;$('rCert').hidden=true;
   if(Q.mode==='words'){const earned=Math.max(1,Math.ceil(Q.score/2));addStars(PR,earned);PR.wordRev=Date.now();save();
     $('bigStars').innerHTML=Array.from({length:earned},()=>STARSVG).join('');
@@ -9812,6 +10357,7 @@ function renderLib(){
   $('catSeg').hidden=vis.length<2;
   for(const [g,c,h] of vis){const on=CAT==='all'||CAT===g;$(c).hidden=!on;$(h).hidden=!on}
   $('jumpBox').hidden=CAT!=='all'||!jumpOpen(PR);
+  $('libB').classList.toggle('allcat',CAT==='all');
   const first=vis.find(([g])=>CAT==='all'||CAT===g);LIBG.forEach(([g,c,h])=>$(h).classList.toggle('first',!!first&&first[2]===h));
   const st=featStory(),fc=$('featCard');fc.hidden=!st||CAT!=='all';
   if(st&&CAT==='all'){const bp=(PR.books||{})[st.id]||0,found=(PR.endings[st.id]||[]).length,total=(st.endings||[]).length,again=!st.book&&st._fm==='again',dd=again?Math.max(AGAIN_DAYS,Math.round((Date.now()-storyLast(PR,st.id).t)/DAY)):0;
@@ -10795,11 +11341,11 @@ document.addEventListener('pointermove',e=>{if(LPB.el&&Math.hypot(e.clientX-LPB.
 document.addEventListener('click',e=>{if(LPB.fired&&e.target.closest('[data-story],[data-feat]')){e.stopPropagation();e.preventDefault()}LPB.fired=false},true);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('#home [data-story]'))e.preventDefault()});
 function markDlg(id){const st=STORIES[id],on=!!(PR.marked||{})[id];let d=$('markDlg');if(!d){d=document.createElement('div');d.id='markDlg';d.className='mdlg';document.body.appendChild(d)}
-  d.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mdT"><h3 id="mdT">${on?'Taka merkinguna af?':'Merkja sem lesna?'}</h3><p>${on?`„${esc(st.title)}“ er merkt sem lesin. Viltu taka merkinguna af?`:`Merkja „${esc(st.title)}“ sem lesna? Hún fer í hilluna þína en telst ekki með í leshraðanum.`}</p><div class="actions"><button type="button" class="btn primary" data-md="${on?'off':'on'}">${on?'Taka merkingu af':'Merkja sem lesna'}</button><button type="button" class="btn ghost" data-md="x">Hætta við</button></div></div>`;
+  d.innerHTML=`<div class="mbox" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="mdT"><h3 id="mdT">${on?'Taka merkinguna af?':'Merkja sem lesna?'}</h3><p>${on?`„${esc(st.title)}“ er merkt sem lesin. Viltu taka merkinguna af?`:`Merkja „${esc(st.title)}“ sem lesna? Hún fer í hilluna þína en telst ekki með í leshraðanum.`}</p><div class="actions"><button type="button" class="btn primary" data-md="${on?'off':'on'}">${on?'Taka merkingu af':'Merkja sem lesna'}</button><button type="button" class="btn ghost" data-md="x">Hætta við</button></div></div>`;
   d.hidden=false;d.onclick=e=>{const b=e.target.closest('[data-md]');if(!b&&e.target!==d)return;const a=b?b.dataset.md:'x';d.hidden=true;
     if(a==='on'){(PR.marked=PR.marked||{})[id]=Date.now();save();renderHome();toast('Merkt sem lesin',`„${st.title}“ er komin í hilluna þína.`)}
     if(a==='off'){delete PR.marked[id];save();renderHome()}};
-  setTimeout(()=>{const b=d.querySelector('[data-md]');if(b)b.focus()},50)}
+  setTimeout(()=>{const b=d.querySelector('.mbox');if(b)b.focus({preventScroll:true})},50)}
 
 /* ---------- Prufuútgáfa án aðgangs: FREE_PER sögur opnar í hverjum flokki ---------- */
 const LOCKG=['p','a','b','c'],FREE_PER=3;let FREEC=null;
@@ -10822,9 +11368,9 @@ function trialBar(){const b=$('trialBar');if(!b)return;const on=trialOn()&&!!PR;
 document.addEventListener('click',e=>{if(e.target.closest('[data-trial]'))lockDlg(null)});
 let LOCKNEXT=null;
 function lockDlg(id){const st=id?STORIES[id]:null,busy=T.active&&!T.done;let d=$('lockDlg');if(!d){d=document.createElement('div');d.id='lockDlg';d.className='mdlg';document.body.appendChild(d)}
-  d.innerHTML=`<div class="mbox lkbox" role="dialog" aria-modal="true" aria-labelledby="lkT"><span class="lkic">${LOCKSVG}</span><h3 id="lkT">${st?'Þessi saga þarf aðgang':'Opnaðu allar sögurnar'}</h3>${st?`<p class="lkst">„${esc(st.title)}“</p>`:''}<p>Án aðgangs eru þrjár sögur opnar í hverjum flokki. Með aðgangi opnast allar sögurnar og lesturinn geymist örugglega á milli tækja.</p><p>${busy?'Biddu mömmu eða pabba að stofna aðgang í Stillingum þegar lestrinum er lokið.':'Biddu mömmu eða pabba að stofna aðgang. Það tekur bara smá stund.'}</p><div class="actions">${busy?'':'<button type="button" class="btn primary" data-lk="go">Stofna aðgang</button>'}<button type="button" class="btn ghost" data-lk="x">${busy?'Allt í lagi':'Ekki núna'}</button></div></div>`;
+  d.innerHTML=`<div class="mbox lkbox" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="lkT"><span class="lkic">${LOCKSVG}</span><h3 id="lkT">${st?'Þessi saga þarf aðgang':'Opnaðu allar sögurnar'}</h3>${st?`<p class="lkst">„${esc(st.title)}“</p>`:''}<p>Án aðgangs eru þrjár sögur opnar í hverjum flokki. Með aðgangi opnast allar sögurnar og lesturinn geymist örugglega á milli tækja.</p><p>${busy?'Biddu mömmu eða pabba að stofna aðgang í Stillingum þegar lestrinum er lokið.':'Biddu mömmu eða pabba að stofna aðgang. Það tekur bara smá stund.'}</p><div class="actions">${busy?'':'<button type="button" class="btn primary" data-lk="go">Stofna aðgang</button>'}<button type="button" class="btn ghost" data-lk="x">${busy?'Allt í lagi':'Ekki núna'}</button></div></div>`;
   d.hidden=false;d.onclick=e=>{const b=e.target.closest('[data-lk]');if(!b&&e.target!==d)return;d.hidden=true;if(b&&b.dataset.lk==='go'){LOCKNEXT='acct';openLock()}};
-  setTimeout(()=>{const b=d.querySelector('[data-lk]');if(b)b.focus()},50)}
+  setTimeout(()=>{const b=d.querySelector('.mbox');if(b)b.focus({preventScroll:true})},50)}
 
 /* ---------- Bakkhnappurinn á Android (útgáfa 69) ----------
    Í uppsettu appi á Android lokar bakkhnappurinn (eða strok frá skjábrún) appinu, því vafrasagan er tóm.
