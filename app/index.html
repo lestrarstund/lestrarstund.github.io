@@ -8205,18 +8205,6 @@ Object.assign(SC,{
   ka_dogs:()=>bgGarden()+kid(200,232,.9,{...KANE,jersey:'gNavy',pants:'#2B2F3A',arms:'wave'})+hit('brady','Brady',dog(90,228,.6),90,206,28)+hit('wilson','Wilson',dog(320,228,.6,{flip:true}),320,206,28),
   ka_nfl:()=>bgStadium()+nflPosts(300,200,1)+hit('nfl','Sporöskjulaga boltinn',nflBall(250,96,1),250,96,26)+kid(130,232,.9,{...KANE,jersey:'gNavy',shorts:'gWhite',arms:'wide'}),
   /* Cole Palmer */
-  pa_home:()=>bgSuburb()+kid(170,232,.78,{...PALM_K,jersey:'gSailor',shorts:'gNavy',arms:'wave'})+ball(222,228,8),
-  pa_academy:()=>bgLocker()+hit('red','Rauð treyja',shirt(80,96,1.1,'url(#gRedKit)'),80,96,30)+hit('city','Ljósblá treyja',shirt(180,96,1.1,'url(#gCity)'),180,96,30)+hit('green','Græn treyja',shirt(280,96,1.1,'url(#gGreen)'),280,96,30)+kid(350,236,.7,{...PALM_K,arms:'wave'}),
-  pa_super:()=>bgStadium({night:true})+goal()+scoreBoard(90,40,'MCI','SEV','1–1','Ofurbikarinn')+kid(220,226,.9,{...PALM,jersey:'gCity',shorts:'gWhite',lift:34,arms:'wide'})+hit('net','Boltinn í netinu',ball(344,140,9),344,140,24)+hit('lost','Bolti á vellinum',ball(60,226,9),60,224,20),
-  pa_chelsea:()=>bgLocker()+hit('s10','Treyja númer 10',shirt(80,96,1.15,'url(#gSailor)',10),80,96,30)+hit('s20','Treyja númer 20',shirt(180,96,1.15,'url(#gSailor)',20),180,96,30)+hit('s7','Treyja númer 7',shirt(280,96,1.15,'url(#gSailor)',7),280,96,30)+kid(355,236,.7,{...PALM,...PA_CHE}),
-  pa_cold:()=>bgStadium()+shiver(200,150)+kid(200,230,.95,{...PALM,...PA_CHE,arms:'cross',eyes:'closed'}),
-  pa_mutd:()=>bgStadium({night:true})+scoreBoard(90,40,'CHE','MUN','4–3',"90+11'")+banner(300,30,'ÞRENNA!',110)+ball(260,226,9)+ball(282,226,9)+ball(271,208,9)+kid(170,230,.92,{...PALM,...PA_CHE,arms:'up'}),
-  pa_bri:()=>bgStadium()+scoreBoard(90,40,'CHE','BHA','4–2','Hálfleikur')+banner(300,30,'4 MÖRK',100)+kid(200,230,.92,{...PALM,...PA_CHE,arms:'wave'}),
-  pa_euro24:()=>bgStadium({night:true})+goal()+scoreBoard(90,40,'ESP','ENG','2–1','Berlín 2024')+kid(210,230,.9,{...PALM,...PA_ENG,arms:'reach'})+hit('net','Boltinn í netinu',ball(350,172,9),350,172,24)+hit('lost','Bolti á vellinum',ball(60,226,9),60,224,20),
-  pa_ecl:()=>bgStadium({night:true})+confetti(33,40)+scoreBoard(90,40,'CHE','BET','4–1','Wrocław 2025')+hit('cup','Bikarinn',cup(310,236,1.1),310,186,36)+kid(190,230,.92,{...PALM,...PA_CHE,arms:'up'}),
-  pa_award:()=>bgStage()+banner(200,34,'BESTUR UNGRA 2024',210)+cup(316,226,.9)+kid(200,228,.9,{...PALM,jersey:'gNavy',shorts:'gNavy',arms:'wave'}),
-  pa_pen:()=>bgStadium()+goal()+`<ellipse cx="250" cy="200" rx="5" ry="2" fill="#fff"/>`+kid(170,230,.9,{...PALM,...PA_CHE})+hit('net','Boltinn í horninu',ball(372,124,9),372,124,24)+hit('lost','Bolti á vellinum',ball(60,226,9),60,224,20),
-  pa_cwc:()=>bgStadium({night:true})+confetti(44,44)+scoreBoard(90,40,'CHE','PSG','3–0','HM félagsliða')+hit('us','Fáni Bandaríkjanna',flagB(320,106,1.1,FLG.us),340,120,30)+cup(260,236,1)+kid(170,230,.92,{...PALM,...PA_CHE,arms:'up',medal:true}),
 });
 
 Object.assign(STORIES,{
@@ -8268,7 +8256,7 @@ Object.assign(STORIES,{
     null,['Hvernig er boltinn í amerískum fótbolta í laginu?',['Sporöskjulaga','Ferkantaður','Eins og stjarna']],'Harry dreymir um amerískan fótbolta',{end:'Næsti draumur',
     task:{type:'tap',prompt:'Ýttu á sporöskjulaga boltann.',answer:'nfl',hint:'Leitaðu að bolta sem er ekki hnöttóttur.',good:'Rétt! Svona bolti er notaður í amerískum fótbolta.'}}),
  }},
- palmer:{id:'palmer',age:7,group:'b',title:'Cole Palmer',label:'Sönn saga',thumb:'pa_cold',start:'pa1',pages:{
+ palmer:{id:'palmer',age:7,group:'b',title:'Cole Palmer',label:'Sönn saga',thumb:'v_cv_palmer',start:'pa1',pages:{
   pa1:P('Þetta er sönn saga um Cole Palmer. Hann fæddist árið 2002 í borginni Manchester á Englandi. Hann ólst upp í hverfi sem heitir Wythenshawe. Cole var alltaf með bolta, bæði úti á götu og í garðinum heima.','pa_home',
     [['Lesa um fótboltaskólann','pa2a'],['Lesa um skallamarkið','pa2b']],['Í hvaða borg fæddist Cole?',['Manchester','London','Madríd']],'Cole fæðist í Manchester'),
   pa2a:P('Þegar Cole var átta ára byrjaði hann að æfa hjá Manchester City. Treyjan er ljósblá. Hann æfði þar í tíu ár, fyrst með litlu strákunum og svo með þeim eldri. Átján ára spilaði hann loksins fyrsta leikinn sinn með aðalliðinu.','pa_academy',
@@ -8523,8 +8511,16 @@ bokG('vini','vi_brazil vi_futsal vi_fla vi_wait vi_mara vi_ucl22 vi_seven vi_ucl
   vi_ucl22:()=>hitR('lost','Bolti á vellinum',362,209,24,24)+hitR('net','Boltinn í netinu',109,180,22,22),
   vi_seven:()=>hitR('s20','Treyja númer 20',66,90,50,52)+hitR('s28','Treyja númer 28',300,88,38,50)+hitR('s7','Treyja númer 7',201,90,50,52),
   vi_brasil:()=>hitR('eg','Fáni Egyptalands',344,68,50,42)+hitR('br','Fáni Brasilíu',82,74,46,52)});
+bokG('palmer','pa_home pa_academy pa_super pa_chelsea pa_cold pa_mutd pa_bri pa_euro24 pa_ecl pa_award pa_pen pa_cwc','#C8CCB9',{
+  pa_academy:()=>hitR('red','Rauð treyja',87,80,44,46)+hitR('green','Græn treyja',324,62,32,34)+hitR('city','Ljósblá treyja',199,80,44,46),
+  pa_super:()=>hitR('lost','Bolti á vellinum',354,221,24,19)+hitR('net','Boltinn í netinu',69,114,24,24),
+  pa_chelsea:()=>hitR('s10','Treyja númer 10',86,80,44,54)+hitR('s7','Treyja númer 7',290,68,34,42)+hitR('s20','Treyja númer 20',195,80,44,54),
+  pa_euro24:()=>hitR('lost','Bolti á vellinum',374,202,24,24)+hitR('net','Boltinn í netinu',68,154,22,24),
+  pa_ecl:()=>hitR('flag','Blár fáni',332,82,50,50)+hitR('cup','Bikarinn',102,32,32,34),
+  pa_pen:()=>hitR('lost','Bolti á vellinum',362,212,22,22)+hitR('net','Boltinn í horninu',114,189,24,24),
+  pa_cwc:()=>hitR('blue','Blár fáni',332,58,48,46)+hitR('us','Fáni Bandaríkjanna',68,60,52,52)});
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={vi_ucl24:['konfetti',16],sa_2025:['konfetti',14],sa_cl19:['konfetti',18],c_united:['regn',18],m_piggy:['konfetti',16],m_wc22:['gull',20],h_treble:['konfetti',16],h_leeds:['regn',20],b9_ligue:['konfetti',18],b9_cl:['regn',24],b9_wc22:['konfetti',14],b9_wc18:['regn',26],y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
+const LIFA={pa_cold:['snjor',16],pa_mutd:['regn',18],pa_cwc:['konfetti',14],pa_ecl:['konfetti',16],vi_ucl24:['konfetti',16],sa_2025:['konfetti',14],sa_cl19:['konfetti',18],c_united:['regn',18],m_piggy:['konfetti',16],m_wc22:['gull',20],h_treble:['konfetti',16],h_leeds:['regn',20],b9_ligue:['konfetti',18],b9_cl:['regn',24],b9_wc22:['konfetti',14],b9_wc18:['regn',26],y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{

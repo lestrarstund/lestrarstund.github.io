@@ -37,6 +37,7 @@ const BOOKS={
   ronaldo:'kapa c_madeira c_bee c_birds c_lisbon c_train c_united c_siuu c_real c_portugal c_ballon c_euro c_nassr',
   salah:'kapa sa_village sa_bus sa_tv sa_europe sa_left sa_lfc sa_cl19 sa_2020 sa_egypt sa_2025 sa_nagrig sa_kneel',
   vini:'kapa vi_brazil vi_futsal vi_fla vi_wait vi_mara vi_ucl22 vi_seven vi_ucl24 vi_dance vi_best vi_school vi_brasil',
+  palmer:'kapa pa_home pa_academy pa_super pa_chelsea pa_cold pa_mutd pa_bri pa_euro24 pa_ecl pa_award pa_pen pa_cwc',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
