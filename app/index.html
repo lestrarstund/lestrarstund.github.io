@@ -9668,7 +9668,7 @@ function renderPage(){
   const st=STORIES[run.story],id=run.path[run.path.length-1],p=st.pages[id];
   $('rStory').textContent=st.title;$('rPage').textContent=st.book?`Kafli ${p.ch} af ${st.len}`:`Síða ${run.path.length} af ${st.len}`;
   if(REC.mr)recRoll();else $('recFeed').textContent='';
-  fig.innerHTML=svgWrap(drawScene(p.scene,run.story),p.task?'':'Mynd úr sögunni')+lifa(p.scene);
+  fig.innerHTML=svgWrap(drawScene(p.scene,run.story),p.task?'':p.ev?'Mynd: '+esc(pers(p.ev)):'Mynd úr sögunni')+lifa(p.scene);
   {const m=/href="(myndir\/[^"]+)"/.exec(fig.innerHTML);fig.classList.toggle('vatns',!!m);$('read').classList.toggle('vatns',!!m);if(m){fig.style.setProperty('--img',`url("${m[1]}")`);fig.insertAdjacentHTML('beforeend',`<button type="button" class="pbtn" data-big="${m[1]}" aria-label="Skoða myndina í fullri stærð">${BIGIC}</button>`)}}
   {rlApply();const k=rlook(PR),tot=st.len,n=p.end?tot:Math.max(1,Math.min(tot,st.book?p.ch:run.path.length));$('rProg').innerHTML=rlProgHTML(k,n,tot);
     // Í B fyllir myndin borðann; á síðum með myndaverkefni er hún sýnd heil svo ekkert sem á að finna skerist af
