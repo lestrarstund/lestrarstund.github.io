@@ -39,6 +39,7 @@ const BOOKS={
   vini:'kapa vi_brazil vi_futsal vi_fla vi_wait vi_mara vi_ucl22 vi_seven vi_ucl24 vi_dance vi_best vi_school vi_brasil',
   palmer:'kapa pa_home pa_academy pa_super pa_chelsea pa_cold pa_mutd pa_bri pa_euro24 pa_ecl pa_award pa_pen pa_cwc',
   bellingham:'kapa be_home be_bros be_debut be_22 be_bvb be_pokal be_qatar be_rma be_five be_double be_over be_shoulder be_wc26 be_mid be_never be_awards be_mentors be_hey',
+  kane:'kapa ka_home ka_no ka_hero ka_spurs ka_loans ka_debut ka_boots ka_wc18 ka_ucl19 ka_spursrec ka_engrec ka_bayern ka_euros ka_title ka_pass ka_never ka_dogs ka_nfl',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
