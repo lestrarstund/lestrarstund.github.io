@@ -35,6 +35,8 @@ Helstu kaflar, í þessari röð:
 
 Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara í nýjan kafla með kaflamerki í sama stíl.
 
+**Aðgengi:** allur texti á að standast WCAG AA um birtuskil, bæði í ljósu og dökku þema. `--accent` er fyrir texta, línur og tákn en `--accent-fill` fyrir fleti með hvítum texta. Bækur fá heiti fyrir skjálesara úr `cardLbl(st)` og myndir á lestrarsíðum lýsingu úr `ev` síðunnar.
+
 ### Nýjar sögur
 
 - **Sannar íþróttasögur** (`group:'b'`) verða að vera byggðar á staðreyndum sem hægt er að treysta. Ekki skrifa um atburði sem þú ert ekki viss um.
