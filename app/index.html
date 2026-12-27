@@ -1543,12 +1543,13 @@ body.rl-C .endbox,body.rl-C .task,body.rl-C .wordtip{color:#1C1C1E}
 .nwbox .nwhd p{margin:0 0 6px}
 .nwbox:focus,.mbox:focus,.qtext:focus{outline:none}
 .nwrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,128px));justify-content:center;gap:14px;padding:14px 24px 8px;overflow:auto}
+.nwrow.margar{grid-template-columns:repeat(4,minmax(0,124px));gap:14px 12px}   /* sjö bækur eða fleiri: fjórar í röð svo allt sjáist */
 .nwbk{border:0;background:none;padding:0;cursor:pointer;border-radius:12px;transition:transform .15s}
 .nwbk:hover{transform:translateY(-3px) rotate(-1deg)}
 .nwbk:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .nwbk .bcov{box-shadow:0 1px 1px rgba(0,0,0,.12),0 10px 18px -8px rgba(20,30,60,.45)}
 .nwbox .actions{padding:12px 24px 22px;margin:0;justify-content:flex-end;border-top:1px solid var(--line)}
-@media (max-width:480px){.nwrow{grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 18px 6px}.nwhd{padding:20px 18px 4px}.nwbox .actions{padding:12px 18px 18px}.nwbox .actions .btn{flex:1}}
+@media (max-width:480px){.nwrow,.nwrow.margar{grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 18px 6px}.nwhd{padding:20px 18px 4px}.nwbox .actions{padding:12px 18px 18px}.nwbox .actions .btn{flex:1}}
 
 /* Val á útliti í foreldrastillingum: smámyndir */
 .rltiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin:10px 0 4px}
@@ -11583,7 +11584,7 @@ function newsDlg(p,L){let d=$('newsDlg');if(!d){d=document.createElement('div');
   d.innerHTML=`<div class="mbox nwbox" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="nwT" aria-describedby="nwD">
     <div class="nwhd"><span class="nwtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Nýtt í bókasafninu</span>
     <h3 id="nwT">${eigin?LIBNEWS.h:cnt+' þín'}</h3><p id="nwD">${eigin?LIBNEWS.txt(nm):LIBNEWS.all&&n>1&&L.every(x=>LIBNEWS.ids.includes(x.id))?LIBNEWS.all(nm):`${nm?nm+', v':'V'}ið vorum að bæta nýjum sögum í bókasafnið. Ýttu á bók til að byrja að lesa.`}</p></div>
-    <div class="nwrow">${L.map(st=>`<button type="button" class="nwbk" data-nw="${st.id}" aria-label="Lesa ${esc(st.title)}"><span class="bcov" style="--c:${bkCol(st.id)}"><span class="bimg">${svgWrap(drawScene(st.thumb,st.id),'')}</span><span class="btb"><b>${esc(st.title)}</b></span></span></button>`).join('')}</div>
+    <div class="nwrow${n>6?' margar':''}">${L.map(st=>`<button type="button" class="nwbk" data-nw="${st.id}" aria-label="Lesa ${esc(st.title)}"><span class="bcov" style="--c:${bkCol(st.id)}"><span class="bimg">${svgWrap(drawScene(st.thumb,st.id),'')}</span><span class="btb"><b>${esc(st.title)}</b></span></span></button>`).join('')}</div>
     <div class="actions"><button type="button" class="btn primary" data-nw="lib">Skoða bókasafnið</button><button type="button" class="btn ghost" data-nw="x">Seinna</button></div></div>`;
   const close=()=>{d.hidden=true;p.news=LIBNEWS.id;save();document.removeEventListener('keydown',onKey)};
   const onKey=e=>{if(e.key==='Escape')close()};
