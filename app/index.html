@@ -7097,12 +7097,12 @@ const ico=(k,x,y,s=1)=>g(x,y,s,BI[k]);
 window.B5IC={BI,BW,ico,g,O,E};
 const bgSoft=(c1='#CFEAFB',c2='#F6FBFF',gr='#BDE7A8')=>`<rect width="400" height="240" fill="${c2}"/><rect width="400" height="150" fill="${c1}"/><path d="M0 160 Q200 140 400 162 V240 H0Z" fill="${gr}"/>`;
 /* Stafasíða: stór stafur vinstra megin og þrjú myndaspjöld hægra megin */
-const LCOL=['#FF6B6B','#4C7FE0','#2EAD6B','#F2A900','#B06FE0','#FF8A2B'];
-function letterScene(L,i,opts){const c=LCOL[i%LCOL.length];
-  return `<rect width="400" height="240" fill="#FFF8EC"/>${Array.from({length:14},(_,k)=>`<circle cx="${(k*67)%400}" cy="${(k*41)%240}" r="${3+(k%3)}" fill="${LCOL[k%6]}" opacity=".18"/>`).join('')}
-  <rect x="16" y="28" width="132" height="184" rx="26" fill="${c}"/><rect x="16" y="28" width="132" height="184" rx="26" fill="none" stroke="#3A2A20" stroke-width="3"/>
-  <text x="82" y="150" text-anchor="middle" font-family="Andika,Verdana,sans-serif" font-size="96" font-weight="700" fill="#FFFFFF">${L}</text><text x="82" y="196" text-anchor="middle" font-family="Andika,Verdana,sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" opacity=".9">${L.toLowerCase()}</text>`+
-  opts.map((k,j)=>{const x=168+j*76,y=120;return hit('k_'+k,BW[k],`<rect x="${x}" y="${y-48}" width="66" height="96" rx="16" fill="#FFFFFF" stroke="#3A2A20" stroke-width="2.4"/>${ico(k,x+33,y-6,.95)}<text x="${x+33}" y="${y+40}" text-anchor="middle" font-family="Andika,Verdana,sans-serif" font-size="${BW[k].length>8?10.5:13}" font-weight="700" fill="#3A2A20">${BW[k]}</text>`,x+33,y,36)}).join('')}
+const LCOL=['#C23B45','#2F62BE','#1F7A49','#A85F00','#7C45B4','#B84F14'];
+function letterScene(L,i,opts){const c=LCOL[i%LCOL.length],T='text-anchor="middle" font-family="Andika,Verdana,sans-serif" font-weight="700"';
+  const spj=(x,y,w,h,r)=>`<rect x="${x+1}" y="${y+2.5}" width="${w}" height="${h}" rx="${r}" fill="#5B4A3A" opacity=".18"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#FFFFFF" stroke="#6B5747" stroke-width="1.2"/>`;
+  return mynd(`stafir1/bak${i<16?1:2}.webp`,0,'#F3ECDD')+spj(16,30,132,176,20)+`<rect x="22" y="36" width="120" height="164" rx="15" fill="none" stroke="${c}" stroke-width="2.4" stroke-opacity=".55"/>
+  <text x="82" y="140" ${T} font-size="92" fill="${c}">${L}</text><text x="82" y="186" ${T} font-size="42" fill="${c}">${L.toLowerCase()}</text>`+
+  opts.map((k,j)=>{const x=164+j*77,y=118;return hit('k_'+k,BW[k],spj(x,y-50,70,100,14)+`<image href="myndir/stafir1/k_${k}.webp" x="${x+6}" y="${y-44}" width="58" height="58"/><text x="${x+35}" y="${y+38}" ${T} font-size="${BW[k].length>8?11:14}" fill="#3A2A20">${BW[k]}</text>`,x+35,y,36)}).join('')}
 /* Stafirnir, orðið og hvernig hljóðið er kynnt */
 const LET=[
  ['A','api','„a“ eins og í byrjun orðsins {api|dýr sem klifrar í trjám og borðar banana}'],
