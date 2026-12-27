@@ -39,7 +39,12 @@ Síðan er birt með GitHub Pages úr `main`. Ný útgáfa fer sjálfkrafa í lo
 
 Þegar heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
 
-Tölurnar á heimasíðunni (t.d. „89 sögur“) eru skrifaðar inn í `index.html`. Uppfærðu þær þegar sögum fjölgar.
+Tölurnar á heimasíðunni (t.d. „113 sögur“) eru skrifaðar inn í `index.html`. Uppfærðu þær þegar sögum fjölgar.
+
+## Myndir og kort
+
+- Vatnslitamyndirnar í `app/myndir/` eru gerðar með gervigreind og skoðaðar á móti textanum á hverri síðu. Bækurnar frá útgáfu 72 og myndir velkomnaskjásins eru gerðar með opnu myndgerðarlíkani með Apache 2.0-leyfi.
+- Strandlínur ferðakortanna (`ISLCOAST` og `WLAND` í `app/index.html`) eru úr [Natural Earth](https://www.naturalearthdata.com/), sem er í almannaeigu.
 
 ## Aðgangar foreldra (Firebase)
 

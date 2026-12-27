@@ -52,7 +52,7 @@ Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara �
    - `const V='lestrarstund-vN'` efst í `sw.js`.
    - `const APPV=` í `app/index.html`, sem fylgir villutilkynningum.
 2. Ef heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
-3. Ef sögum fjölgar þarf að uppfæra tölurnar á heimasíðunni (t.d. „89 sögur“) sem eru skrifaðar beint inn í `index.html`.
+3. Ef sögum fjölgar þarf að uppfæra tölurnar á heimasíðunni (t.d. „113 sögur“) sem eru skrifaðar beint inn í `index.html`.
 4. Ef ný skrá á að virka án nets þarf að bæta henni í `CORE` í `sw.js`. Nýjar myndir í `app/myndir/` fara í `BOOKS` í `sw.js`, ein lína fyrir hverja möppu. Þær eru sóttar í rólegheitum eftir að appið er opnað og geymdar í sérstöku safni sem helst á milli útgáfa, svo ef mynd er breytt þarf hún nýtt skráarnafn.
 5. Nýjar sögur eru kynntar með `LIBNEWS` í `app/index.html`. Þær birtast í glugga þegar appið er opnað, á hillunni „Nýjar sögur“ og með merkinu „Nýtt“. Færðu eldri lotuna fremst í `LIBNEWS_PREV`.
 6. Settu útgáfunúmerið í commit-skilaboðin, t.d. „… (útgáfa 63)“.
