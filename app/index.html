@@ -5822,18 +5822,6 @@ const lander=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d
 /* ================= Nýjar sannar fótboltasögur (v23) ================= */
 Object.assign(SC,{
   /* Mohamed Salah */
-  sa_village:()=>sandTown()+kid(110,232,.7,{...SALAH_K,jersey:'gRedKit'})+kid(270,232,.68,{...SALAH_K,skin:'d',hair:'short',jersey:'gSailor'})+kid(200,232,.5,{...SALAH_K,arms:'up'})+ball(236,228,8),
-  sa_bus:()=>`${sky()}${sun(60,40)}${cloud(250,34,.7)}<rect y="150" width="400" height="90" fill="#9AA3B4"/><path d="M0 200 H400" stroke="#fff" stroke-width="4" stroke-dasharray="20 16"/><rect x="346" y="120" width="5" height="70" fill="#5C6680"/><rect x="330" y="104" width="38" height="22" rx="4" fill="#3E6FD1"/><text x="349" y="120" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="12" fill="#fff">BUS</text>`+hit('bike','Hjól',bike(50,214,.7),50,200,26)+hit('bus','Strætóinn',busS(200,196,1),200,166,62)+kid(316,236,.62,{...SALAH_K,jersey:'gWhite',arms:'wave'}),
-  sa_tv:()=>bgRoom()+tvSet(200,74,`<rect x="-75" y="-48" width="150" height="96" fill="#4E9A4A"/><path d="M-75 0 H75 M0 -48 V48" stroke="#fff" stroke-width="2" opacity=".6"/><circle r="14" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>${ball(30,10,6)}`)+kid(100,232,.72,{...SALAH_K,arms:'up',mouth:'o'})+kid(310,232,.72,{...SALAH_K,skin:'d',hair:'short',jersey:'gGreen',arms:'wave'}),
-  sa_europe:()=>`${sky()}${cloud(70,36,.7)}${cloud(300,26,.6)}<rect y="186" width="400" height="54" fill="#C9D2E2"/>`+plane(250,60,1.2)+flagB(40,110,.9,FLG.ch)+flagB(90,104,.9,FLG.en)+flagB(140,110,.9,FLG.it)+kid(240,232,.88,{...SALAH,jersey:'gNavy',pants:'#2B2F3A'})+suitcase(310,214),
-  sa_left:()=>bgStadium()+goal()+kid(150,230,.92,{...SALAH,jersey:'gRedKit',shorts:'gRedKit',arms:'wide'})+`<path d="M196 214 Q280 90 344 130" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" fill="none"/>`+hit('net','Boltinn í netinu',ball(346,132,9),346,132,24)+hit('lost','Bolti á vellinum',ball(60,226,9),60,224,20),
-  sa_lfc:()=>bgStadium()+banner(300,30,'32 MÖRK',130)+kid(190,230,.95,{...SALAH,jersey:'gRedKit',shorts:'gRedKit',arms:'up'}),
-  sa_cl19:()=>bgStadium({night:true})+confetti(21,40)+hit('cup','Bikarinn',cup(300,236,1.2),300,186,36)+kid(170,230,.95,{...SALAH,jersey:'gRedKit',shorts:'gRedKit',arms:'up'})+hit('ball','Bolti',ball(56,226,9),56,224,20),
-  sa_2020:()=>bgStadium()+confetti(7,34)+banner(200,30,'MEISTARAR',130)+kid(110,232,.82,{skin:'l',hair:'short',hairGrad:'gHairY',jersey:'gRedKit',shorts:'gRedKit',arms:'up'})+kid(290,232,.82,{skin:'d',hair:'bald',jersey:'gRedKit',shorts:'gRedKit',arms:'up'})+kid(200,232,.92,{...SALAH,jersey:'gRedKit',shorts:'gRedKit',arms:'up'}),
-  sa_egypt:()=>bgStadium()+hit('eg','Fáni Egyptalands',flagB(40,116,1.1,FLG.eg),60,130,30)+hit('br','Fáni Brasilíu',flagB(320,116,1.1,FLG.br),340,130,30)+kid(200,230,.95,{...SALAH,jersey:'gRedKit',shorts:'gWhite',socks:'#2B2F3A',armband:'#FFD84A',arms:'wave'}),
-  sa_2025:()=>bgStage()+goldBoot(90,204,1)+cup(316,226,1)+kid(200,228,.9,{...SALAH,jersey:'gNavy',shorts:'gNavy',arms:'wave'})+banner(200,34,'2025',90),
-  sa_nagrig:()=>sandTown()+schoolHouse(120,196,.7)+ambulance(300,214,.9)+kid(210,236,.5,{...SALAH_K,arms:'wave'}),
-  sa_kneel:()=>bgStadium()+kid(200,230,.95,{...SALAH,jersey:'gRedKit',shorts:'gRedKit',sit:true,arms:'wide'})+banner(300,30,'MO SALAH',120),
   /* Vinícius Júnior */
   vi_brazil:()=>bgTropic()+kid(190,232,.8,{...VINI_K,jersey:'gJersey',shorts:'gSailor'})+ball(240,228,8),
   vi_futsal:()=>bgGym()+hit('fball','Litli futsal-boltinn',futsalBall(120,206,9),120,206,22)+hit('ball','Venjulegur fótbolti',ball(310,204,13),310,204,24)+kid(215,236,.78,{...VINI_K,jersey:'gWhite',arms:'wave'}),
@@ -5869,7 +5857,7 @@ Object.assign(SC,{
 });
 
 Object.assign(STORIES,{
- salah:{id:'salah',age:7,group:'b',title:'Mohamed Salah',label:'Sönn saga',thumb:'sa_cl19',start:'sa1',pages:{
+ salah:{id:'salah',age:7,group:'b',title:'Mohamed Salah',label:'Sönn saga',thumb:'v_cv_salah',start:'sa1',pages:{
   sa1:P('Þetta er sönn saga um Mohamed Salah. Hann fæddist árið 1992 í litlu þorpi í Egyptalandi sem heitir Nagrig. Þar spilaði hann fótbolta á götunni með bróður sínum og vinum. Allir kalla hann Mo.','sa_village',
     [['Lesa um langa ferðalagið','sa2a'],['Lesa um hetjurnar hans','sa2b']],['Í hvaða landi fæddist Mo?',['Egyptalandi','Spáni','Íslandi']],'Mo fæðist í Nagrig í Egyptalandi'),
   sa2a:P('Þegar Mo var 14 ára byrjaði hann að æfa með liði í Kaíró, stórri borg. Ferðin þangað tók fjóra tíma, og svo fjóra tíma heim aftur! Stundum þurfti hann að skipta fimm sinnum um strætó. En hann gafst aldrei upp.','sa_bus',
@@ -8536,8 +8524,13 @@ bokG('ronaldo','c_madeira c_bee c_birds c_lisbon c_train c_united c_siuu c_real 
   c_bee:()=>hitR('butterfly','Fiðrildi',74,121,54,50)+hitR('ladybug','Maríuhæna',338,176,48,46)+hitR('bee','Býfluga',196,159,42,37),
   c_birds:()=>hitR('sparrow','Spörfugl',61,160,42,34)+hitR('duck','Önd',330,140,60,56)+hitR('swallow','Svala',193,140,62,54),
   c_lisbon:()=>hitR('red','Rauð treyja',120,61,38,45)+hitR('blue','Blá treyja',293,60,40,46)+hitR('sport','Treyja með grænum og hvítum röndum',200,65,40,42)});
+bokG('salah','sa_village sa_bus sa_tv sa_europe sa_left sa_lfc sa_cl19 sa_2020 sa_egypt sa_2025 sa_nagrig sa_kneel','#C19686',{
+  sa_bus:()=>hitR('bike','Hjól',52,180,52,42)+hitR('bus','Strætóinn',320,115,78,96),
+  sa_left:()=>hitR('lost','Bolti á vellinum',354,205,26,26)+hitR('net','Boltinn í netinu',57,57,27,26),
+  sa_cl19:()=>hitR('ball','Bolti',71,222,26,22)+hitR('cup','Bikarinn',302,36,36,30),
+  sa_egypt:()=>hitR('br','Fáni Brasilíu',347,62,53,56)+hitR('eg','Fáni Egyptalands',67,60,60,56)});
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={c_united:['regn',18],m_piggy:['konfetti',16],m_wc22:['gull',20],h_treble:['konfetti',16],h_leeds:['regn',20],b9_ligue:['konfetti',18],b9_cl:['regn',24],b9_wc22:['konfetti',14],b9_wc18:['regn',26],y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
+const LIFA={sa_2025:['konfetti',14],sa_cl19:['konfetti',18],c_united:['regn',18],m_piggy:['konfetti',16],m_wc22:['gull',20],h_treble:['konfetti',16],h_leeds:['regn',20],b9_ligue:['konfetti',18],b9_cl:['regn',24],b9_wc22:['konfetti',14],b9_wc18:['regn',26],y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{

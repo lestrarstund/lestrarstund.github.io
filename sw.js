@@ -35,6 +35,7 @@ const BOOKS={
   haaland:'kapa h_leeds h_jump h_bryne h_molde h_sports h_salzburg h_yellow h_city h_norway h_treble h_wc h_zen',
   messi:'kapa m_rosario m_celia m_newells m_small m_napkin m_masia m_piggy m_barca m_arg m_ballon m_wc22 m_miami',
   ronaldo:'kapa c_madeira c_bee c_birds c_lisbon c_train c_united c_siuu c_real c_portugal c_ballon c_euro c_nassr',
+  salah:'kapa sa_village sa_bus sa_tv sa_europe sa_left sa_lfc sa_cl19 sa_2020 sa_egypt sa_2025 sa_nagrig sa_kneel',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
