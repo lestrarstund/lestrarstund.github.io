@@ -1831,6 +1831,7 @@ body.rl-A #read .illus.vatns .pbtn{bottom:17%;right:18px}
 .lfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
 .lfx i{position:absolute;display:block;border-radius:50%;width:calc(5px*var(--s));height:calc(5px*var(--s));background:#fff;animation:0s linear infinite}
 .lfx.snjor i{animation-name:lfSnow;opacity:.85;box-shadow:0 0 3px rgba(255,255,255,.7)}
+.lfx.mir{transform:scaleX(-1)}
 .lfx.bylur i{animation-name:lfGale;width:calc(14px*var(--s));height:calc(2.4px*var(--s));opacity:.6;border-radius:3px}
 .lfx.regn i{animation-name:lfRain;width:1.6px;height:calc(15px*var(--s));border-radius:2px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.75))}
 .lfx.stjornur i{animation-name:lfStar;animation-timing-function:ease-in-out;width:calc(3.4px*var(--s));height:calc(3.4px*var(--s));background:#FFFBE2;box-shadow:0 0 6px 1px rgba(255,246,200,.9)}
@@ -8562,8 +8563,9 @@ bokSC('mary9','ma1 ma2 ma3 ma4 ma5 ma6 ma7','#D1CDC6',{
   ma2:()=>hitR('karfa','Karfan',266,171,18,20)+hitR('klettur','Klettarnir',78,72,62,56)+hitR('alda','Aldan',352,146,34,24)+hitR('goal','Hamarinn',311,190,18,18),
   ma3:()=>hitR('joseph','Joseph',302,84,34,50)+hitR('mary','Mary',256,168,34,60)+hitR('goal','Hausinn á sæskrímslinu',146,97,94,46,8),
   ma5:()=>hitR('karfa','Karfan',343,196,30,30)+hitR('mary','Mary',262,118,48,78)+hitR('steinn','Steinninn',162,170,48,48)+hitR('goal','Hundurinn Tray',92,176,46,38)});
-bokSC('togo9','to1 to2 to3 to4 to5 to6 to7','#E3E8DC',{
-  to2:()=>hitR('madur','Seppala',273,72,36,44)+hitR('hundur','Annar hundur',82,146,20,38)+hitR('hundur2','Annar hundur',303,144,24,40)+hitR('goal','Tógó fremstur',154,164,46,56)});
+bokSC('togo9','to1 to2 to3 to4 to5 to6 to7','#CECDCB',{
+  to2:()=>hitR('madur','Seppala',273,72,36,44)+hitR('hundur','Annar hundur',82,146,20,38)+hitR('hundur2','Annar hundur',303,144,24,40)+hitR('goal','Tógó fremstur',154,164,46,56),
+  to4:()=>hitR('togo','Tógó',140,162,46,46)+hitR('madur','Seppala',297,84,28,44)+hitR('sledi','Sleðinn',282,132,36,17)+hitR('goal','Sprungan í ísnum',312,174,92,25,-41)});
 bokSC('mars9','mr1 mr2 mr3 mr4 mr5 mr6 mr7','#DBBCAE',{
   mr2:()=>hitR('myndavel','Myndavélin',178,52,24,22)+hitR('hjol','Hjólin',208,181,24,24)+hitR('steinn','Steinn',32,208,22,18)+hitR('goal','Sólarsellurnar',201,122,146,17),
   mr3:()=>hitR('myndavel','Myndavélin',165,28,24,18)+hitR('hjol','Hjólin',142,178,34,22)+hitR('sella','Sólarsellurnar',110,120,66,17)+hitR('goal','Gráu kúlurnar',60,196,54,30)+hitR('goal','Gráu kúlurnar',176,222,84,17)+hitR('goal','Gráu kúlurnar',314,196,72,40)});
@@ -8580,7 +8582,7 @@ bokSC('ormur9','or1 or2 or3 or4 or5a or6a or5b or6b or7 or8','#C9C6BB',{
   or4:()=>hitR('freyja','Freyja',108,132,30,66)+hitR('kari','Kári',318,136,36,72)+hitR('samloka','Samlokan',203,206,20,17)+hitR('goal','Loftbólurnar',214,152,70,24,-27),
   or6b:()=>hitR('freyja','Freyja',134,88,30,42)+hitR('kari','Kári',312,98,32,60)+hitR('goal','Trjádrumburinn',214,180,168,26,14.5)});
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_mm2:['snjor',18],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
+const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
@@ -9758,11 +9760,11 @@ function renderPage(){
 /* ---------- Lifandi myndir (útgáfa 72) ----------
    Létt hreyfing ofan á teiknuðum myndum: snjór, bylur, regn, stjörnur, loftbólur eða frjókorn. LIFA (í sögukaflanum) segir hvaða
    senur fá hana: [tegund, fjöldi, efst %, neðst %, vinstri %, hægri %]. Ef vinstri talan er hærri en sú hægri lenda kornin báðum megin
-   við bilið á milli þeirra (t.d. stjörnur hvor sínum megin við tunglið). Hvert korn er eigið lag, svo myndin sjálf er ekki teiknuð upp á nýtt, og lagið hverfur
+   við bilið á milli þeirra (t.d. stjörnur hvor sínum megin við tunglið). Sjöunda gildið (1) speglar hreyfinguna, t.d. byl sem blæs til hægri. Hvert korn er eigið lag, svo myndin sjálf er ekki teiknuð upp á nýtt, og lagið hverfur
    ef stýrikerfið er stillt á minni hreyfingu. */
-function lifa(id){const L=LIFA[id];if(!L)return '';const [k,n,y0=0,y1=100,x0=-2,x1=100]=L,r=rng(n*31+id.length*7+id.charCodeAt(id.length-1)),R=(a,b)=>f1(a+r()*(b-a)),X=()=>x1<x0?f1((x0+r()*(x1+100-x0))%100):R(x0,x1);
+function lifa(id){const L=LIFA[id];if(!L)return '';const [k,n,y0=0,y1=100,x0=-2,x1=100,mir]=L,r=rng(n*31+id.length*7+id.charCodeAt(id.length-1)),R=(a,b)=>f1(a+r()*(b-a)),X=()=>x1<x0?f1((x0+r()*(x1+100-x0))%100):R(x0,x1);
   const D={snjor:[9,17],bylur:[1.6,3],regn:[.7,1.2],stjornur:[2.6,5.5],bolur:[6,11],frae:[12,22]}[k];
-  return `<div class="lfx ${k}" aria-hidden="true" style="--lh:${Math.round((fig.clientHeight||400)+30)}px">${Array.from({length:n},()=>{const d=+R(...D);return `<i style="left:${X()}%;top:${k==='stjornur'||k==='bolur'?R(y0,y1)+'%':'-14px'};--s:${R(.6,1.5)};--x:${R(-26,34)}px;animation-duration:${d}s;animation-delay:-${f1(r()*d)}s"></i>`}).join('')}</div>`}
+  return `<div class="lfx ${k}${mir?' mir':''}" aria-hidden="true" style="--lh:${Math.round((fig.clientHeight||400)+30)}px">${Array.from({length:n},()=>{const d=+R(...D);return `<i style="left:${X()}%;top:${k==='stjornur'||k==='bolur'?R(y0,y1)+'%':'-14px'};--s:${R(.6,1.5)};--x:${R(-26,34)}px;animation-duration:${d}s;animation-delay:-${f1(r()*d)}s"></i>`}).join('')}</div>`}
 /* ---------- Skoða myndina í fullri stærð ---------- */
 /* Hnappur á vatnslitamyndunum (birtist þegar myndaverkefnið er leyst). Í lóðréttri stöðu fyllir myndin hæðina og er flett til hliðar. */
 const BIGIC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
