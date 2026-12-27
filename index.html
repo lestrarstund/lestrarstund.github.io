@@ -173,6 +173,18 @@ h1{font-size:clamp(44px,6.4vw,80px);line-height:.98;letter-spacing:-.045em}
 .band.xmas .eyebrow{color:#FFD27A}.band.xmas .sechead>p{color:#C9D3E8}
 .band+section{padding-top:clamp(64px,8vw,100px)}
 .band+.band{margin-top:0}
+.band.nyjar{background:linear-gradient(180deg,#E3F0FA 0%,#EFF6F1 100%)}
+.nytop{display:grid;gap:28px 56px;grid-template-columns:minmax(0,1fr);align-items:center}
+.nytop p:not(.eyebrow){color:var(--ink2);margin-top:16px;max-width:520px}
+.nytop>img{width:100%;border-radius:var(--r);box-shadow:0 24px 50px -24px rgba(20,60,110,.45)}
+@media (min-width:900px){.nytop{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
+.hillur{margin-top:48px;display:grid;gap:30px}
+.hilla h3{font-size:19px;margin-bottom:14px}
+.hrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-24px;padding:2px 24px 14px;scroll-padding-inline:24px;scrollbar-width:none}
+.hrow::-webkit-scrollbar{display:none}
+.hrow .tile{flex:0 0 176px;scroll-snap-align:start}
+.hrow .tile b{line-height:1.3}
+@media (min-width:1100px){.hrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;margin-inline:0;padding-inline:0}.hrow .tile b{font-size:14px}}
 .tiles{margin-top:40px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
 .tile img{width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px -10px rgba(60,40,0,.25)}
 @media (max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.tiles .tile b{font-size:13.5px}}
@@ -345,7 +357,7 @@ dialog::backdrop{background:rgba(20,24,32,.45);-webkit-backdrop-filter:blur(4px)
   </div>
   <div class="wrap">
     <div class="stats" role="list" aria-label="Lestrarstund í tölum">
-      <div role="listitem"><b style="color:var(--blue)">93</b><span>sögur á þremur þyngdarstigum</span></div>
+      <div role="listitem"><b style="color:var(--blue)">113</b><span>sögur á þremur þyngdarstigum</span></div>
       <div role="listitem"><b style="color:var(--orange)">23</b><span>staðir á Íslandskortinu</span></div>
       <div role="listitem"><b style="color:var(--green)">30</b><span>lönd í ferðinni um heiminn</span></div>
       <div role="listitem"><b style="color:var(--pink)">24</b><span>gluggar í jóladagatalinu</span></div>
@@ -380,7 +392,7 @@ dialog::backdrop{background:rgba(20,24,32,.45);-webkit-backdrop-filter:blur(4px)
         <thead><tr><th scope="col"><span class="skip">Atriði</span></th><th scope="col">Hefðbundinn heimalestur</th><th scope="col">Með Lestrarstund</th></tr></thead>
         <tbody>
           <tr><th scope="row">Hvatning</th><td>Foreldri minnir á og hvetur</td><td>Stjörnur, kort, vegabréf og sameiginlegt markmið</td></tr>
-          <tr><th scope="row">Efnið</th><td>Sama bókin vikum saman</td><td>93 sögur, vísindasögur, jólasögur og jóladagatal</td></tr>
+          <tr><th scope="row">Efnið</th><td>Sama bókin vikum saman</td><td>113 sögur, vísindasögur, jólasögur og jóladagatal</td></tr>
           <tr><th scope="row">Skilningur</th><td>Erfitt að vita hvað barnið skildi</td><td>Spurningar eftir hverja sögu og orðabanki</td></tr>
           <tr><th scope="row">Yfirsýn</th><td>Kvittað á blað</td><td>Lestrardagar, leshraði og vikuyfirlit, og kvittunin prentast út</td></tr>
         </tbody>
@@ -409,7 +421,7 @@ dialog::backdrop{background:rgba(20,24,32,.45);-webkit-backdrop-filter:blur(4px)
   <div class="wrap">
     <p class="eyebrow">Sögurnar</p>
     <div class="sechead">
-      <h2>93 sögur þar sem barnið ræður</h2>
+      <h2>113 sögur þar sem barnið ræður</h2>
       <p>Skrifaðar á íslensku fyrir íslenska krakka og myndskreyttar. Flestar sögur eiga sér tvo eða þrjá ólíka enda, svo það borgar sig að lesa sömu söguna aftur og fara aðra leið.</p>
     </div>
     <div class="stories">
@@ -429,6 +441,49 @@ dialog::backdrop{background:rgba(20,24,32,.45);-webkit-backdrop-filter:blur(4px)
     </div>
   </div>
 </section>
+
+<!-- ============ NÝJAR BÆKUR ============ -->
+<div class="band nyjar" id="nyjar">
+  <div class="wrap">
+    <div class="nytop">
+      <div>
+        <p class="eyebrow">Nýjar bækur<span class="new">NÝTT</span></p>
+        <h2>Tuttugu nýjar sögur með vatnslitamyndum</h2>
+        <p>Kindin sem flaug í loftbelg, jeppinn sem gafst ekki upp á Mars og hrafninn sem leysti þrautina. Sumar sögurnar eru dagsannar, aðrar eru vísindi eða tilraunir sem má prófa heima.</p>
+        <p>Barnið getur skoðað hverja mynd í fullri stærð og á mörgum þeirra er eitthvað sem það þarf að finna.</p>
+      </div>
+      <img src="app/myndir/velkomin/flug_b.webp" loading="lazy" width="1120" height="672" alt="Vatnslitamynd: tvö börn, köttur og hvolpur fljúga á opinni bók yfir íslenskt landslag">
+    </div>
+    <div class="hillur">
+      <div class="hilla"><h3>3–6 ára</h3><div class="hrow">
+        <div class="tile"><img src="app/myndir/fra5/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Fræið hennar Unu</b><small>Náttúran</small></div>
+        <div class="tile"><img src="app/myndir/krummi5/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Krummi er þyrstur</b><small>Dæmisaga</small></div>
+        <div class="tile"><img src="app/myndir/snjokarl5/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Snjókarlinn Kubbur</b><small>Veturinn</small></div>
+        <div class="tile"><img src="app/myndir/flytur5/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Flýtur eða sekkur?</b><small>Tilraun</small></div>
+        <div class="tile"><img src="app/myndir/lamb5/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Lambið Lukka</b><small>Í sveitinni</small></div>
+        <div class="tile"><img src="app/myndir/tungl5/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Tunglið eltir mig</b><small>Himinninn</small></div>
+      </div></div>
+      <div class="hilla"><h3>7–8 ára</h3><div class="hrow">
+        <div class="tile"><img src="app/myndir/kindin7/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Kindin sem flaug</b><small>Sönn saga</small></div>
+        <div class="tile"><img src="app/myndir/bakka7/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Bakkabræður bera inn sólskin</b><small>Þjóðsaga</small></div>
+        <div class="tile"><img src="app/myndir/bessadyr7/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Minnsti björn í heimi</b><small>Vísindi</small></div>
+        <div class="tile"><img src="app/myndir/giraffi7/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Gíraffinn á fimmtu hæð</b><small>Gamansaga</small></div>
+        <div class="tile"><img src="app/myndir/eldflaug7/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Eldflaugin hennar Emmu</b><small>Tilraun</small></div>
+        <div class="tile"><img src="app/myndir/selur7/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Selkópurinn á sandinum</b><small>Dýrin</small></div>
+        <div class="tile"><img src="app/myndir/flaska7/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Flöskuskeytið</b><small>Byggt á sönnum atburði</small></div>
+      </div></div>
+      <div class="hilla"><h3>9–10 ára</h3><div class="hrow">
+        <div class="tile"><img src="app/myndir/togo9/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Sleðahundurinn Tógó</b><small>Sönn saga</small></div>
+        <div class="tile"><img src="app/myndir/mary9/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Stelpan sem fann sæskrímslið</b><small>Sönn saga</small></div>
+        <div class="tile"><img src="app/myndir/mammut9/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Mammútakálfurinn Ljúba</b><small>Sönn saga</small></div>
+        <div class="tile"><img src="app/myndir/mars9/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Mars-jeppinn sem gafst ekki upp</b><small>Sönn saga</small></div>
+        <div class="tile"><img src="app/myndir/hakarl9/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Hákarlinn sem man allt</b><small>Vísindi</small></div>
+        <div class="tile"><img src="app/myndir/kafbatur9/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Kafbáturinn í blóðinu</b><small>Líkaminn</small></div>
+        <div class="tile"><img src="app/myndir/ormur9/kapa.webp" loading="lazy" width="520" height="312" alt=""><b>Ormurinn í Lagarfljóti</b><small>Leyndardómur</small></div>
+      </div></div>
+    </div>
+  </div>
+</div>
 
 <!-- ============ BYRJENDUR ============ -->
 <section id="byrjendur">

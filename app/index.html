@@ -1440,10 +1440,10 @@ body.rl-A #read .readfoot .linkbtn{color:#F7E9D4}
 body.inread.rl-B{background:var(--surface)}
 body.inread.rl-B .app{max-width:none;padding:0}
 body.rl-B #read{position:relative;--bh:75vw}
-body.rl-B #read .rprog{display:flex;gap:5px;order:0;flex-basis:100%;margin-bottom:4px}
+body.rl-B #read .rprog{display:flex;gap:5px;order:4;flex-basis:100%;margin-top:2px}
 body.rl-B #read .rprog i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.5);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 body.rl-B #read .rprog i.on{background:#fff}
-body.rl-B #read .readhead{position:absolute;z-index:3;left:20px;right:20px;top:calc(var(--bh) - 104px);color:#fff;margin:0;align-items:flex-end}
+body.rl-B #read .readhead{position:absolute;z-index:3;left:20px;right:20px;top:calc(var(--bh) - 18px);transform:translateY(-100%);color:#fff;margin:0;align-items:flex-end}
 body.rl-B #read .readhead .rs{color:#fff;font-size:1.7rem;text-shadow:0 2px 10px rgba(0,0,0,.4);flex-basis:100%;order:3}
 body.rl-B #rPage{order:1;background:none;box-shadow:none;color:#fff;padding:0;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 body.rl-B .rtime{order:2}
@@ -1762,6 +1762,36 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
   :root[data-theme="dark"] body.onstart::after{background-image:url(myndir/velkomin/land_nott.webp)}
 }
 @media (min-width:700px) and (min-height:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.onstart::after{background-image:url(myndir/velkomin/land_nott.webp)}}
+/* Vatnslitamyndir (mynd()) á lesskjánum. „Opin bók“: myndin fyllir síðuna og rennur út í pappírinn.
+   „Myndin í aðalhlutverki“: myndin sést öll og mjúk, óskýr útgáfa af henni fyllir út í borðann. */
+body.rl-A #read .illus.vatns{--pd:clamp(18px,3.2vw,40px);border:0;border-radius:14px 14px 0 0;box-shadow:none;background:none;transform:none;max-width:none;margin:calc(var(--pd)*-1) calc(var(--pd)*-1) 0}
+body.rl-A #read .illus.vatns>:is(svg,.lfx){-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+body.rl-B #read:has(.illus.vatns){--bh:calc(60vw + 66px)}
+body.rl-B #read .illus.vatns::before{content:"";position:absolute;inset:-34px;background:var(--img) 50% 70%/cover;filter:blur(22px) saturate(1.08)}
+body.rl-B #read .page>.illus.vatns>svg{position:relative;height:60vw;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+@media (min-width:900px){
+  body.inread:is(.rl-A,.rl-C,.rl-D,.rl-O) .app{max-width:1180px}
+  body:is(.rl-C,.rl-D,.rl-O) #read .page:has(>.illus.vatns){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}
+  body.rl-A #read .page>.illus.vatns{margin:min(7vh,64px) -36px 0 calc(var(--pd)*-1);border-radius:0}
+  body.rl-A #read .page>.illus.vatns>:is(svg,.lfx){
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+  body.rl-B #read:has(.illus.vatns){--bh:min(62vh,50vw)}
+  body.rl-B #read .page>.illus.vatns>svg{height:100%;width:calc(var(--bh)*5/3);max-width:100%;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+}
+/* skoða myndina í fullri stærð */
+.pbtn{position:absolute;right:14px;bottom:14px;z-index:4;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#1C3A5C;display:grid;place-items:center;box-shadow:0 2px 10px rgba(10,20,40,.24);cursor:pointer}
+.pbtn:active{transform:scale(.94)}
+.illus.tasking:not(.solved) .pbtn{display:none}
+body.rl-A #read .illus.vatns .pbtn{bottom:17%;right:18px}
+.picdlg{background:rgba(9,14,26,.94);padding:0;display:block}
+.pbig{position:absolute;inset:0;display:flex;align-items:center;overflow:auto hidden;overscroll-behavior:contain;scrollbar-width:none;cursor:zoom-out;outline:none}
+.pbig::-webkit-scrollbar{display:none}
+.pbig img{display:block;flex:none;margin:auto;width:auto;height:min(100%,118vw);max-width:none}
+@media (max-width:600px) and (orientation:portrait){.pbig img{height:100%}}
+@media (orientation:landscape){.pbig img{width:100%;height:100%;object-fit:contain}}
+.pbx{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#1C1C1E;font:700 30px/1 var(--f-display);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:no-preference){.picdlg:not([hidden]) .pbig img{animation:pbIn .35s cubic-bezier(.2,.8,.3,1)}@keyframes pbIn{from{opacity:0;transform:scale(.965)}}}
 /* fróðleiksmoli á umbunarskjánum */
 .rfact{display:flex;gap:14px;align-items:flex-start;text-align:left;width:min(100%,520px);background:var(--sun-soft);border-radius:20px;padding:16px 18px;margin:4px 0 6px}
 .rfact i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--sun);color:#5A3A00}
@@ -9299,7 +9329,8 @@ const eigiNafn=p=>p&&p.name&&!/\d/.test(p.name)?p.name:'';
 /* þolfall, t.d. „Þú fékkst eina stjörnu“, „21 stjörnu“, „3 stjörnur“ */
 const stjornurTf=n=>n===1?'eina stjörnu':n%10===1&&n%100!==11?`${n} stjörnu`:`${n} stjörnur`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const richText=t=>esc(t).replace(/\{([^|}]+)\|([^}]+)\}/g,(m,w,d)=>`<button type="button" class="word" data-def="${d}">${w}</button>`);
+/* orð með skýringu; greinarmerki við orðið fylgja því svo punktur lendi ekki einn í næstu línu */
+const richText=t=>esc(t).replace(/([„(«]*)\{([^|}]+)\|([^}]+)\}([.,!?;:“”»)…]*)/g,(m,a,w,d,z)=>{const b=`<button type="button" class="word" data-def="${d}">${w}</button>`;return a||z?`<span class="nw">${a}${b}${z}</span>`:b});
 const plain=t=>t.replace(/\{([^|}]+)\|[^}]+\}/g,'$1');
 const wc=t=>plain(t).split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).length;
 const nf=n=>{try{return Number(n).toLocaleString('is-IS')}catch(e){return String(n)}};
@@ -9588,9 +9619,10 @@ function renderPage(){
   $('rStory').textContent=st.title;$('rPage').textContent=st.book?`Kafli ${p.ch} af ${st.len}`:`Síða ${run.path.length} af ${st.len}`;
   if(REC.mr)recRoll();else $('recFeed').textContent='';
   fig.innerHTML=svgWrap(drawScene(p.scene,run.story),p.task?'':'Mynd úr sögunni')+lifa(p.scene);
+  {const m=/href="(myndir\/[^"]+)"/.exec(fig.innerHTML);fig.classList.toggle('vatns',!!m);if(m){fig.style.setProperty('--img',`url("${m[1]}")`);fig.insertAdjacentHTML('beforeend',`<button type="button" class="pbtn" data-big="${m[1]}" aria-label="Skoða myndina í fullri stærð">${BIGIC}</button>`)}}
   {rlApply();const k=rlook(PR),tot=st.len,n=p.end?tot:Math.max(1,Math.min(tot,st.book?p.ch:run.path.length));$('rProg').innerHTML=rlProgHTML(k,n,tot);
     // Í B fyllir myndin borðann; á síðum með myndaverkefni er hún sýnd heil svo ekkert sem á að finna skerist af
-    if(k==='B'){const s=fig.querySelector('svg');if(s)s.setAttribute('preserveAspectRatio',p.task?'xMidYMid meet':'xMidYMid slice')}
+    if(k==='B'){const s=fig.querySelector('svg');if(s)s.setAttribute('preserveAspectRatio',p.task||fig.classList.contains('vatns')?'xMidYMid meet':'xMidYMid slice')}
     if(k==='B'||k==='D')document.body.style.setProperty('--rlt',sceneTint(fig));
     $('rlAa').setAttribute('aria-expanded','false');$('page').classList.remove('aaopen');
     const bd=$('rBuddy');bd.hidden=!(k==='C'&&!p.end&&p.choices&&p.choices.length);if(!bd.hidden)bd.innerHTML=`<span class="avc">${avatarSVG(avId(PR))}</span><span class="bub">Hvað á að gera næst?</span>`;
@@ -9621,6 +9653,17 @@ function renderPage(){
 function lifa(id){const L=LIFA[id];if(!L)return '';const [k,n,y0=0,y1=100]=L,r=rng(n*31+id.length*7+id.charCodeAt(id.length-1)),R=(a,b)=>f1(a+r()*(b-a));
   const D={snjor:[9,17],bylur:[1.6,3],regn:[.7,1.2],stjornur:[2.6,5.5],bolur:[6,11],frae:[12,22]}[k];
   return `<div class="lfx ${k}" aria-hidden="true" style="--lh:${Math.round((fig.clientHeight||400)+30)}px">${Array.from({length:n},()=>{const d=+R(...D);return `<i style="left:${R(-2,100)}%;top:${k==='stjornur'||k==='bolur'?R(y0,y1)+'%':'-14px'};--s:${R(.6,1.5)};--x:${R(-26,34)}px;animation-duration:${d}s;animation-delay:-${f1(r()*d)}s"></i>`}).join('')}</div>`}
+/* ---------- Skoða myndina í fullri stærð ---------- */
+/* Hnappur á vatnslitamyndunum (birtist þegar myndaverkefnið er leyst). Í lóðréttri stöðu fyllir myndin hæðina og er flett til hliðar. */
+const BIGIC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+function picBig(src){let d=$('picDlg');if(!d){d=document.createElement('div');d.id='picDlg';d.className='mdlg picdlg';document.body.appendChild(d)}
+  d.innerHTML=`<div class="pbig" tabindex="0" role="dialog" aria-modal="true" aria-label="Myndin í fullri stærð. Ýttu á hana til að loka."><img src="${src}" alt=""></div><button type="button" class="pbx" aria-label="Loka myndinni">×</button>`;
+  const back=document.activeElement,box=d.firstChild,img=box.firstChild,onKey=e=>{if(e.key==='Escape')close()};
+  const close=()=>{d.hidden=true;d.innerHTML='';document.removeEventListener('keydown',onKey);if(back&&back.focus)back.focus({preventScroll:true})};
+  const mid=()=>{const m=box.scrollWidth-box.clientWidth;if(m<8)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){box.scrollLeft=m/2;return}box.scrollLeft=m*.28;box.scrollTo({left:m/2,behavior:'smooth'})};
+  d.hidden=false;document.addEventListener('keydown',onKey);d.onclick=close;
+  if(img.complete&&img.naturalWidth)mid();else img.onload=mid;box.focus({preventScroll:true})}
+fig.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(b)picBig(b.dataset.big)});
 /* Myndin á næstu síðu er sótt fyrir fram svo hún birtist um leið og flett er (útgáfa 72) */
 const PICSEEN=new Set();
 function nextPics(st,p){const go=()=>(p.choices||[]).forEach(c=>{const n=st.pages[c[1]],f=n&&SC[n.scene];if(!f)return;let h='';try{h=drawScene(n.scene,st.id)}catch(e){return}
@@ -11099,6 +11142,7 @@ const HB=[
 <li><b>Atkvæðaskipting:</b> Löng orð fá græna línu. Þegar barnið ýtir á þau skiptast þau í atkvæði. Hægt er að slökkva á þessu fyrir hvert barn.</li>
 <li><b>Leturstærð og lesstika:</b> A− og A+ breyta stærð letursins og lesstikan hjálpar barninu að fylgja línunni.</li>
 <li><b>Myndaverkefni:</b> Á sumum síðum á barnið að finna eitthvað á myndinni. Til þess þarf það að lesa textann vel.</li>
+<li><b>Stóra myndin:</b> Á vatnslitamyndunum er hnappur með tveimur örvum. Hann sýnir myndina í fullri stærð og í síma má fletta henni til hliðar. Ef myndaverkefni er á síðunni birtist hnappurinn þegar það er leyst.</li>
 <li><b>Hvað gerist næst?</b> Einu sinni í hverri sögu giskar barnið á framhaldið áður en það les áfram.</li></ul>
 <h3>Lestrarútlit fyrir lesblindu</h3>
 <p>Í stillingum lesandans er hægt að kveikja á útliti sem hentar lesblindum. Þá verður meira bil á milli stafa, orða og lína og textinn birtist á mildum lit sem þið veljið í stað hvíts eða svarts.</p>
