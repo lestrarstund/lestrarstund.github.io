@@ -8572,7 +8572,9 @@ bokSC('mars9','mr1 mr2 mr3 mr4 mr5 mr6 mr7','#DBBCAE',{
 bokSC('mammut9','mm1 mm2 mm3 mm4 mm5 mm6 mm7','#D0CCC5',{
   mm3:()=>hitR('juri','Júrí',256,112,38,86)+hitR('synir','Synir Júrís',341,156,46,60)+hitR('dyr','Hreindýrin',176,94,42,17)+hitR('goal','Mammútakálfurinn',122,176,64,28),
   mm4:()=>hitR('gluggi','Búðarglugginn',42,98,34,40)+hitR('hundur','Hundurinn',55,193,24,24)+hitR('kalfur','Mammútakálfurinn',122,174,46,44)+hitR('goal','Vélsleðinn',300,172,86,42)});
-bokSC('hakarl9','ha1 ha2 ha3 ha4 ha5 ha6 ha7','#E3E8DC');
+bokSC('hakarl9','ha1 ha2 ha3 ha4 ha5 ha6 ha7','#A3ADB1',{
+  ha2:()=>hitR('thorskur','Þorskur',89,108,70,30)+hitR('thorskur2','Þorskur',203,65,62,27)+hitR('thorskur3','Þorskur',319,99,58,25)+hitR('goal','Litla Alda',232,171,42,19),
+  ha4:()=>hitR('batur','Báturinn',186,62,84,38)+hitR('tungl','Tunglið',310,22,18,18)+hitR('alda','Alda',262,178,104,36)+hitR('goal','Krókurinn',115,194,26,36)});
 bokSC('kafbatur9','kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9','#DABCB7',{
   kb2:()=>hitR('blodkorn1','Rautt blóðkorn',56,22,38,27)+hitR('blodkorn2','Rautt blóðkorn',342,200,40,38)+hitR('goal','Kafbáturinn Dropi',200,141,48,45),
   kb6:()=>hitR('bakteria1','Baktería',43,76,18,22)+hitR('bakteria2','Baktería',63,184,20,22)+hitR('kafbatur','Kafbáturinn Dropi',290,160,48,40)+hitR('goal','Flísin',190,92,114,33,-25),
@@ -8582,7 +8584,7 @@ bokSC('ormur9','or1 or2 or3 or4 or5a or6a or5b or6b or7 or8','#C9C6BB',{
   or4:()=>hitR('freyja','Freyja',108,132,30,66)+hitR('kari','Kári',318,136,36,72)+hitR('samloka','Samlokan',203,206,20,17)+hitR('goal','Loftbólurnar',214,152,70,24,-27),
   or6b:()=>hitR('freyja','Freyja',134,88,30,42)+hitR('kari','Kári',312,98,32,60)+hitR('goal','Trjádrumburinn',214,180,168,26,14.5)});
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
+const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
