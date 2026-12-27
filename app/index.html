@@ -1733,6 +1733,15 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
   .qpic{height:clamp(130px,24vh,210px)}
 }
 
+/* Orðabankinn: orðakistan efst og orðin í dálkum */
+.wordhero{display:grid;background:var(--surface);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin:0 0 18px}
+.wordhero img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.whtx{padding:18px 20px 20px}.whtx h3{margin:0 0 6px;font-size:1.4rem;letter-spacing:-.02em;line-height:1.15}.whtx p{margin:0;color:var(--muted);line-height:1.45}
+.whtx .wordsdue{color:var(--ink);margin-top:10px}
+#words .whtx .actions{margin:16px 0 0;justify-content:flex-start}
+.whex{color:var(--ink);font-weight:700;border-bottom:2.5px dotted var(--accent)}
+.wordlist{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+@media (min-width:700px){.wordhero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}.whtx{padding:26px 34px}.whtx h3{font-size:1.75rem}}
 /* Velkomnaskjár: vatnslitamynd fyllir spjaldið. Á láréttum skjá er hún við hliðina á textanum, annars efst */
 .wlhero{padding:0;background:#1C3F78;isolation:isolate}
 .wlhero picture{position:absolute;inset:0;z-index:-1}
@@ -2213,9 +2222,12 @@ body.rl-A #read .illus.vatns .pbtn{bottom:17%;right:18px}
   </section>
   <section id="words" hidden>
     <div class="phead"><h2>Orðabankinn minn</h2><button class="btn ghost" id="wordsClose" type="button">Til baka</button></div>
-    <p class="pmuted" id="wordsLead"></p>
-    <p class="wordsdue" id="wordsDue" hidden>Það er komin vika síðan síðast. Viltu rifja upp orðin?</p>
-    <div class="actions"><button class="btn primary" id="wordsGame" type="button">Orðaleikur</button><button class="btn ghost" id="wordsReview" type="button">Rifja upp orðin</button></div>
+    <div class="wordhero"><img src="myndir/velkomin/kista.webp" alt="" loading="lazy" decoding="async"><div class="whtx">
+      <h3 id="wordsT"></h3>
+      <p id="wordsLead"></p>
+      <p class="wordsdue" id="wordsDue" hidden>Það er komin vika síðan síðast. Viltu rifja upp orðin?</p>
+      <div class="actions"><button class="btn primary" id="wordsGame" type="button">Orðaleikur</button><button class="btn ghost" id="wordsReview" type="button">Rifja upp orðin</button></div>
+    </div></div>
     <ul class="wordlist" id="wordList"></ul>
   </section>
   <section id="wgame" hidden>
@@ -10007,7 +10019,8 @@ let GLOSS=null;
 function glossPool(age){GLOSS=GLOSS||{};if(GLOSS[age])return GLOSS[age];const s=new Set();Object.values(STORIES).filter(st=>st.age===age).forEach(st=>Object.values(st.pages).forEach(pp=>pp.text.replace(/\{([^|}]+)\|([^}]+)\}/g,(m,w,d)=>{s.add(d);return m})));return GLOSS[age]=[...s]}
 function renderWords(){
   const L=wordList(PR);
-  $('wordsLead').textContent=L.length?`Hér eru orðin sem þú hefur skoðað í sögunum. Þú átt ${L.length===1?'eitt orð':nf(L.length)+' orð'} í bankanum.`:'Bankinn er tómur. Þegar þú ýtir á undirstrikað orð í sögu fer það hingað.';
+  $('wordsT').textContent=L.length?`Þú átt ${L.length===1?'eitt orð':nf(L.length)+' orð'} í kistunni`:'Kistan bíður eftir fyrsta orðinu';
+  $('wordsLead').innerHTML=L.length?'Hér eru orðin sem þú hefur skoðað í sögunum.':'Sum orð í sögunum eru <span class="whex">undirstrikuð</span>. Þegar þú ýtir á þau færðu að vita hvað þau þýða og þau fara í kistuna þína.';
   $('wordsReview').hidden=L.length<3;
   $('wordsDue').hidden=!wordsDue(PR);
   $('wordList').innerHTML=L.map(o=>`<li><b>${esc(o.w)}</b><span>${esc(o.d)}</span>${o.ok?`<small>${STARSVG}${o.ok}</small>`:''}</li>`).join('');
@@ -12060,6 +12073,8 @@ const MOT=(()=>{
 
 </script>
 
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))}
+/* Uppsett app biður vafrann að geyma gögnin varanlega, svo upptökur og framvinda hverfi ekki þegar plássið á tækinu minnkar. Firefox spyr notandann, svo þar er það látið ógert. */
+if(navigator.storage&&navigator.storage.persist&&matchMedia('(display-mode: standalone)').matches&&!/Firefox/.test(navigator.userAgent))navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})</script>
 </body>
 </html>

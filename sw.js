@@ -6,7 +6,7 @@ const CORE=['./','./index.html','./app/','./app/index.html','./manifest.webmanif
 // nýtt skráarnafn. Myndir sem eru ekki á listanum eru teknar úr safninu.
 const PV='lestrarstund-myndir';
 const BOOKS={
-  velkomin:'flug flug_b land land_nott',
+  velkomin:'flug flug_b land land_nott kista',
   refur7:'rf_den rf_out rf_mom rf_beach rf_play rf_puffin rf_gull rf_berries rf_snow rf_white rf_family rf_hiker',
   jol:Array.from({length:24},(_,i)=>`adv_${i+1}`).join(' '),
   fra5:'kapa fr1 fr2 fr3 fr4 fr5 fr6',
@@ -30,6 +30,7 @@ const BOOKS={
   kafbatur9:'kapa kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9',
   ormur9:'kapa or1 or2 or3 or4 or5a or6a or5b or6b or7 or8',
 };
+const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{const keep=new Set(PICS.map(u=>new URL(u,location).href));
@@ -53,8 +54,13 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
     e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(PV).then(c=>c.put(r,cp))}return res})));
   }else if(u.origin===location.origin){
     // Nýjasta útgáfa þegar net er, annars vistuð. Án nets opnast appið í /app/ og heimasíðan annars staðar.
+    // Ef netið svarar ekki innan BID opnast vistaða útgáfan og sú nýja er geymd til næsta skiptis. Villusvör eru aldrei vistuð.
     const fall=u.pathname.includes('/app/')?'./app/index.html':'./index.html';
-    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||(r.mode==='navigate'?caches.match(fall):undefined))));
+    const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp)).catch(()=>{})}return res});
+    e.waitUntil(net.catch(()=>{}));
+    e.respondWith(caches.match(r,{ignoreSearch:r.mode==='navigate'}).then(m=>m
+      ?Promise.race([net.then(res=>res.ok||res.status<500?res:m,()=>m),new Promise(ok=>setTimeout(()=>ok(m),BID))])
+      :net.catch(err=>{if(r.mode!=='navigate')throw err;return caches.match(fall)})));
   }else if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){
     e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res})));
   }
