@@ -8509,7 +8509,9 @@ bokSC('fra5','fr1 fr2 fr3 fr4 fr5 fr6','#D9D8C9',{
 bokSC('krummi5','kr1 kr2 kr3 kr4 kr5 kr6','#D3D1C6',{
   kr2:()=>hitR('steinn','Steinninn',138,197,66,26)+hitR('krummi','Krummi',128,106,54,76)+hitR('goal','Krukkan',280,130,50,94),
   kr4:()=>hitR('krukka','Krukkan',283,127,46,88)+hitR('steinn2','Steinninn á jörðinni',142,200,60,25)+hitR('goal','Steinninn í gogginum',206,67,25,25)});
-bokSC('snjokarl5','sn1 sn2 sn3 sn4 sn5 sn6','#E3E8DC');
+bokSC('snjokarl5','sn1 sn2 sn3 sn4 sn5 sn6','#D7D8CE',{
+  sn2:()=>hitR('ari','Ari',289,147,34,74)+hitR('hufa','Húfan',191,60,30,28)+hitR('goal','Nefið á Kubbi',194,105,30,20),
+  sn5:()=>hitR('trefill','Trefillinn',287,142,54,25)+hitR('steinar','Steinarnir',274,186,28,20)+hitR('gulrot','Gulrótin',90,173,24,20)+hitR('goal','Rauða húfan',121,121,45,51)});
 bokSC('flytur5','fl1 fl2 fl3 fl4 fl5 fl6','#E3E8DC');
 bokSC('lamb5','la1 la2 la3 la4 la5 la6','#E3E8DC');
 bokSC('tungl5','tu1 tu2 tu3 tu4 tu5 tu6','#E3E8DC');
@@ -8528,7 +8530,7 @@ bokSC('hakarl9','ha1 ha2 ha3 ha4 ha5 ha6 ha7','#E3E8DC');
 bokSC('kafbatur9','kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9','#E3E8DC');
 bokSC('ormur9','or1 or2 or3 or4 or5a or6a or5b or6b or7 or8','#E3E8DC');
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14]};
+const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
