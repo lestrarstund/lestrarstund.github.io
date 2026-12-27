@@ -1838,8 +1838,11 @@ body.rl-A #read .illus.vatns .pbtn{bottom:17%;right:18px}
 .lfx.regn i{animation-name:lfRain;width:1.6px;height:calc(15px*var(--s));border-radius:2px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.75))}
 .lfx.stjornur i{animation-name:lfStar;animation-timing-function:ease-in-out;width:calc(3.4px*var(--s));height:calc(3.4px*var(--s));background:#FFFBE2;box-shadow:0 0 6px 1px rgba(255,246,200,.9)}
 .lfx.bolur i{animation-name:lfBub;animation-timing-function:ease-in;width:calc(7px*var(--s));height:calc(7px*var(--s));background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.75)}
+.lfx.konfetti i,.lfx.gull i{animation-name:lfKon;width:calc(8px*var(--s));height:calc(4.4px*var(--s));border-radius:1px;opacity:.92;background:#E3B23C}
+.lfx.konfetti i:nth-child(4n+1){background:#D65A4C}.lfx.konfetti i:nth-child(4n+2){background:#4E83C4}.lfx.konfetti i:nth-child(4n+3){background:#6BA868}.lfx.gull i:nth-child(3n){background:#F2D06B}.lfx.gull i:nth-child(3n+1){background:#CF982C}
 .lfx.frae i{animation-name:lfSnow;width:calc(4px*var(--s));height:calc(4px*var(--s));background:#FFF6C9;opacity:.8;box-shadow:0 0 6px 1px rgba(255,244,180,.8)}
 @keyframes lfSnow{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--x),calc(var(--lh)*.5),0)}100%{transform:translate3d(0,var(--lh),0)}}
+@keyframes lfKon{0%{transform:translate3d(0,0,0) rotate3d(1,.5,.3,0deg)}50%{transform:translate3d(var(--x),calc(var(--lh)*.5),0) rotate3d(1,.5,.3,400deg)}100%{transform:translate3d(0,var(--lh),0) rotate3d(1,.5,.3,800deg)}}
 @keyframes lfGale{from{transform:translate3d(60vw,-10px,0) rotate(-14deg)}to{transform:translate3d(-60vw,calc(var(--lh)*1.1),0) rotate(-14deg)}}
 @keyframes lfRain{from{transform:translate3d(14px,-20px,0) rotate(8deg)}to{transform:translate3d(-44px,var(--lh),0) rotate(8deg)}}
 @keyframes lfStar{0%,100%{opacity:.08;transform:scale(.6)}50%{opacity:.95;transform:scale(1)}}
@@ -8578,7 +8581,7 @@ bokG('yamal','y9_mataro y9_photo y9_304 y9_masia y9_hotel y9_debut y9_euro y9_te
   y9_hotel:()=>hitR('ball','Bolti',43,219,21,21)+hitR('taska','Íþróttataskan',350,190,44,30)+hitR('books','Skólabækur',222,118,31,27),
   y9_euro:()=>hit('low','Skot eftir grasinu',skotL('M198 144 Q158 206 84 192','#1F3E8C'),150,186,24)+hit('over','Skot yfir markið',skotL('M203 126 Q182 -8 60 8','#1F3E8C'),132,16,20)+hit('top','Bogaskot upp í samskeytin',skotL('M196 134 Q170 44 98 62','#1F3E8C'),150,70,20)});
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
+const LIFA={y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
@@ -9754,12 +9757,12 @@ function renderPage(){
   window.scrollTo(0,0);$('storyText').focus({preventScroll:true});nextPics(st,p);
 }
 /* ---------- Lifandi myndir (útgáfa 72) ----------
-   Létt hreyfing ofan á teiknuðum myndum: snjór, bylur, regn, stjörnur, loftbólur eða frjókorn. LIFA (í sögukaflanum) segir hvaða
+   Létt hreyfing ofan á teiknuðum myndum: snjór, bylur, regn, stjörnur, loftbólur, frjókorn, marglitt konfettí eða gyllt (gull). LIFA (í sögukaflanum) segir hvaða
    senur fá hana: [tegund, fjöldi, efst %, neðst %, vinstri %, hægri %]. Ef vinstri talan er hærri en sú hægri lenda kornin báðum megin
    við bilið á milli þeirra (t.d. stjörnur hvor sínum megin við tunglið). Sjöunda gildið (1) speglar hreyfinguna, t.d. byl sem blæs til hægri. Hvert korn er eigið lag, svo myndin sjálf er ekki teiknuð upp á nýtt, og lagið hverfur
    ef stýrikerfið er stillt á minni hreyfingu. */
 function lifa(id){const L=LIFA[id];if(!L)return '';const [k,n,y0=0,y1=100,x0=-2,x1=100,mir]=L,r=rng(n*31+id.length*7+id.charCodeAt(id.length-1)),R=(a,b)=>f1(a+r()*(b-a)),X=()=>x1<x0?f1((x0+r()*(x1+100-x0))%100):R(x0,x1);
-  const D={snjor:[9,17],bylur:[1.6,3],regn:[.7,1.2],stjornur:[2.6,5.5],bolur:[6,11],frae:[12,22]}[k];
+  const D={snjor:[9,17],bylur:[1.6,3],regn:[.7,1.2],stjornur:[2.6,5.5],bolur:[6,11],frae:[12,22],konfetti:[6,11],gull:[6,11]}[k];
   return `<div class="lfx ${k}${mir?' mir':''}" aria-hidden="true" style="--lh:${Math.round((fig.clientHeight||400)+30)}px">${Array.from({length:n},()=>{const d=+R(...D);return `<i style="left:${X()}%;top:${k==='stjornur'||k==='bolur'?R(y0,y1)+'%':'-14px'};--s:${R(.6,1.5)};--x:${R(-26,34)}px;animation-duration:${d}s;animation-delay:-${f1(r()*d)}s"></i>`}).join('')}</div>`}
 /* ---------- Skoða myndina í fullri stærð ---------- */
 /* Hnappur á vatnslitamyndunum (birtist þegar myndaverkefnið er leyst). Í lóðréttri stöðu fyllir myndin hæðina og er flett til hliðar. */
