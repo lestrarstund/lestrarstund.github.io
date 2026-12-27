@@ -1,4 +1,4 @@
-const V='lestrarstund-v71';
+const V='lestrarstund-v72';
 // Heimasíðan er í ./ og appið í ./app/
 const CORE=['./','./index.html','./app/','./app/index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 // Teiknaðar myndir í bókunum og jóladagatalinu, ein lína fyrir hverja möppu í app/myndir/. Þær eru geymdar í sérstöku
@@ -6,8 +6,29 @@ const CORE=['./','./index.html','./app/','./app/index.html','./manifest.webmanif
 // nýtt skráarnafn. Myndir sem eru ekki á listanum eru teknar úr safninu.
 const PV='lestrarstund-myndir';
 const BOOKS={
+  velkomin:'flug flug_b land land_nott',
   refur7:'rf_den rf_out rf_mom rf_beach rf_play rf_puffin rf_gull rf_berries rf_snow rf_white rf_family rf_hiker',
   jol:Array.from({length:24},(_,i)=>`adv_${i+1}`).join(' '),
+  fra5:'kapa fr1 fr2 fr3 fr4 fr5 fr6',
+  krummi5:'kapa kr1 kr2 kr3 kr4 kr5 kr6',
+  snjokarl5:'kapa sn1 sn2 sn3 sn4 sn5 sn6',
+  flytur5:'kapa fl1 fl2 fl3 fl4 fl5 fl6',
+  lamb5:'kapa la1 la2 la3 la4 la5 la6',
+  tungl5:'kapa tu1 tu2 tu3 tu4 tu5 tu6',
+  kindin7:'kapa ki1 ki2 ki3 ki4 ki5 ki6',
+  bakka7:'kapa ba1 ba2 ba3 ba4 ba5 ba6a ba7a ba6b ba7b',
+  bessadyr7:'kapa be1 be2 be3 be4 be5 be6 be7',
+  giraffi7:'kapa gi1 gi2 gi3a gi3b gi4 gi5 gi6a gi6b gi7',
+  eldflaug7:'kapa el1 el2 el3 el4a el4b el5 el6',
+  selur7:'kapa se1 se2 se3a se3b se4 se5 se6 se7',
+  flaska7:'kapa fs1 fs2 fs3 fs4 fs5 fs6',
+  mary9:'kapa ma1 ma2 ma3 ma4 ma5 ma6 ma7',
+  togo9:'kapa to1 to2 to3 to4 to5 to6 to7',
+  mars9:'kapa mr1 mr2 mr3 mr4 mr5 mr6 mr7',
+  mammut9:'kapa mm1 mm2 mm3 mm4 mm5 mm6 mm7',
+  hakarl9:'kapa ha1 ha2 ha3 ha4 ha5 ha6 ha7',
+  kafbatur9:'kapa kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9',
+  ormur9:'kapa or1 or2 or3 or4 or5a or6a or5b or6b or7 or8',
 };
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});

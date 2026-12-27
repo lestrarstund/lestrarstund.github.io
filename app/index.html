@@ -1693,7 +1693,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
 /* Láréttur skjár: myndin vinstra megin og spurningin hægra megin */
 @media (min-width:900px) and (orientation:landscape){
   #quiz{max-width:1120px}
-  .qcard:has(.qpic:not([hidden])){position:relative;padding:28px 28px 28px calc(50% + 28px);align-content:center;min-height:min(520px,66vh)}
+  .qcard.mpic{position:relative;padding:28px 28px 28px calc(50% + 28px);align-content:center;min-height:min(520px,66vh)}
   .qcard .qpic:not([hidden]){position:absolute;left:0;top:0;bottom:0;width:50%;height:auto;margin:0}
 }
 @media (max-width:600px){
@@ -1766,17 +1766,17 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
    „Myndin í aðalhlutverki“: myndin sést öll og mjúk, óskýr útgáfa af henni fyllir út í borðann. */
 body.rl-A #read .illus.vatns{--pd:clamp(18px,3.2vw,40px);border:0;border-radius:14px 14px 0 0;box-shadow:none;background:none;transform:none;max-width:none;margin:calc(var(--pd)*-1) calc(var(--pd)*-1) 0}
 body.rl-A #read .illus.vatns>:is(svg,.lfx){-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
-body.rl-B #read:has(.illus.vatns){--bh:calc(60vw + 66px)}
+body.rl-B #read.vatns{--bh:calc(60vw + 66px)}
 body.rl-B #read .illus.vatns::before{content:"";position:absolute;inset:-34px;background:var(--img) 50% 70%/cover;filter:blur(22px) saturate(1.08)}
 body.rl-B #read .page>.illus.vatns>svg{position:relative;height:60vw;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
 @media (min-width:900px){
   body.inread:is(.rl-A,.rl-C,.rl-D,.rl-O) .app{max-width:1180px}
-  body:is(.rl-C,.rl-D,.rl-O) #read .page:has(>.illus.vatns){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}
+  body:is(.rl-C,.rl-D,.rl-O) #read.vatns .page{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}
   body.rl-A #read .page>.illus.vatns{margin:min(7vh,64px) -36px 0 calc(var(--pd)*-1);border-radius:0}
   body.rl-A #read .page>.illus.vatns>:is(svg,.lfx){
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
-  body.rl-B #read:has(.illus.vatns){--bh:min(62vh,50vw)}
+  body.rl-B #read.vatns{--bh:min(62vh,50vw)}
   body.rl-B #read .page>.illus.vatns>svg{height:100%;width:calc(var(--bh)*5/3);max-width:100%;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 }
 /* skoða myndina í fullri stærð */
@@ -2334,7 +2334,7 @@ body.rl-A #read .illus.vatns .pbtn{bottom:17%;right:18px}
         <div class="ngh">Sameiginlegt</div><div class="ngrp" id="pNavShared"></div>
         <div class="ngh">Gögn</div><div class="ngrp" id="pNavData"></div>
         <div class="ngh">Hjálp</div><div class="ngrp" id="pNavHelp"></div>
-        <p class="pver" id="pVer">Lestrarstund · útgáfa 71</p>
+        <p class="pver" id="pVer">Lestrarstund · útgáfa 72</p>
       </nav>
       <div class="pmain">
         <button class="pback pback2" id="pBack2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stillingar</button>
@@ -9111,7 +9111,7 @@ function dimSession(min){try{dimMark('ses');dimMark('m'+(min<=5?5:min<=10?10:min
    Ef villa kemur upp í appinu er send stutt tilkynning í errors/: villuboðin, skrá og lína, útgáfa appsins,
    tegund vafra (t.d. Safari), gerð tækis (sími/spjald/tölva), dagsetning og skjámynd. Ekkert um notandann.
    Mest 5 tilkynningar í hverri heimsókn og hver villa aðeins einu sinni. */
-const APPV='71';
+const APPV='72';
 {const e=document.getElementById('wlVer');if(e)e.textContent='Útgáfa '+APPV}
 const ERRSEEN=new Set();
 function errBrowser(){const u=navigator.userAgent||'';return /Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/Firefox\//.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Annað'}
@@ -9619,7 +9619,7 @@ function renderPage(){
   $('rStory').textContent=st.title;$('rPage').textContent=st.book?`Kafli ${p.ch} af ${st.len}`:`Síða ${run.path.length} af ${st.len}`;
   if(REC.mr)recRoll();else $('recFeed').textContent='';
   fig.innerHTML=svgWrap(drawScene(p.scene,run.story),p.task?'':'Mynd úr sögunni')+lifa(p.scene);
-  {const m=/href="(myndir\/[^"]+)"/.exec(fig.innerHTML);fig.classList.toggle('vatns',!!m);if(m){fig.style.setProperty('--img',`url("${m[1]}")`);fig.insertAdjacentHTML('beforeend',`<button type="button" class="pbtn" data-big="${m[1]}" aria-label="Skoða myndina í fullri stærð">${BIGIC}</button>`)}}
+  {const m=/href="(myndir\/[^"]+)"/.exec(fig.innerHTML);fig.classList.toggle('vatns',!!m);$('read').classList.toggle('vatns',!!m);if(m){fig.style.setProperty('--img',`url("${m[1]}")`);fig.insertAdjacentHTML('beforeend',`<button type="button" class="pbtn" data-big="${m[1]}" aria-label="Skoða myndina í fullri stærð">${BIGIC}</button>`)}}
   {rlApply();const k=rlook(PR),tot=st.len,n=p.end?tot:Math.max(1,Math.min(tot,st.book?p.ch:run.path.length));$('rProg').innerHTML=rlProgHTML(k,n,tot);
     // Í B fyllir myndin borðann; á síðum með myndaverkefni er hún sýnd heil svo ekkert sem á að finna skerist af
     if(k==='B'){const s=fig.querySelector('svg');if(s)s.setAttribute('preserveAspectRatio',p.task||fig.classList.contains('vatns')?'xMidYMid meet':'xMidYMid slice')}
@@ -9673,7 +9673,7 @@ function nextPics(st,p){const go=()=>(p.choices||[]).forEach(c=>{const n=st.page
 if('serviceWorker' in navigator)window.addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.ready.then(r=>{
   const n=navigator.connection;if(!r.active||(n&&n.saveData))return;
   const a=PR&&PR.age,ids=Object.values(STORIES).sort((x,y)=>(y.age===a)-(x.age===a)).map(s=>s.id);
-  r.active.postMessage({pics:[...(xmasSeason()?['jol']:[]),...ids]})}).catch(()=>{}),4000));
+  r.active.postMessage({pics:['velkomin',...(xmasSeason()?['jol']:[]),...ids]})}).catch(()=>{}),4000));
 $('choices').addEventListener('click',e=>{
   const pb=e.target.closest('[data-pred]');if(pb){const o=run.predOpts[+pb.dataset.pred],right=run.predOpts.find(x=>x.ok);run.pred={page:run.predNext,ok:o.ok,guess:o.t,actual:right.t};run.path.push(run.predNext);renderPage();return}
   const b=e.target.closest('.choice');if(!b)return;commitPage();
@@ -9785,7 +9785,7 @@ function startQuiz(){
 }
 function dots(){const was=Q.lit||0;Q.lit=Q.score;$('qDots').innerHTML=Q.items.map((_,i)=>`<i class="${i<Q.score?'on':''}${i>=was&&i<Q.score?' pop':''}">${STARSVG}</i>`).join('')}
 /* Mynd efst í spurningunum (útgáfa 72): kápumynd sögunnar og svo myndin af síðunni sem spurt var um þegar barnið hefur svarað */
-function qPic(pid){const st=Q.mode==='words'?null:STORIES[run&&run.story],b=$('qPic'),sc=st&&(pid&&st.pages[pid]?st.pages[pid].scene:st.thumb);b.hidden=!sc;if(!sc){b.innerHTML='';b.dataset.sc='';return}
+function qPic(pid){const st=Q.mode==='words'?null:STORIES[run&&run.story],b=$('qPic'),sc=st&&(pid&&st.pages[pid]?st.pages[pid].scene:st.thumb);b.hidden=!sc;b.parentElement.classList.toggle('mpic',!!sc);if(!sc){b.innerHTML='';b.dataset.sc='';return}
   if(b.dataset.sc===st.id+sc)return;b.dataset.sc=st.id+sc;const t=document.createElement('template');t.innerHTML=`<div class="qpi">${svgWrap(drawScene(sc,st.id),'')}</div>`;const n=t.content.firstElementChild,old=[...b.children];
   n.querySelectorAll('[aria-label]').forEach(x=>x.removeAttribute('aria-label'));b.appendChild(n);
   if(!pid||!n.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){old.forEach(x=>x.remove());return}
@@ -9823,10 +9823,10 @@ $('qOpts').addEventListener('click',e=>{
   afterAnswer();
 });
 $('qNext').addEventListener('click',()=>{if(Q.i<Q.items.length-1){Q.i++;renderQ()}else finishQuiz()});
-/* Eftir spurningarnar: fróðleiksmoli eða tilraun sem tengist sögunni. fact:['Vissir þú?'|'Prófaðu heima','texti'] í sögunni (útgáfa 72) */
-const FACTIC={v:'<path d="M9.5 18.5h5M10.3 21.5h3.4"/><path d="M12 2.8a6.2 6.2 0 0 0-3.6 11.3c.7.5 1.1 1.2 1.1 2v.4h5v-.4c0-.8.4-1.5 1.1-2A6.2 6.2 0 0 0 12 2.8z"/>',p:'<path d="M9.5 3h5M10.5 3v6.2L5 18.6A1.6 1.6 0 0 0 6.4 21h11.2a1.6 1.6 0 0 0 1.4-2.4L13.5 9.2V3"/><path d="M7.6 15h8.8"/>'};
+/* Eftir spurningarnar: fróðleiksmoli eða tilraun sem tengist sögunni. fact:['Vissir þú?'|'Prófaðu heima'|'Mundu','texti'] í sögunni (útgáfa 72) */
+const FACTIC={v:'<path d="M9.5 18.5h5M10.3 21.5h3.4"/><path d="M12 2.8a6.2 6.2 0 0 0-3.6 11.3c.7.5 1.1 1.2 1.1 2v.4h5v-.4c0-.8.4-1.5 1.1-2A6.2 6.2 0 0 0 12 2.8z"/>',m:'<path d="M12 20.2S4 15.4 4 9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6c0 5.8-8 10.6-8 10.6z"/>',p:'<path d="M9.5 3h5M10.5 3v6.2L5 18.6A1.6 1.6 0 0 0 6.4 21h11.2a1.6 1.6 0 0 0 1.4-2.4L13.5 9.2V3"/><path d="M7.6 15h8.8"/>'};
 function factSet(){const el=$('rFact'),st=run&&STORIES[run.story],f=st&&Q&&Q.mode!=='words'&&Q.mode!=='chapter'&&st.fact;el.hidden=!f;if(!f){el.innerHTML='';return}
-  const p=f[0]!=='Vissir þú?';el.classList.toggle('try',p);el.innerHTML=`<i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p?FACTIC.p:FACTIC.v}</svg></i><div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`}
+  const p=f[0]!=='Vissir þú?';el.classList.toggle('try',p);el.innerHTML=`<i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${FACTIC[f[0]==='Mundu'?'m':p?'p':'v']}</svg></i><div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`}
 function finishQuiz(){
   factSet();
   const n0=Q.items.length;$('rAgain').hidden=Q.mode==='words';$('rPick').textContent=Q.mode==='words'?'Aftur á forsíðuna':'Lesa aðra sögu';lastCert=null;$('rCert').hidden=true;
@@ -10434,7 +10434,7 @@ function renderLib(){
   const first=vis.find(([g])=>CAT==='all'||CAT===g);LIBG.forEach(([g,c,h])=>$(h).classList.toggle('first',!!first&&first[2]===h));
   const st=featStory(),fc=$('featCard');fc.hidden=!st||CAT!=='all';
   if(st&&CAT==='all'){const bp=(PR.books||{})[st.id]||0,found=(PR.endings[st.id]||[]).length,total=(st.endings||[]).length,again=!st.book&&st._fm==='again',dd=again?Math.max(AGAIN_DAYS,Math.round((Date.now()-storyLast(PR,st.id).t)/DAY)):0;
-    const txt=st.book?`Þú ert kominn í ${bp+1}. kafla af ${st.len}. Lestu kaflann í bókinni og svaraðu svo spurningunum.`:again?`Það eru ${dd} dagar síðan þú last þessa sögu. ${found?`Þú fannst ${found} af ${total} endum.`:''} Viltu lesa hana aftur og fara aðra leið?`:'Þú hættir í miðri sögu. Viltu klára hana?';
+    const txt=st.book?`Þú ert kominn í ${bp+1}. kafla af ${st.len}. Lestu kaflann í bókinni og svaraðu svo spurningunum.`:again?`Það eru ${dd} dagar síðan þú last þessa sögu. ${found&&total>1?`Þú fannst ${found} af ${total} endum.`:''} ${total>1?'Viltu lesa hana aftur og fara aðra leið?':'Viltu lesa hana aftur?'}`:'Þú hættir í miðri sögu. Viltu klára hana?';
     const pct=st.book?Math.round(bp/st.len*100):total?Math.round(found/total*100):0;
     fc.innerHTML=`<span class="fbook"><span class="bcov" style="--c:${bkCol(st.id)}">${st.book?'<span class="brib" aria-hidden="true"></span>':''}<span class="bimg">${thumbHTML(st)}</span><span class="btb"><b>${st.title}</b></span></span></span><span class="ftx"><small>${again?'Lesa aftur?':'Halda áfram'}</small><b>${st.title}</b><span class="fp">${txt}</span><span class="fact"><button type="button" class="btn primary" data-feat="${st.id}">${st.book?`Lesa ${bp+1}. kafla`:again?'Lesa aftur':'Klára söguna'}</button>${again?`<button type="button" class="btn ghost" data-snooze="${st.id}">Ekki núna</button>`:`<span class="fprog"><i style="width:${pct}%"></i></span><span class="fpl">${st.book?`${bp} af ${st.len} köflum`:`${found} af ${total} endum`}</span>`}</span></span>`}
 }
@@ -11341,7 +11341,7 @@ function renderLibAlt(){const sty=libStyle(),box=$('libAlt');$('libB').hidden=st
       return `<button type="button" class="lebk" data-ei="${i}" style="transform:translateX(calc(-50% + ${d===0?0:x}px)) scale(${sc}) rotateY(${ry}deg);z-index:${10-ad};opacity:${ad>2?.6:1}" aria-label="${esc(s.title)}"${d===0?' aria-current="true"':''}>${lcover(s,190)}</button>`}).join('');
     box.innerHTML=`<div class="lechips">${cats.map(c=>`<button type="button" class="${c.g===LA.cat?'on':''}" data-lcat="${c.g}">${esc(c.label)}</button>`).join('')}</div>
     <div class="leflow"><button type="button" class="learr l" data-emove="-1" aria-label="Fyrri bók"${LA.i?'':' disabled'}>‹</button>${books}<button type="button" class="learr r" data-emove="1" aria-label="Næsta bók"${LA.i<L.length-1?'':' disabled'}>›</button></div>
-    <div class="leinfo"><small>${esc(cur.label)}${st.book?` · ${st.len} kaflar`:''}</small><h3>${st.title}</h3>${st.book?'':`<div class="les">${lstars(st)}<span>${f} af ${t} endum fundinn</span></div>`}<button type="button" class="btn primary legob" data-story="${st.id}">Lesa söguna</button></div>
+    <div class="leinfo"><small>${esc(cur.label)}${st.book?` · ${st.len} kaflar`:''}</small><h3>${st.title}</h3>${st.book?'':`<div class="les">${lstars(st)}<span>${t>1?`${f} af ${t} endum fundnir`:f?'Þú hefur lesið þessa':'Ólesin'}</span></div>`}<button type="button" class="btn primary legob" data-story="${st.id}">Lesa söguna</button></div>
     <div class="ledots" aria-hidden="true">${L.map((_,i)=>`<i class="${i===LA.i?'on':''}"></i>`).join('')}</div>`;return}
   if(sty==='F'){box.innerHTML=`<div class="lfcab">${cats.map((c,ci)=>`<div class="lfrow"><div class="lfsh">${c.L.map((st,i)=>(i+ci)%3===0?`<button type="button" class="lfbk" data-story="${st.id}" aria-label="${esc(st.title)}">${lcover(st,108)}</button>`:`<button type="button" class="lfsp" data-story="${st.id}" style="--c:${bkCol(st.id)};height:${136+((i*17+ci*11)%26)}px;width:${38+((i*7)%10)}px" aria-label="${esc(st.title)}"><b>${st.title}</b></button>`).join('')}</div><span class="lfplate">${esc(c.label)}</span></div>`).join('')}</div>`;return}}
 $('libAlt').addEventListener('click',e=>{const c=e.target.closest('[data-lcat]');if(c){LA.cat=c.dataset.lcat;LA.i=0;renderLibAlt();return}
@@ -11474,7 +11474,7 @@ function lockDlg(id){const st=id?STORIES[id]:null,busy=T.active&&!T.done;let d=$
    Bók sem fær nýjar myndir má líka kynna sem nýja: þá telst hún aðeins opnuð ef hún var opnuð eftir date.
    h og txt (valkvætt) koma í stað almenna textans þegar tilkynningin sýnir bara þessa einu bók, og all þegar þær eru fleiri. */
 const LIBNEWS={id:'2026-12-27',date:'2026-12-27',ids:['fra5','krummi5','snjokarl5','flytur5','lamb5','tungl5','bakka7','kindin7','bessadyr7','giraffi7','eldflaug7','selur7','flaska7','togo9','mary9','mammut9','mars9','hakarl9','kafbatur9','ormur9'],
-  all:nm=>`${nm?nm+', þ':'Þ'}ær eru allar með nýjum vatnslitamyndum og sumar eru dagsannar! Ýttu á bók til að byrja að lesa.`};
+  all:nm=>`${nm?nm+', þ':'Þ'}ær eru allar með nýjum vatnslitamyndum${PR.age>5?' og sumar eru dagsannar':''}! Ýttu á bók til að byrja að lesa.`};
 /* fyrri viðbætur: merkið „Nýtt“ helst á þeim út sinn tíma og þær sem lesandinn hefur ekki opnað fylgja með í tilkynningunni ef hann sá hana ekki */
 const LIBNEWS_PREV=[{id:'2026-12-20',date:'2026-12-20',ids:['refur7']},
   {id:'2026-11-29',date:'2026-11-29',ids:['stekkjastaur7','piparkokur7','hreindyr7','skata7','jolapakki9','gryla9','solstodur9','threttandi9']},

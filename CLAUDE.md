@@ -8,7 +8,7 @@ Allur texti sem notendur sjá er á íslensku. Skrifaðu nýjan texta, athugasem
 
 - `index.html`: heimasíðan á lestrarstund.github.io, með „Opna appið“ og „Sækja appið“. Myndirnar hennar eru í `assets/`.
 - `app/index.html`: allt appið í einni skrá (útlit, sögur, myndir og virkni). Opnast á `/app/`.
-- `app/myndir/`: teiknaðar myndir (WebP, 1600×960) í bókum sem hafa fengið nýjar myndskreytingar og í jóladagatalinu, ein mappa fyrir hverja bók (`jol/` fyrir dagatalið). Senan sýnir myndina með `mynd()` og snertisvæðin eru merkt með `hitR()`.
+- `app/myndir/`: vatnslitamyndir (WebP, 1600×960), ein mappa fyrir hverja bók (`jol/` fyrir dagatalið, `velkomin/` fyrir velkomna- og upphafsskjáinn). Senan sýnir myndina með `mynd()` og snertisvæðin eru merkt með `hitR()`. Í nýrri bókum er líka `kapa.webp` (520×312) fyrir bókasafnið.
 - `sw.js`: service worker sem vistar heimasíðuna og appið svo þau virki án nets.
 - `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`: nafn, litir og tákn appsins á heimaskjá. Appið opnast í `app/`.
 - `tolfraedi.html`: vísar á tölfræðisíðuna í appinu (`#tolfraedi`).
@@ -41,6 +41,8 @@ Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara �
 - **Leikmenn sem eru þegar komnir:** Haaland, Ronaldo, Messi, Salah, Vinícius Júnior (7 ára), Mbappé, Lamine Yamal, Bellingham, Harry Kane (9 ára) og Cole Palmer (7 ára). Veldu aðra leikmenn svo sögurnar endurtaki sig ekki.
 - **Orðakistan:** erfið orð eru merkt `{orð|skýring}` í textanum. Þau fara í orðabankann þegar barnið ýtir á þau.
 - **Atkvæðaskipting:** löng orð skiptast sjálfkrafa eftir reglunum í `sylRule`. Samsett orð þurfa orðamörk í `SYLB` (t.d. `'bíl|skúr'`) og erlend nöfn fasta skiptingu í `SYLF`. Farðu yfir skiptingu allra langra orða í nýrri sögu áður en hún er gefin út.
+- **Vatnslitabækur:** `bokSC('mappa','síða1 síða2 …',litur,{síða:()=>hitR(…)})` skráir allar senur bókarinnar (`v_<síða>` og kápuna `v_cv_<mappa>`). `LIFA` gefur mynd létta hreyfingu (snjór, regn, stjörnur, loftbólur eða fræ). Rétta snertisvæðið heitir `goal` og þarf að koma síðast, á eftir minnst einu röngu.
+- **Fróðleiksmoli:** `fact:['Vissir þú?','…']` á sögunni birtist á umbunarskjánum. Fyrirsögnin getur líka verið „Prófaðu heima“ eða „Mundu“.
 - **Sagnafjöldi:** tölurnar á heimasíðunni (`index.html`) telja ekki daga jóladagatalsins né Bankaránið.
 
 ## Þegar breytingar eru settar inn
@@ -51,8 +53,9 @@ Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara �
    - `const APPV=` í `app/index.html`, sem fylgir villutilkynningum.
 2. Ef heimasíðan breytist þarf líka að hækka númerið í `sw.js`.
 3. Ef sögum fjölgar þarf að uppfæra tölurnar á heimasíðunni (t.d. „89 sögur“) sem eru skrifaðar beint inn í `index.html`.
-4. Ef ný skrá á að virka án nets þarf að bæta henni í `CORE` í `sw.js`. Nýjar myndir í `app/myndir/` fara í `PICS`. Myndirnar eru geymdar í sérstöku safni sem helst á milli útgáfa, svo ef mynd er breytt þarf hún nýtt skráarnafn.
-5. Settu útgáfunúmerið í commit-skilaboðin, t.d. „… (útgáfa 63)“.
+4. Ef ný skrá á að virka án nets þarf að bæta henni í `CORE` í `sw.js`. Nýjar myndir í `app/myndir/` fara í `BOOKS` í `sw.js`, ein lína fyrir hverja möppu. Þær eru sóttar í rólegheitum eftir að appið er opnað og geymdar í sérstöku safni sem helst á milli útgáfa, svo ef mynd er breytt þarf hún nýtt skráarnafn.
+5. Nýjar sögur eru kynntar með `LIBNEWS` í `app/index.html`. Þær birtast í glugga þegar appið er opnað, á hillunni „Nýjar sögur“ og með merkinu „Nýtt“. Færðu eldri lotuna fremst í `LIBNEWS_PREV`.
+6. Settu útgáfunúmerið í commit-skilaboðin, t.d. „… (útgáfa 63)“.
 
 ## Keyra á eigin tölvu
 
