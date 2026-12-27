@@ -1473,10 +1473,11 @@ body.inread.rl-C{background:linear-gradient(180deg,#BFE3FF 0%,#E4F4FF 45%,#FFF6E
 body.rl-C #read .readhead{color:#2B4A6B}
 body.rl-C #read .readhead .rs{color:#1C3A5C}
 body.rl-C #rPage{display:none}
-body.rl-C #read .rprog{display:block;flex-basis:100%;order:-1;padding-right:min(240px,40vw)}
+body.rl-C #read .rprog{display:block;flex-basis:100%;min-width:0;order:-1;padding-right:min(240px,40vw)}
 body.rl-C .rpath{display:flex;align-items:center;gap:clamp(6px,1.6vw,18px);position:relative;flex-wrap:nowrap;max-width:620px}
 body.rl-C .rpath::before{content:"";position:absolute;left:18px;right:18px;top:50%;border-top:5px dotted #fff}
-body.rl-C .rst{position:relative;flex:0 1 34px;min-width:18px;width:34px;height:auto;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid #F2C14E;box-shadow:0 3px 0 #E3A92C;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#B07A10}
+body.rl-C .rst{position:relative;flex:0 1 34px;min-width:18px;width:34px;height:auto;aspect-ratio:1;line-height:1;border-radius:50%;background:#fff;border:3px solid #F2C14E;box-shadow:0 3px 0 #E3A92C;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#B07A10}
+@media (max-width:600px){body.rl-C #read .rprog{padding-right:0}}   /* í síma er stígurinn undir hnöppunum og má ná yfir alla breiddina */
 body.rl-C .rst.done{background:#FFD24D;color:#7A5200}
 body.rl-C .rst.end{border-color:#34C759;box-shadow:0 3px 0 #22A447}
 body.rl-C .rst.now{flex:none;width:54px;height:54px;border:3px solid #fff;box-shadow:0 0 0 4px #FF9500,0 6px 12px rgba(0,0,0,.18);overflow:hidden;background:#8CC8F5}
