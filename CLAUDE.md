@@ -42,7 +42,7 @@ Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara �
 - **Orðakistan:** erfið orð eru merkt `{orð|skýring}` í textanum. Þau fara í orðabankann þegar barnið ýtir á þau.
 - **Atkvæðaskipting:** löng orð skiptast sjálfkrafa eftir reglunum í `sylRule`. Samsett orð þurfa orðamörk í `SYLB` (t.d. `'bíl|skúr'`) og erlend nöfn fasta skiptingu í `SYLF`. Farðu yfir skiptingu allra langra orða í nýrri sögu áður en hún er gefin út.
 - **Vatnslitabækur:** `bokSC('mappa','síða1 síða2 …',litur,{síða:()=>hitR(…)})` skráir allar senur bókarinnar (`v_<síða>` og kápuna `v_cv_<mappa>`). `LIFA` gefur mynd létta hreyfingu (snjór, regn, stjörnur, loftbólur eða fræ). Rétta snertisvæðið heitir `goal` og þarf að koma síðast, á eftir minnst einu röngu.
-- **Fróðleiksmoli:** `fact:['Vissir þú?','…']` á sögunni birtist á umbunarskjánum. Fyrirsögnin getur líka verið „Prófaðu heima“ eða „Mundu“.
+- **Fróðleiksmoli:** `fact:['Vissir þú?','…']` á sögunni birtist á umbunarskjánum. Fyrirsögnin getur líka verið „Prófaðu heima“, „Prófaðu úti“ eða „Mundu“. Molarnir í eldri sögunum eru saman í einum lista á eftir sögulotunum.
 - **Sagnafjöldi:** tölurnar á heimasíðunni (`index.html`) telja ekki daga jóladagatalsins né Bankaránið.
 
 ## Þegar breytingar eru settar inn
