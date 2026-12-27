@@ -1437,21 +1437,24 @@ body.rl-A #read .readfoot .linkbtn{color:#F7E9D4}
 }
 
 /* B: Myndin í aðalhlutverki */
-body.inread.rl-B{background:var(--surface)}
+body.inread.rl-B{background:var(--surface);margin:0}
 body.inread.rl-B .app{max-width:none;padding:0}
-body.rl-B #read{position:relative;--bh:75vw}
+/* --bt er rýmið fyrir ofan myndina, --ih hæð myndarinnar og --rh hæð titilsins (mæld í renderPage). Í síma er titillinn fyrir
+   neðan myndina en á breiðari skjá vinstra megin við hnappana, svo hvorki titill né hnappar hylji það sem á að finna. */
+body.rl-B #read{position:relative;--sf:env(safe-area-inset-top,0px);--bt:calc(var(--sf) + 66px);--ih:60vw;--bh:calc(var(--bt) + var(--ih) + var(--rh,92px) + 24px)}
 body.rl-B #read .rprog{display:flex;gap:5px;order:4;flex-basis:100%;margin-top:2px}
 body.rl-B #read .rprog i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.5);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 body.rl-B #read .rprog i.on{background:#fff}
-body.rl-B #read .readhead{position:absolute;z-index:3;left:20px;right:20px;top:calc(var(--bh) - 18px);transform:translateY(-100%);color:#fff;margin:0;align-items:flex-end}
+body.rl-B #read .readhead{position:absolute;z-index:3;left:20px;right:20px;top:calc(var(--bt) + var(--ih) + 4px);color:#fff;margin:0;align-items:flex-end;pointer-events:none}
 body.rl-B #read .readhead .rs{color:#fff;font-size:1.7rem;text-shadow:0 2px 10px rgba(0,0,0,.4);flex-basis:100%;order:3}
 body.rl-B #rPage{order:1;background:none;box-shadow:none;color:#fff;padding:0;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 body.rl-B .rtime{order:2}
 body.rl-B #read .page{padding:0 20px 20px;max-width:none}
 body.rl-B #read .page>*{width:100%;max-width:800px;margin-inline:auto}
 body.rl-B #read .page>.illus{max-width:none;width:auto;margin:0 -20px;height:var(--bh);border-radius:0 0 34px 34px;aspect-ratio:auto;box-shadow:none;position:relative;background:var(--rlt,#DDEFE4)}
-body.rl-B #read .page>.illus>svg{height:100%}
-body.rl-B #read .page>.illus::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 60%,rgba(0,0,0,.5))}
+body.rl-B #read .page>.illus>:is(svg,.lfx){position:absolute;inset:auto;left:0;right:0;top:var(--bt);width:100%;height:var(--ih);border-radius:0;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 90%,transparent)}
+body.rl-B #read .page>.illus::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(8,14,28,.3),rgba(8,14,28,0) var(--bt),rgba(8,14,28,0) calc(var(--bt) + var(--ih)*.86),rgba(8,14,28,.62) calc(var(--bt) + var(--ih) + 8px),rgba(8,14,28,.72))}
+body.rl-B #read .illus .pbtn{bottom:auto;top:calc(var(--bt) + var(--ih) - 60px)}
 body.rl-B .readtools{background:var(--surface-2);box-shadow:none;width:fit-content!important;justify-self:start;margin-left:max(0px,calc((100% - 800px) / 2))!important;margin-right:auto!important}
 body.rl-B .choices{gap:12px}
 body.rl-B .choice{color:#fff!important;border-radius:20px;min-height:72px;font-weight:800;padding:16px 22px!important;box-shadow:0 5px 0 rgba(0,0,0,.16)!important;background:linear-gradient(160deg,#34C759,#1F9D4A)!important}
@@ -1459,10 +1462,19 @@ body.rl-B .choice.c1{background:linear-gradient(160deg,#A06BF2,#7444D6)!importan
 body.rl-B .choice.c2{background:linear-gradient(160deg,#3D8BFD,#1E5FD0)!important}
 body.rl-B .choice .ch-ic{display:none}
 body.rl-B .choice::after{border-color:#fff;opacity:.9}
+@media (min-width:700px){
+  body.rl-B #read{--bt:calc(var(--sf) + 92px);--ih:min(60vw,57vh);--bh:calc(var(--bt) + var(--ih))}
+  body.rl-B #read .readhead{top:calc(var(--sf) + 12px);left:26px;right:300px;gap:6px 12px}
+  body.rl-B #read .readhead .rs{font-size:1.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:2px}
+  body.rl-B #read .rprog{max-width:460px}
+  body.rl-B #read .page>.illus>:is(svg,.lfx){width:min(100%,calc(var(--ih)*5/3));margin:0 auto;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+  /* teiknaðar senur án verkefnis fylla allan borðann */
+  body.rl-B #read .page>.illus:not(.vatns,.tasking)>:is(svg,.lfx){top:0;width:100%;height:100%;-webkit-mask-image:none;mask-image:none}
+  body.rl-B #read .page>.illus::after{background:linear-gradient(180deg,rgba(8,14,28,.72),rgba(8,14,28,.6) calc(var(--bt) - 22px),rgba(8,14,28,0) calc(var(--bt) + 30px))}
+}
 @media (min-width:900px){
-  body.rl-B #read{--bh:min(58vh,46vw)}
-  body.rl-B #read .readhead{left:max(30px,calc(50vw - 400px));right:auto;width:min(800px,calc(100vw - 60px))}
-  body.rl-B #read .readhead .rs{font-size:2.3rem}
   body.rl-B #read .page{display:grid;grid-template-columns:minmax(0,1fr)!important;row-gap:18px}
   body.rl-B #read .page>*{grid-column:1!important}
   body.rl-B #read .page>.illus{position:relative!important;top:0!important;grid-row:auto!important}
@@ -1785,9 +1797,7 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
    „Myndin í aðalhlutverki“: myndin sést öll og mjúk, óskýr útgáfa af henni fyllir út í borðann. */
 body.rl-A #read .illus.vatns{--pd:clamp(18px,3.2vw,40px);border:0;border-radius:14px 14px 0 0;box-shadow:none;background:none;transform:none;max-width:none;margin:calc(var(--pd)*-1) calc(var(--pd)*-1) 0}
 body.rl-A #read .illus.vatns>:is(svg,.lfx){-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
-body.rl-B #read.vatns{--bh:calc(60vw + 66px)}
 body.rl-B #read .illus.vatns::before{content:"";position:absolute;inset:-34px;background:var(--img) 50% 70%/cover;filter:blur(22px) saturate(1.08)}
-body.rl-B #read .page>.illus.vatns>svg{position:relative;height:60vw;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
 @media (min-width:900px){
   body.inread:is(.rl-A,.rl-C,.rl-D,.rl-O) .app{max-width:1180px}
   body:is(.rl-C,.rl-D,.rl-O) #read.vatns .page{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}
@@ -1795,8 +1805,6 @@ body.rl-B #read .page>.illus.vatns>svg{position:relative;height:60vw;-webkit-mas
   body.rl-A #read .page>.illus.vatns>:is(svg,.lfx){
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
-  body.rl-B #read.vatns{--bh:min(62vh,50vw)}
-  body.rl-B #read .page>.illus.vatns>svg{height:100%;width:calc(var(--bh)*5/3);max-width:100%;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 }
 /* skoða myndina í fullri stærð */
 .pbtn{position:absolute;right:14px;bottom:14px;z-index:4;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#1C3A5C;display:grid;place-items:center;box-shadow:0 2px 10px rgba(10,20,40,.24);cursor:pointer}
@@ -8517,7 +8525,7 @@ bokSC('snjokarl5','sn1 sn2 sn3 sn4 sn5 sn6','#D7D8CE',{
 bokSC('flytur5','fl1 fl2 fl3 fl4 fl5 fl6','#D4D6C2',{
   fl3:()=>hitR('noi','Nói',295,112,42,78)+hitR('bolti','Boltinn',152,107,30,28)+hitR('goal','Steinninn á botninum',179,202,38,24),
   fl5:()=>hitR('noi','Nói',284,88,42,52)+hitR('depill','Depill',330,168,44,52)+hitR('skeid','Skeiðin',172,206,40,18)+hitR('goal','Eplið sem flýtur',160,130,34,30)});
-bokSC('lamb5','la1 la2 la3 la4 la5 la6','#D2C6B3',{
+bokSC('lamb5','la1 la2 la3 la4 la5 la6','#D3C7B3',{
   la2:()=>hitR('lamb1','Hvíta lambið',95,160,52,48)+hitR('lamb2','Hvíta lambið',314,160,52,48)+hitR('goal','Lukka sem er svört í framan',204,154,54,60)});
 bokSC('tungl5','tu1 tu2 tu3 tu4 tu5 tu6','#95A2B5',{
   tu2:()=>hitR('fjall','Fjallið',84,104,46,38)+hitR('fjall2','Fjallið',318,106,46,36)+hitR('bill','Bíllinn',241,180,56,36)+hitR('goal','Tunglið',196,48,32,32)});
@@ -8557,7 +8565,7 @@ bokSC('hakarl9','ha1 ha2 ha3 ha4 ha5 ha6 ha7','#E3E8DC');
 bokSC('kafbatur9','kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9','#E3E8DC');
 bokSC('ormur9','or1 or2 or3 or4 or5a or6a or5b or6b or7 or8','#E3E8DC');
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97]};
+const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
@@ -9505,6 +9513,9 @@ const SECTIONS=['welcome','onb','tour','ready','guide','mapall','legal','start',
 const RLOOKS=[['A','Opin bók','Sagan lítur út eins og myndabók: myndin á annarri síðunni og textinn á hinni, með stórum skrautstaf.'],['B','Myndin í aðalhlutverki','Myndin fyllir hálfan skjáinn og textinn er á hvítu spjaldi við hliðina. Strik efst sýna hvaða síðu barnið er á.'],['C','Ævintýrastígur','Stígur efst með einum steini fyrir hverja síðu og mynd af barninu þar sem það er statt. Textinn er á stílabókarblaði.'],['D','Rólegt og einbeitt','Mjúkir litir úr myndinni, línan sem barnið les er lýst upp og öll lestrartólin eru undir Aa. Hringur sýnir hve langt barnið er komið.'],['O','Upprunalegt','Upprunalega útlitið á lesskjánum.']];
 const rlook=p=>{const v=p&&p.settings&&p.settings.rlook;return RLOOKS.some(x=>x[0]===v)?v:'A'};
 const rulerOn=()=>!!(PR&&(PR.settings.ruler??(rlook(PR)==='D')));
+// Hæð titilsins í útliti B, svo myndaborðinn viti hve mikið pláss þarf undir myndinni (--rh)
+function rhSet(){const h=document.querySelector('#read .readhead').offsetHeight;if(h)$('read').style.setProperty('--rh',h+'px')}
+if('ResizeObserver' in window)new ResizeObserver(rhSet).observe(document.querySelector('#read .readhead'));
 function rlApply(){const b=document.body.classList;['A','B','C','D','O'].forEach(k=>b.remove('rl-'+k));b.add('rl-'+rlook(PR))}
 function rlProgHTML(k,n,tot){
   if(k==='B')return Array.from({length:Math.min(tot,24)},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
@@ -9705,8 +9716,7 @@ function renderPage(){
   fig.innerHTML=svgWrap(drawScene(p.scene,run.story),p.task?'':p.ev?'Mynd: '+esc(pers(p.ev)):'Mynd úr sögunni')+lifa(p.scene);
   {const m=/href="(myndir\/[^"]+)"/.exec(fig.innerHTML);fig.classList.toggle('vatns',!!m);$('read').classList.toggle('vatns',!!m);if(m){fig.style.setProperty('--img',`url("${m[1]}")`);fig.insertAdjacentHTML('beforeend',`<button type="button" class="pbtn" data-big="${m[1]}" aria-label="Skoða myndina í fullri stærð">${BIGIC}</button>`)}}
   {rlApply();const k=rlook(PR),tot=st.len,n=p.end?tot:Math.max(1,Math.min(tot,st.book?p.ch:run.path.length));$('rProg').innerHTML=rlProgHTML(k,n,tot);
-    // Í B fyllir myndin borðann; á síðum með myndaverkefni er hún sýnd heil svo ekkert sem á að finna skerist af
-    if(k==='B'){const s=fig.querySelector('svg');if(s)s.setAttribute('preserveAspectRatio',p.task||fig.classList.contains('vatns')?'xMidYMid meet':'xMidYMid slice')}
+    if(k==='B')rhSet();
     if(k==='B'||k==='D')document.body.style.setProperty('--rlt',sceneTint(fig));
     $('rlAa').setAttribute('aria-expanded','false');$('page').classList.remove('aaopen');
     const bd=$('rBuddy');bd.hidden=!(k==='C'&&!p.end&&p.choices&&p.choices.length);if(!bd.hidden)bd.innerHTML=`<span class="avc">${avatarSVG(avId(PR))}</span><span class="bub">Hvað á að gera næst?</span>`;
