@@ -9715,11 +9715,11 @@ const PICSEEN=new Set();
 function nextPics(st,p){const go=()=>(p.choices||[]).forEach(c=>{const n=st.pages[c[1]],f=n&&SC[n.scene];if(!f)return;let h='';try{h=drawScene(n.scene,st.id)}catch(e){return}
   (h.match(/href="(myndir\/[^"]+)"/g)||[]).forEach(m=>{const u=m.slice(6,-1);if(PICSEEN.has(u))return;PICSEEN.add(u);const i=new Image();i.decoding='async';i.src=u})});
   if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1200});else setTimeout(go,300)}
-/* Myndir bókanna eru sóttar í rólegheitum svo þær séu til án nets, bækur lesandans fyrst (sjá sw.js) */
+/* Myndir bókanna eru sóttar í rólegheitum svo þær séu til án nets, bækur lesandans fyrst. Á farsímaneti bíða bækur annarra aldurshópa eftir þráðlausu neti (sjá sw.js) */
 if('serviceWorker' in navigator)window.addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.ready.then(r=>{
   const n=navigator.connection;if(!r.active||(n&&n.saveData))return;
-  const a=PR&&PR.age,ids=Object.values(STORIES).sort((x,y)=>(y.age===a)-(x.age===a)).map(s=>s.id);
-  r.active.postMessage({pics:['velkomin',...(xmasSeason()?['jol']:[]),...ids]})}).catch(()=>{}),4000));
+  const a=PR&&PR.age,bara=!!n&&n.type==='cellular',ids=Object.values(STORIES).filter(s=>!bara||s.age===a).sort((x,y)=>(y.age===a)-(x.age===a)).map(s=>s.id);
+  r.active.postMessage({bara,pics:['velkomin',...(xmasSeason()?['jol']:[]),...ids]})}).catch(()=>{}),4000));
 $('choices').addEventListener('click',e=>{
   const pb=e.target.closest('[data-pred]');if(pb){const o=run.predOpts[+pb.dataset.pred],right=run.predOpts.find(x=>x.ok);run.pred={page:run.predNext,ok:o.ok,guess:o.t,actual:right.t};run.path.push(run.predNext);renderPage();return}
   const b=e.target.closest('.choice');if(!b)return;commitPage();

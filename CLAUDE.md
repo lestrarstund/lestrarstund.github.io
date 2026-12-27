@@ -8,7 +8,7 @@ Allur texti sem notendur sjá er á íslensku. Skrifaðu nýjan texta, athugasem
 
 - `index.html`: heimasíðan á lestrarstund.github.io, með „Opna appið“ og „Sækja appið“. Myndirnar hennar eru í `assets/`.
 - `app/index.html`: allt appið í einni skrá (útlit, sögur, myndir og virkni). Opnast á `/app/`.
-- `app/myndir/`: vatnslitamyndir (WebP, 1600×960), ein mappa fyrir hverja bók (`jol/` fyrir dagatalið, `velkomin/` fyrir velkomna- og upphafsskjáinn). Senan sýnir myndina með `mynd()` og snertisvæðin eru merkt með `hitR()`. Í nýrri bókum er líka `kapa.webp` (520×312) fyrir bókasafnið.
+- `app/myndir/`: vatnslitamyndir (WebP, 1600×960 eða 1440×864), ein mappa fyrir hverja bók (`jol/` fyrir dagatalið, `velkomin/` fyrir velkomna- og upphafsskjáinn). Senan sýnir myndina með `mynd()` og snertisvæðin eru merkt með `hitR()`. Í nýrri bókum er líka `kapa.webp` (520×312) fyrir bókasafnið.
 - `sw.js`: service worker sem vistar heimasíðuna og appið svo þau virki án nets.
 - `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`: nafn, litir og tákn appsins á heimaskjá. Appið opnast í `app/`.
 - `tolfraedi.html`: vísar á tölfræðisíðuna í appinu (`#tolfraedi`).

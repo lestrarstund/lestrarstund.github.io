@@ -39,14 +39,15 @@ self.addEventListener('activate',e=>{const keep=new Set(PICS.map(u=>new URL(u,lo
     .then(()=>self.clients.claim()))});
 // Myndirnar eru sóttar í rólegheitum eftir að appið er opnað, tvær í einu, svo þær tefji hvorki uppsetningu né lestur.
 // Appið sendir {pics:[möppur]} með bókum lesandans fremst í röðinni. Það sem ekki næst er sótt næst þegar appið er opnað.
+// Á farsímaneti (bara:true) eru aðeins sóttar möppurnar sem eru nefndar.
 let loading=null;
-const loadPics=first=>loading||(loading=caches.open(PV).then(async c=>{
+const loadPics=(first,bara)=>loading||(loading=caches.open(PV).then(async c=>{
   const have=new Set((await c.keys()).map(k=>k.url)),rank=u=>{const i=first.indexOf(u.split('/')[3]);return i<0?999:i};
-  const left=PICS.filter(u=>!have.has(new URL(u,location).href)).sort((a,b)=>rank(a)-rank(b));let miss=0;
+  const left=PICS.filter(u=>!have.has(new URL(u,location).href)&&(!bara||rank(u)<999)).sort((a,b)=>rank(a)-rank(b));let miss=0;
   const next=async()=>{while(left.length&&miss<4){const u=left.shift();await c.add(u).catch(()=>{miss++})}};
   await Promise.all([next(),next()]);
 }).catch(()=>{}).then(()=>{loading=null}));
-self.addEventListener('message',e=>{if(e.data&&Array.isArray(e.data.pics))e.waitUntil(loadPics(e.data.pics))});
+self.addEventListener('message',e=>{if(e.data&&Array.isArray(e.data.pics))e.waitUntil(loadPics(e.data.pics,!!e.data.bara))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
   if(u.origin===location.origin&&u.pathname.includes('/myndir/')){
