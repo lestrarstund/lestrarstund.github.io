@@ -3238,18 +3238,6 @@ const SC={
   /* Erling Haaland */
   /* Cristiano Ronaldo */
   /* Lionel Messi */
-  m_rosario:()=>bgTown()+kid(110,232,.7,{...M_KID,hairGrad:'gHairB',jersey:'gRedKit'})+kid(290,232,.68,{...M_KID,jersey:'gSailor'})+kid(200,232,.48,{...M_KID,arms:'up'})+ball(240,230,8),
-  m_celia:()=>bgGarden()+hit('sky','Himinninn',`<circle cx="220" cy="52" r="34" fill="#fff" fill-opacity=".01"/><path d="${starPath(14,6)}" transform="translate(220 52)" fill="#FFE45C" stroke="#F5A800" stroke-width="2"/>`,220,52,34)+hit('ball','Boltinn',ball(170,228,11),170,226,24)+hit('flowers','Blómin',[[338,222,'#FF8BC7'],[356,214,'#FFE45C'],[374,224,'#C3B0FF']].map(([a,b,c])=>`<path d="M${a} ${b+16} V${b}" stroke="#3E9E4A" stroke-width="2.5"/><circle cx="${a}" cy="${b}" r="7" fill="${c}"/><circle cx="${a}" cy="${b}" r="2.5" fill="#fff"/>`).join(''),356,222,28)+kid(270,232,.88,{...AMMA,arms:'wave'})+kid(126,232,.48,M_KID),
-  m_newells:()=>bgGarden()+clothesline(60)+hit('blue','Blá treyja',shirt(150,90,1.15,'url(#gSailor)'),150,92,32)+hit('newells','Rauð og svört treyja',shirt(240,92,1.15,'url(#pNewells)'),240,94,32)+hit('green','Græn treyja',shirt(330,90,1.15,'url(#gGreen)'),330,92,32)+kid(110,232,.5,{...M_KID,arms:'wave'}),
-  m_small:()=>bgGarden()+kid(110,232,.66,{...M_KID,hairGrad:'gHairB',jersey:'gRedKit'})+kid(180,232,.64,{...M_KID,skin:'t',jersey:'gSailor'})+kid(250,232,.62,{...M_KID,hairGrad:'gHairY',jersey:'gGreen'})+kid(320,232,.44,{...M_KID,jersey:'pNewells'}),
-  m_napkin:()=>bgCafe()+hit('cup','Bolli',teacup(110,184),110,170,26)+hit('plate','Diskur',`<g transform="translate(196 184)"><ellipse rx="34" ry="10" fill="#fff" stroke="#C9CBD3" stroke-width="1.5"/>${bread(0,-2,.6)}</g>`,196,178,32)+hit('napkin','Servíetta',napkin(290,178),290,178,38),
-  m_masia:()=>`${sky()}${cloud(70,36,.7)}<path d="M0 196 Q200 184 400 196 V240 H0Z" fill="url(#gGrass)"/>`+masia(200,204)+kid(70,234,.5,{...M_KID,jersey:'pBarca',shorts:'gSailor',arms:'wave'})+kid(330,234,.55,{...M_KID,hairGrad:'gHairB',jersey:'pBarca',shorts:'gSailor'})+kid(372,234,.55,{...M_KID,skin:'t',hairGrad:'gHairB',jersey:'pBarca',shorts:'gSailor'})+ball(110,232,8),
-  m_piggy:()=>bgStadium()+kid(214,140,.62,{...M_KID,jersey:'pBarca',shorts:'gSailor',arms:'up'})+kid(210,232,1,{...DINHO,arms:'reach'}),
-  m_barca:()=>bgStadium()+banner(300,30,'672 MÖRK',130)+kid(190,230,.92,{...MESSI,jersey:'pBarca',shorts:'gSailor',arms:'up'}),
-  m_arg:()=>bgStadium()+flag(40,140,1,'ar')+flag(330,140,1,'ar')+kid(200,230,.92,{...MESSI,jersey:'pArg',shorts:'gBlack',armband:'#FFFFFF',arms:'wave'}),
-  m_ballon:()=>bgStage()+[56,92,128,164,246,282,318,354].map(a=>goldBall(a,198,.9)).join('')+kid(205,228,.9,{...MESSI,jersey:'gNavy',shorts:'gNavy',arms:'wave'}),
-  m_wc22:()=>bgStadium()+confetti(12,46)+kid(200,230,.92,{...MESSI,jersey:'pArg',shorts:'gBlack',armband:'#FFFFFF',arms:'up',raw:cup(0,-186,.7)}),
-  m_miami:()=>bgStadium({sky:'gMiamiSky',palms:true})+kid(200,230,.92,{...MESSI,jersey:'gPink',shorts:'gBlack',arms:'up'}),
 };
 
 /* ================= 9 ára: hlutir og persónur ================= */
@@ -4264,7 +4252,7 @@ const STORIES={
   c_e3:P('Í dag spilar Cristiano með liðinu Al-Nassr í Sádi-Arabíu. Þar er hann í gulri treyju. Hann er orðinn meira en fertugur. Flestir fótboltamenn eru hættir á þeim aldri, en Cristiano æfir enn á hverjum degi.','c_nassr',
     null,['Með hvaða liði spilar Cristiano í dag?',['Al-Nassr','Sporting','Bryne']],'Cristiano spilar enn eftir fertugt',{end:'Enn að spila'}),
  }},
- messi:{id:'messi',group:'b',title:'Lionel Messi',label:'Sönn saga',thumb:'m_wc22',start:'m1',pages:{
+ messi:{id:'messi',group:'b',title:'Lionel Messi',label:'Sönn saga',thumb:'v_cv_messi',start:'m1',pages:{
   m1:P('Þetta er sönn saga um Lionel Messi. Hann fæddist árið 1987 í borginni Rosario í Argentínu. Allir kalla hann Leo. Hann á tvo eldri bræður. Þeir spiluðu oft fótbolta saman úti á götu.','m_rosario',
     [['Lesa um ömmu hans','m2a'],['Lesa um fyrsta stóra liðið hans','m2b']],['Í hvaða landi fæddist Leo?',['Argentínu','Spáni','Noregi']],'Leo fæðist í Rosario í Argentínu'),
   m2a:P('Amma hans Leo hét Celia. Hún fór með hann á fótboltaæfingar. Hún bað þjálfarann að leyfa Leo að spila, þótt hann væri minnstur. Í dag bendir Leo upp til himins þegar hann skorar. Þannig minnist hann ömmu sinnar.','m_celia',
@@ -8540,12 +8528,16 @@ bokG('haaland','h_leeds h_jump h_bryne h_molde h_sports h_salzburg h_yellow h_ci
   h_jump:()=>[[178,'1 m','m100'],[248,'1,63 m','m163'],[318,'2 m','m200']].map(([x,l,id])=>dropZ(id,`Merkið ${l}`,x,210,25,`<path d="M${x} 186 V232" stroke="#8A5A2B" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/><rect x="${x-27}" y="162" width="54" height="23" rx="4" fill="#FFFDF4" stroke="#5B4030" stroke-width="1.6"/><text x="${x}" y="179" text-anchor="middle" font-family="Baloo 2, Trebuchet MS, sans-serif" font-weight="800" font-size="15" fill="#5B3A1E">${l}</text>`)).join('')+rv(`<g transform="translate(248 214)" fill="#B98F55" fill-opacity=".75"><ellipse cx="-5" cy="-4" rx="8" ry="4"/><ellipse cx="7" cy="6" rx="8" ry="4"/></g>`)+dragI('flag','Fáni',`<g transform="translate(100 224)"><path d="M0 4 V-34" stroke="#5B4030" stroke-width="3.4" stroke-linecap="round"/><path d="M1.5 -34 Q12 -39 27 -31 Q15 -26 1.5 -18Z" fill="#D9483B" stroke="#5B2A22" stroke-width="1.4" stroke-linejoin="round"/></g>`,110,208),
   h_bryne:()=>hitR('blue','Strákur í bláum búningi',138,135,34,84)+hitR('green','Strákur í grænum búningi',266,135,34,84)+hitR('red','Strákur í rauðum búningi',202,135,32,84),
   h_city:()=>hitR('n10','Treyja númer 10',77,82,54,58)+hitR('n7','Treyja númer 7',333,82,54,58)+hitR('n9','Treyja númer 9',203,82,56,58)});
+bokG('messi','m_rosario m_celia m_newells m_small m_napkin m_masia m_piggy m_barca m_arg m_ballon m_wc22 m_miami','#CFCAC3',{
+  m_celia:()=>hitR('ball','Boltinn',52,205,30,28)+hitR('flowers','Blómin',345,205,58,38)+hitR('sky','Himinninn',200,42,196,40),
+  m_newells:()=>hitR('blue','Blá treyja',83,88,56,54)+hitR('green','Græn treyja',323,88,60,54)+hitR('newells','Rauð og svört treyja',200,92,58,50),
+  m_napkin:()=>hitR('cup','Bolli',78,125,48,38)+hitR('plate','Diskur',357,118,40,36)+hitR('napkin','Servíetta',200,172,86,42)});
 bokG('ronaldo','c_madeira c_bee c_birds c_lisbon c_train c_united c_siuu c_real c_portugal c_ballon c_euro c_nassr','#CDC5BA',{
   c_bee:()=>hitR('butterfly','Fiðrildi',74,121,54,50)+hitR('ladybug','Maríuhæna',338,176,48,46)+hitR('bee','Býfluga',196,159,42,37),
   c_birds:()=>hitR('sparrow','Spörfugl',61,160,42,34)+hitR('duck','Önd',330,140,60,56)+hitR('swallow','Svala',193,140,62,54),
   c_lisbon:()=>hitR('red','Rauð treyja',120,61,38,45)+hitR('blue','Blá treyja',293,60,40,46)+hitR('sport','Treyja með grænum og hvítum röndum',200,65,40,42)});
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={c_united:['regn',18],h_treble:['konfetti',16],h_leeds:['regn',20],b9_ligue:['konfetti',18],b9_cl:['regn',24],b9_wc22:['konfetti',14],b9_wc18:['regn',26],y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
+const LIFA={c_united:['regn',18],m_piggy:['konfetti',16],m_wc22:['gull',20],h_treble:['konfetti',16],h_leeds:['regn',20],b9_ligue:['konfetti',18],b9_cl:['regn',24],b9_wc22:['konfetti',14],b9_wc18:['regn',26],y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{

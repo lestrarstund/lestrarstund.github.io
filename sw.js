@@ -33,6 +33,7 @@ const BOOKS={
   stafir1:'bak1 bak2 k_api k_blad k_el k_anamadkur k_is k_ostur k_thyrla k_bolti k_peysa k_diskur k_vettlingur k_gulrot k_ugla k_epli k_aer k_mus k_iglu k_tre k_sol k_fiskur k_hus k_jardarber k_lykill k_lax k_kottur k_nammi k_yddari k_olifa k_regnhlif k_ond k_ur k_ysa',
   mbappe:'kapa b9_bondy b9_poster b9_coach b9_academy b9_map b9_monaco b9_psg b9_wc18 b9_wc22 b9_real b9_boot b9_kids b9_speed b9_lang b9_france b9_celebrate b9_cl b9_ligue',
   haaland:'kapa h_leeds h_jump h_bryne h_molde h_sports h_salzburg h_yellow h_city h_norway h_treble h_wc h_zen',
+  messi:'kapa m_rosario m_celia m_newells m_small m_napkin m_masia m_piggy m_barca m_arg m_ballon m_wc22 m_miami',
   ronaldo:'kapa c_madeira c_bee c_birds c_lisbon c_train c_united c_siuu c_real c_portugal c_ballon c_euro c_nassr',
 };
 const BID=3500;
