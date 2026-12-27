@@ -1118,7 +1118,7 @@ body.dys[data-tint="cream"]{--dysbg:#FBF1D3}body.dys[data-tint="blue"]{--dysbg:#
 .wprog{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
 .wpb{width:140px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.wpb i{display:block;height:100%;border-radius:5px;background:var(--accent)}
 .wmapbig{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#CFEBF8;padding-top:44px}
-.wmapbig svg{display:block;width:100%;height:auto}
+.wmapbig svg{display:block;width:100%;height:auto;overflow:visible}
 .wmapbig .mpin{width:44px;height:44px}
 .wstop.vis{cursor:pointer}.wstop.vis:hover circle:last-child,.wstop.vis:focus circle:last-child{stroke:#FFD84A}
 .wstop:focus{outline:none}
@@ -1297,7 +1297,7 @@ button.wps{cursor:pointer}
 #mapall .phead{flex-direction:row-reverse;justify-content:flex-end;gap:14px}
 .mamaps{display:grid;gap:14px}
 .mamap{position:relative;border-radius:16px;overflow:hidden;background:#CFEBF8}
-.mamap svg{display:block;width:100%;height:auto}
+.mamap svg{display:block;width:100%;height:auto;overflow:visible}
 .mamap.ice{aspect-ratio:400/290;width:100%;max-width:640px;margin-inline:auto}
 .mamap.ice svg{height:100%}
 .mamap.wld{padding-top:40px}
@@ -5491,7 +5491,7 @@ const SOLVI={c:RZ.teal,hs:'short',hair:'#3A2A1A'},KENNARI={adult:true,c:RZ.orang
 const rzIceland=(x,y,s=1,fill='#B7C77A')=>{const d='M'+ISLCOAST.map(([a,b])=>PX(a,b).map(f1).join(' ')).join(' L')+'Z';return `<g transform="translate(${x} ${y}) scale(${s})">${rp(d,fill,{w:2.4})}</g>`};
 Object.assign(SC,{
   sci_fl1:()=>rzBg('#E9EEF2')+rp('M0 110 H160 L180 240 H0Z','#5A6070')+rp('M240 130 H400 V240 H230Z','#7A808E')+rzDots('M0 110 H160 L180 240 H0Z')+rp('M160 170 Q200 160 236 170 L230 240 H180Z','#3FC1D6')+rp('M170 196 Q200 190 232 196 L228 240 H184Z','#1F8FC0',{line:false})+rp('M0 110 H160 V116 H0Z',RZ.green,{line:false})+rp('M240 130 H400 V136 H240Z',RZ.green,{line:false})+rzKid(70,112,.75,{...SOLVI,arms:'point'})+rzKid(120,112,.75,{...KENNARI})+rzCloud(300,50,.9)+rzArrow(150,96,110,96,RZ.orange)+rzArrow(250,110,290,110,RZ.orange)+rzEnd,
-  sci_fl2:()=>rzBg('#EEF1F4')+rzIceland(40,8,.78)+hit('goal','Sprungan á milli flekanna',`<g transform="translate(40 8) scale(.78)">${rzLine('M'+[[-22.8,63.75],[-21.2,64.2],[-20.2,64.55],[-18.8,64.75],[-17.6,65.1],[-16.9,65.6],[-16.6,66.2]].map(([a,b])=>PX(a,b).join(' ')).join(' L'),RZ.red,6,'9 7')}</g>`,190,110,46)+`<g transform="translate(350 190)">${rp(rzE(0,0,26,32),RZ.white)}${rzLine('M-18 -10 L-4 -4 L-8 10 L6 14 M4 -26 L0 -4 L14 2',RZ.navy,1.6)}</g>`+rzT(70,40,'N-AMERÍKA',10,RZ.blue)+rzT(330,40,'EVRASÍA',10,RZ.blue)+rzEnd,
+  sci_fl2:()=>rzBg('#EEF1F4')+rzIceland(40,8,.78)+hit('goal','Sprungan á milli flekanna',`<g transform="translate(40 8) scale(.78)">${rzLine('M'+[[-22.8,63.75],[-21.2,64.2],[-20.2,64.55],[-18.8,64.75],[-17.6,65.1],[-16.9,65.6],[-16.6,66.2]].map(([a,b])=>PX(a,b).join(' ')).join(' L'),RZ.red,6,'9 7')}</g>`,190,110,46)+`<g transform="translate(350 190)">${rp(rzE(0,0,26,32),RZ.white)}${rzLine('M-18 -10 L-4 -4 L-8 10 L6 14 M4 -26 L0 -4 L14 2',RZ.navy,1.6)}</g>`+rzT(185,98,'N-AMERÍKA',11,RZ.navy)+rzT(290,126,'EVRASÍA',11,RZ.navy)+rzLine('M208 112 H162 M162 112 l8 -5 M162 112 l8 5 M267 140 H313 M313 140 l-8 -5 M313 140 l-8 5',RZ.navy,2.4)+rzEnd,
   sci_fl3:()=>rzBg('#DCE9F6')+rp('M0 0 Q60 40 50 120 Q40 200 0 240Z','#B7C77A')+rp('M400 0 Q330 60 350 120 Q370 200 400 240Z','#B7C77A')+rzLine('M200 0 L210 40 L190 80 L206 120 L194 160 L208 200 L198 240',RZ.red,4)+`<g>${rp(rzE(204,40,12,8),'#E6EDC8')}${rzT(204,26,'ÍSLAND',9)}</g>`+rzArrow(170,130,110,130,RZ.orange,3)+rzArrow(230,130,290,130,RZ.orange,3)+rzT(90,210,'N-AMERÍKUFLEKINN',10,RZ.navy)+rzT(310,210,'EVRASÍUFLEKINN',10,RZ.navy)+rzEnd,
   sci_fl4:()=>rzBg('#F4EFE6')+`<g transform="translate(170 150) rotate(-10)">${rp('M-70 70 Q-80 10 -40 -20 L-30 -90 Q-20 -104 -8 -90 L0 -30 Q10 -40 30 -30 Q40 -10 30 20 Q20 60 -10 80Z','#F4C7A1')}${rp('M-30 -90 Q-20 -104 -8 -90 L-10 -70 Q-20 -76 -28 -70Z','#F4C7A1',{line:false})}</g>`+hit('goal','Nöglin á þumlinum',`<g transform="translate(170 150) rotate(-10)">${rp('M-27 -86 Q-19 -98 -11 -86 L-12 -74 Q-19 -78 -26 -74Z','#FFE1E8',{w:1.4})}</g>`,154,66,18)+`<g transform="translate(300 60)">${rp('M0 0 h24 v150 h-24Z',RZ.yellow)}${Array.from({length:16},(_,i)=>rzLine(`M0 ${i*10} h${i%5?8:14}`,RZ.navy,1.4)).join('')}</g>`+rzT(340,140,'2 cm',16,RZ.orange,'start')+rzT(340,160,'á ári',12,RZ.navy,'start')+rzEnd,
   sci_fl5:()=>rzBg('#EEF1F4')+rp('M0 80 H180 L170 140 H0Z','#7A808E')+rp('M220 80 H400 V140 H230Z','#7A808E')+rp('M0 140 H400 V240 H0Z','#C98A5A',{line:false})+rp('M170 140 L180 80 H220 L230 140Z','#FF7E3A')+rp('M150 240 Q200 150 250 240Z',RZ.red)+rzArrow(200,230,200,150,RZ.yellow,3)+rzArrow(120,110,60,110,RZ.navy,3)+rzArrow(280,110,340,110,RZ.navy,3)+rzKid(200,82,.5,{...SOLVI})+rzT(90,30,'N-AMERÍKA',11,RZ.blue)+rzT(310,30,'EVRASÍA',11,RZ.blue)+rzT(200,200,'KVIKA',12,RZ.white)+rzEnd,
