@@ -8516,7 +8516,8 @@ bokSC('flytur5','fl1 fl2 fl3 fl4 fl5 fl6','#D4D6C2',{
   fl3:()=>hitR('noi','Nói',295,112,42,78)+hitR('bolti','Boltinn',152,107,30,28)+hitR('goal','Steinninn á botninum',179,202,38,24),
   fl5:()=>hitR('noi','Nói',284,88,42,52)+hitR('depill','Depill',330,168,44,52)+hitR('skeid','Skeiðin',172,206,40,18)+hitR('goal','Eplið sem flýtur',160,130,34,30)});
 bokSC('lamb5','la1 la2 la3 la4 la5 la6','#E3E8DC');
-bokSC('tungl5','tu1 tu2 tu3 tu4 tu5 tu6','#E3E8DC');
+bokSC('tungl5','tu1 tu2 tu3 tu4 tu5 tu6','#95A2B5',{
+  tu2:()=>hitR('fjall','Fjallið',84,104,46,38)+hitR('fjall2','Fjallið',318,106,46,36)+hitR('bill','Bíllinn',241,180,56,36)+hitR('goal','Tunglið',196,48,32,32)});
 bokSC('kindin7','ki1 ki2 ki3 ki4 ki5 ki6','#E3E8DC');
 bokSC('bakka7','ba1 ba2 ba3 ba4 ba5 ba6a ba7a ba6b ba7b','#E3E8DC');
 bokSC('bessadyr7','be1 be2 be3 be4 be5 be6 be7','#E3E8DC');
@@ -8532,7 +8533,7 @@ bokSC('hakarl9','ha1 ha2 ha3 ha4 ha5 ha6 ha7','#E3E8DC');
 bokSC('kafbatur9','kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9','#E3E8DC');
 bokSC('ormur9','or1 or2 or3 or4 or5a or6a or5b or6b or7 or8','#E3E8DC');
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24]};
+const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
@@ -9707,11 +9708,12 @@ function renderPage(){
 }
 /* ---------- Lifandi myndir (útgáfa 72) ----------
    Létt hreyfing ofan á teiknuðum myndum: snjór, bylur, regn, stjörnur, loftbólur eða frjókorn. LIFA (í sögukaflanum) segir hvaða
-   senur fá hana: [tegund, fjöldi, efst %, neðst %]. Hvert korn er eigið lag, svo myndin sjálf er ekki teiknuð upp á nýtt, og lagið hverfur
+   senur fá hana: [tegund, fjöldi, efst %, neðst %, vinstri %, hægri %]. Ef vinstri talan er hærri en sú hægri lenda kornin báðum megin
+   við bilið á milli þeirra (t.d. stjörnur hvor sínum megin við tunglið). Hvert korn er eigið lag, svo myndin sjálf er ekki teiknuð upp á nýtt, og lagið hverfur
    ef stýrikerfið er stillt á minni hreyfingu. */
-function lifa(id){const L=LIFA[id];if(!L)return '';const [k,n,y0=0,y1=100]=L,r=rng(n*31+id.length*7+id.charCodeAt(id.length-1)),R=(a,b)=>f1(a+r()*(b-a));
+function lifa(id){const L=LIFA[id];if(!L)return '';const [k,n,y0=0,y1=100,x0=-2,x1=100]=L,r=rng(n*31+id.length*7+id.charCodeAt(id.length-1)),R=(a,b)=>f1(a+r()*(b-a)),X=()=>x1<x0?f1((x0+r()*(x1+100-x0))%100):R(x0,x1);
   const D={snjor:[9,17],bylur:[1.6,3],regn:[.7,1.2],stjornur:[2.6,5.5],bolur:[6,11],frae:[12,22]}[k];
-  return `<div class="lfx ${k}" aria-hidden="true" style="--lh:${Math.round((fig.clientHeight||400)+30)}px">${Array.from({length:n},()=>{const d=+R(...D);return `<i style="left:${R(-2,100)}%;top:${k==='stjornur'||k==='bolur'?R(y0,y1)+'%':'-14px'};--s:${R(.6,1.5)};--x:${R(-26,34)}px;animation-duration:${d}s;animation-delay:-${f1(r()*d)}s"></i>`}).join('')}</div>`}
+  return `<div class="lfx ${k}" aria-hidden="true" style="--lh:${Math.round((fig.clientHeight||400)+30)}px">${Array.from({length:n},()=>{const d=+R(...D);return `<i style="left:${X()}%;top:${k==='stjornur'||k==='bolur'?R(y0,y1)+'%':'-14px'};--s:${R(.6,1.5)};--x:${R(-26,34)}px;animation-duration:${d}s;animation-delay:-${f1(r()*d)}s"></i>`}).join('')}</div>`}
 /* ---------- Skoða myndina í fullri stærð ---------- */
 /* Hnappur á vatnslitamyndunum (birtist þegar myndaverkefnið er leyst). Í lóðréttri stöðu fyllir myndin hæðina og er flett til hliðar. */
 const BIGIC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
