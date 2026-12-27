@@ -8501,7 +8501,11 @@ Object.assign(STORIES,{
 /* Hver bók er mappa í app/myndir/ með einni mynd fyrir hverja síðu og kapa.webp fyrir bókasafnið. bokSC skráir senurnar;
    hlutir sem á að finna eru merktir með hitR og LIFA gefur sumum myndunum létta hreyfingu (sjá „Lifandi myndir“). */
 const bokSC=(bok,sidur,bg,yfir={})=>{for(const k of sidur.split(' '))SC['v_'+k]=()=>mynd(`${bok}/${k}.webp`,0,bg)+(yfir[k]?yfir[k]():'');SC['v_cv_'+bok]=()=>mynd(`${bok}/kapa.webp`,0,bg)};
-bokSC('fra5','fr1 fr2 fr3 fr4 fr5 fr6','#E3E8DC');
+bokSC('fra5','fr1 fr2 fr3 fr4 fr5 fr6','#D9D8C9',{
+  fr1:()=>hitR('una','Una',188,78,44,52)+hitR('husid','Húsið',322,48,64,34)+hitR('kisa','Kisa',324,178,50,54)+hitR('goal','Potturinn með moldinni',121,188,60,44),
+  fr2:()=>hitR('una','Una',146,56,42,50)+hitR('pottur','Potturinn',196,192,46,42)+hitR('kisa','Kisa',322,187,46,52)+hitR('goal','Kannan',164,137,30,24),
+  fr4:()=>hitR('una','Una',196,58,70,48)+hitR('pottur','Potturinn',182,186,66,42)+hitR('kisa','Kisa',322,168,56,64)+hitR('goal','Græna spíran',181,126,38,25),
+  fr5:()=>hitR('una','Una',300,150,52,82)+hitR('planta','Plantan',112,96,62,72)+hitR('pottur','Potturinn',110,206,40,30)+hitR('goal','Kisa',188,190,42,46)});
 bokSC('krummi5','kr1 kr2 kr3 kr4 kr5 kr6','#E3E8DC');
 bokSC('snjokarl5','sn1 sn2 sn3 sn4 sn5 sn6','#E3E8DC');
 bokSC('flytur5','fl1 fl2 fl3 fl4 fl5 fl6','#E3E8DC');
@@ -8522,7 +8526,7 @@ bokSC('hakarl9','ha1 ha2 ha3 ha4 ha5 ha6 ha7','#E3E8DC');
 bokSC('kafbatur9','kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9','#E3E8DC');
 bokSC('ormur9','or1 or2 or3 or4 or5a or6a or5b or6b or7 or8','#E3E8DC');
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={};
+const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
