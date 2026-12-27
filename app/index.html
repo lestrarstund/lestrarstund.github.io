@@ -6801,7 +6801,7 @@ ft_rh12:()=>rhRoom(9)+wardrobe(80,200,.95,{})+g(80,200,.95,`<path d="M-30 -110 L
 /* Grísirnir þrír · 7–8 ára */
 ft_pg1:()=>pgLand(7)+hit('straw','Hálmhúsið',strawH(70,196,.9),70,150,34)+hit('stick','Spýtuhúsið',stickH(196,192,.9),196,150,34)+hit('brick','Múrsteinahúsið',brickH(322,196,.95,{}),322,148,40)+pig(110,222,.5,{hat:'#F4C95D'})+pig(236,222,.5,{hat:'#7E5230'})+pig(370,224,.5,{hat:'#C2463A',fl:1}),
 ft_pg2:()=>pgLand(7)+wind(150,96,.9)+cWolf(80,200,.85,{blow:true})+[[250,80],[290,60],[320,100],[270,120],[340,70],[300,130]].map(([x,y],i)=>`<path d="M${x} ${y} l${10+(i%3)*4} ${-6+i%4*3}" stroke="#E9BE47" stroke-width="3.5" stroke-linecap="round"/>`).join('')+`<rect x="250" y="186" width="80" height="10" fill="#F5D46A" stroke="#2A1A12" stroke-width="2"/>`+pig(350,214,.55,{run:true,mouth:'o',scared:true,hat:'#F4C95D'}),
-ft_pg3:()=>pgLand(7)+cWolf(60,204,.7,{blow:true})+wind(110,110,.6)+[[150,90],[170,140],[190,70],[140,160]].map(([x,y],i)=>`<path d="M${x} ${y} l18 ${i%2?8:-8}" stroke="#7E5230" stroke-width="4" stroke-linecap="round"/>`).join('')+hit('door','Sterka hurðin á múrsteinahúsinu',`<path d="M300 200 V170 Q310 162 320 170 V200Z" fill="#7A4A26" ${OL}/>`,310,186,16)+brickH(310,200,1.05,{door:false})+`<path d="M300 200 V170 Q310 162 320 170 V200Z" fill="#7A4A26" ${OL}/><circle cx="316" cy="186" r="1.8" fill="#F2C14E"/>`+hit('window','Glugginn',`<g/>`,336,145,12)+hit('chimney','Strompurinn',`<g/>`,338,108,12)+pig(250,222,.48,{run:true,hat:'#F4C95D'})+pig(214,224,.48,{run:true,hat:'#7E5230'}),
+ft_pg3:()=>pgLand(7)+cWolf(60,204,.7,{blow:true})+wind(110,110,.6)+[[150,90],[170,140],[190,70],[140,160]].map(([x,y],i)=>`<path d="M${x} ${y} l18 ${i%2?8:-8}" stroke="#7E5230" stroke-width="4" stroke-linecap="round"/>`).join('')+brickH(310,200,1.05,{door:false})+hit('door','Sterka hurðin á múrsteinahúsinu',`<path d="M300 200 V170 Q310 162 320 170 V200Z" fill="#7A4A26" ${OL}/><circle cx="316" cy="186" r="1.8" fill="#F2C14E"/>`,310,184,18)+hit('window','Glugginn',`<g/>`,336,145,12)+hit('chimney','Strompurinn',`<g/>`,338,108,12)+pig(250,222,.48,{run:true,hat:'#F4C95D'})+pig(214,224,.48,{run:true,hat:'#7E5230'}),
 ft_pg4:()=>pgLand(7,{clouds:false})+brickH(220,214,1.6,{})+cWolf(250,72,.55,{arms:'up'})+`<path d="M150 214 L178 96 M168 214 L196 96" stroke="#8C5A32" stroke-width="0"/>`,
 ft_pg5:()=>PGD+`<rect width="400" height="240" fill="url(#ftPin)"/><rect y="200" width="400" height="40" fill="#C99A6A" stroke="#2A1A12" stroke-width="2"/>`+hearth(200,200,1.1,pot(0,-6,.9,{steam:true}))+cWolf(210,104,.42,{fl:1,yell:true,arms:'up'})+pig(90,226,.5,{hat:'#C2463A'})+pig(320,226,.45,{hat:'#F4C95D',fl:1})+pig(360,226,.45,{hat:'#7E5230',fl:1}),
 ft_pg6:()=>pgLand(7,{clouds:false})+brickH(180,206,1.4,{smoke:true})+`<g transform="translate(320 196)"><circle r="26" fill="#3E8E4A" ${OL}/><circle cx="-20" cy="6" r="18" fill="#357A3F" ${OL}/>${[-20,-6,8,18].map(a=>`<path d="M${a} -10 l-4 -4 M${a+6} 4 l4 -4" stroke="#2A1A12" stroke-width="1.5"/>`).join('')}</g>`+cWolf(330,160,.4,{dizzy:true,yell:true})+`<path d="M220 40 q20 -10 30 6" fill="none" stroke="#2A1A12" stroke-width="2"/><text x="226" y="36" font-family="Baloo 2,sans-serif" font-size="16" font-weight="800" fill="#2A1A12">ATSJÚ!</text>`,
@@ -9809,6 +9809,8 @@ function wrong(el){
   if(task.wrong>=3){const t=fig.querySelector(task.type==='tap'?`[data-hit="${task.answer}"]`:`[data-drop="${task.answer}"]`);t&&t.classList.add('help')}
 }
 function tryHit(el){if(!task||task.solved||task.type!=='tap')return;markRead();if(el.dataset.hit===task.answer){el.classList.remove('nope');el.classList.add('hitok');solve()}else wrong(el)}
+// Litlir fingur hitta ekki alltaf mjóa hluti: snerting sem lendir á auðum fleti rétt hjá réttu svari telst með
+function nearHit(x,y){for(const r of[8,16,24])for(let i=0;i<12;i++){const e=document.elementFromPoint(x+r*Math.cos(i*Math.PI/6),y+r*Math.sin(i*Math.PI/6)),h=e&&fig.contains(e)&&e.closest('[data-hit]');if(h&&h.dataset.hit===task.answer)return h}return null}
 function svgPt(e){const svg=fig.querySelector('svg'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
 function pick(el){markRead();if(task.picked)task.picked.classList.remove('picked');task.picked=el;el.classList.add('picked');$('taskFeed').textContent='Ýttu nú þangað sem það á að fara.'}
 function dropAt(el,x,y,forced){
@@ -9823,7 +9825,7 @@ function dropAt(el,x,y,forced){
 fig.addEventListener('click',e=>{
   if(suppressClick){suppressClick=false;return}
   if(!task||task.solved)return;
-  if(task.type==='tap'){const h=e.target.closest('[data-hit]');if(h)tryHit(h);return}
+  if(task.type==='tap'){const h=e.target.closest('[data-hit]')||nearHit(e.clientX,e.clientY);if(h)tryHit(h);return}
   const d=e.target.closest('[data-drop]');if(d&&task.picked)dropAt(task.picked,0,0,d);
 });
 fig.addEventListener('keydown',e=>{
