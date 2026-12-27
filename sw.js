@@ -45,6 +45,7 @@ const BOOKS={
   karfa9:'kapa k9_court k9_petur k9_rules k9_hlynur k9_aegir k9_berlin k9_craig k9_martin k9_farm k9_tryggvi k9_helsinki k9_qualify k9_stjarnan k9_katowice k9_orri k9_future k9_cup k9_town',
   stjarnan:'kapa sj_title sj_aegir sj_orri sj_hlynur sj_hilmar sj_game sj_practice sj_trophy sj_national sj_party sj_kids sj_tv',
   stelpur:'kapa sk_first sk_goal1 sk_comeback sk_euro09 sk_margret sk_2013 sk_dagny sk_sara sk_2017 sk_comebacksara sk_sveindis sk_2022 sk_penalty sk_glodis sk_2025 sk_flowers sk_five sk_kids',
+  dreki:'kapa d_sad d_hide d_owl d_twoCaves d_paths d_cave d_caveTalk d_caveBubbles d_dragonsCome d_caveWin d_friends d_glow',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
