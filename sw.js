@@ -42,6 +42,7 @@ const BOOKS={
   kane:'kapa ka_home ka_no ka_hero ka_spurs ka_loans ka_debut ka_boots ka_wc18 ka_ucl19 ka_spursrec ka_engrec ka_bayern ka_euros ka_title ka_pass ka_never ka_dogs ka_nfl',
   island:'kapa i9_hall i9_coaches i9_qual i9_clap i9_group i9_england i9_captain i9_france i9_russia i9_home i9_save i9_legacy i9_gylfi i9_laugardalur i9_team i9_abroad i9_plane i9_anthem',
   handbolti:'kapa h9_tv h9_rules h9_olafur h9_gudjon h9_snorri h9_beijing h9_bjorgvin h9_spain h9_storasta h9_silver h9_welcome h9_bronze h9_record h9_gisli h9_omar h9_euro26 h9_coach h9_bjorgvin26',
+  karfa9:'kapa k9_court k9_petur k9_rules k9_hlynur k9_aegir k9_berlin k9_craig k9_martin k9_farm k9_tryggvi k9_helsinki k9_qualify k9_stjarnan k9_katowice k9_orri k9_future k9_cup k9_town',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
