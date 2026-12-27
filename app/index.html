@@ -1278,11 +1278,8 @@ button.wps{cursor:pointer}
 
 /* Velkomin: persónur úr sögunum */
 .wlhero{position:relative;overflow:hidden;justify-content:flex-start}
-.wlart{margin:auto -44px -44px;pointer-events:none}
-.wlart svg{display:block;width:100%;height:auto}
 .wlver{display:block;margin-top:6px;font-size:.78rem;color:var(--muted)}
 .pver{margin:14px 10px 0;font-size:.78rem;color:var(--muted)}
-@media (max-width:760px){.wlart{display:none}.wlhero{justify-content:space-between}}
 
 #wlTag{transition:opacity .45s ease}#wlTag.fade{opacity:0}
 @media (prefers-reduced-motion:reduce){#wlTag{transition:none}}
@@ -1736,6 +1733,35 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
   .qpic{height:clamp(130px,24vh,210px)}
 }
 
+/* Velkomnaskjár: vatnslitamynd fyllir spjaldið. Á láréttum skjá er hún við hliðina á textanum, annars efst */
+.wlhero{padding:0;background:#1C3F78;isolation:isolate}
+.wlhero picture{position:absolute;inset:0;z-index:-1}
+.wlimg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.wlhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,36,86,.66),rgba(14,36,86,.3) 24%,rgba(14,36,86,0) 46%)}
+.wlhero p{padding:38px 42px 0;text-wrap:balance;text-shadow:0 2px 18px rgba(8,24,64,.55)}
+@media (min-width:761px) and (orientation:portrait){
+  .wl{grid-template-columns:1fr;gap:24px;min-height:0}
+  .wlhero{min-height:min(46vh,600px)}
+  .wlside{padding:0 8px}.wlside h1{margin-top:12px}
+  .wlft{grid-template-columns:1fr 1fr;gap:16px 24px}
+  .wlacts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .wl{gap:16px}
+  .wlhero{padding:0;min-height:0;aspect-ratio:16/9;display:block}
+  .wlhero p{padding:16px 18px 0;font-size:1.32rem}
+  .wlmark{display:none}
+  .wlside h1{margin:0 0 6px;font-size:1.62rem}
+  .wllead{font-size:1rem;margin-bottom:14px}
+  .wlft{gap:9px;margin-bottom:16px}.wlft li{align-items:center;gap:11px}.wlft i{width:32px;height:32px;border-radius:10px}.wlft i svg{width:18px;height:18px}.wlft b{font-size:.97rem}.wlft span{display:none}
+  .wlacts{gap:7px}.wlacts .obbtn{min-height:48px}.wlacts .obbtn.plain{min-height:44px}
+}
+/* Upphafsskjár: landslag neðst þar sem skjárinn er hár og annars auður */
+@media (min-width:700px) and (min-height:900px){
+  body.onstart::after{content:"";position:fixed;left:0;right:0;bottom:0;height:min(30vh,36vw);z-index:-1;pointer-events:none;background:url(myndir/velkomin/land.webp) 50% 100%/cover no-repeat;-webkit-mask-image:linear-gradient(transparent 4%,#000 58%);mask-image:linear-gradient(transparent 4%,#000 58%)}
+  :root[data-theme="dark"] body.onstart::after{background-image:url(myndir/velkomin/land_nott.webp)}
+}
+@media (min-width:700px) and (min-height:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.onstart::after{background-image:url(myndir/velkomin/land_nott.webp)}}
 /* fróðleiksmoli á umbunarskjánum */
 .rfact{display:flex;gap:14px;align-items:flex-start;text-align:left;width:min(100%,520px);background:var(--sun-soft);border-radius:20px;padding:16px 18px;margin:4px 0 6px}
 .rfact i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--sun);color:#5A3A00}
@@ -1914,10 +1940,10 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="pausewrap" id="pauseWrap" hidden>
   <button id="pauseBtn" type="button" aria-pressed="false"><span class="pi" id="pauseIc"></span><span id="pauseLbl">Pása</span></button>
-  <button id="doneBtn" type="button"><span class="pi" id="doneIc"></span><span>Ég er búinn</span></button>
+  <button id="doneBtn" type="button"><span class="pi" id="doneIc"></span><span>Búið í dag</span></button>
   <div class="confirm" id="doneConfirm" hidden>
-    <p>Ertu búinn að lesa í dag?</p>
-    <div class="cbtns"><button type="button" class="yes" id="doneYes">Já, ég er búinn</button><button type="button" class="no" id="doneNo">Nei, lesa áfram</button></div>
+    <p>Viltu hætta að lesa í dag?</p>
+    <div class="cbtns"><button type="button" class="yes" id="doneYes">Já, búið í dag</button><button type="button" class="no" id="doneNo">Nei, lesa áfram</button></div>
   </div>
   <div class="pausepanel" id="pausePanel" hidden>
     <div class="pausepill" id="pausePill"></div>
@@ -1932,12 +1958,12 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
 <main class="app">
   <section id="welcome" hidden>
     <div class="wl">
-      <div class="wlhero"><div class="wlbk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><p id="wlTag">Hver lestrardagur er nýtt ævintýri.</p><div class="wlart" id="wlArt" aria-hidden="true"></div></div>
+      <div class="wlhero"><picture><source media="(min-width:761px) and (orientation:landscape)" srcset="myndir/velkomin/flug.webp"><img class="wlimg" src="myndir/velkomin/flug_b.webp" alt="" decoding="async"></picture><p id="wlTag">Hver lestrardagur er nýtt ævintýri.</p></div>
       <div class="wlside">
         <div class="wlmark"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i>Lestrarstund</div>
         <h1>Lestrarstund fyrir alla fjölskylduna</h1>
         <p class="wllead">Íslenskt lestrarapp fyrir krakka 3–10 ára. Barnið les, velur hvernig sagan fer og safnar stjörnum.</p>
-        <ul class="wlft"><li><i style="background:#0A60D6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><div><b>Sögur þar sem barnið velur leiðina</b><span>Yfir 90 sögur á þremur þyngdarstigum</span></div></li><li><i style="background:#AF52DE"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0012 3z"/></svg></i><div><b>Byggir upp lesskilning</b><span>Spurningar í lok hverrar sögu dýpka skilning á textanum</span></div></li><li><i style="background:#1E8E3E"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b>Yfirlit fyrir foreldra</b><span>Lestrardagar, mínútur og leshraði</span></div></li><li><i style="background:#C25E00"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r="1"/></svg></i><div><b>Virkar líka án nets</b><span>Í spjaldtölvu og síma</span></div></li></ul>
+        <ul class="wlft"><li><i style="background:#0A60D6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><div><b>Sögur þar sem barnið velur leiðina</b><span>Yfir 110 sögur á þremur þyngdarstigum</span></div></li><li><i style="background:#AF52DE"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0012 3z"/></svg></i><div><b>Byggir upp lesskilning</b><span>Spurningar í lok hverrar sögu dýpka skilning á textanum</span></div></li><li><i style="background:#1E8E3E"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b>Yfirlit fyrir foreldra</b><span>Lestrardagar, mínútur og leshraði</span></div></li><li><i style="background:#C25E00"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r="1"/></svg></i><div><b>Virkar líka án nets</b><span>Í spjaldtölvu og síma</span></div></li></ul>
         <div class="wlacts"><button class="obbtn primary" id="wlNew" type="button">Stofna aðgang</button><button class="obbtn soft" id="wlLogin" type="button">Ég er með aðgang: skrá inn</button><button class="obbtn plain" id="wlLocal" type="button">Prófa fyrst án aðgangs</button><button class="obbtn plain wlguide" id="wlGuide" type="button">Hvernig virkar appið?</button></div>
         <p class="wlfoot"><button type="button" class="oblink" data-legal="privacy">Persónuvernd</button> · <button type="button" class="oblink" data-legal="terms">Skilmálar</button><span class="wlver" id="wlVer"></span></p>
       </div>
@@ -2007,6 +2033,8 @@ body.rl-D .endbox,body.rl-D .task,body.rl-D .wordtip{color:#1C1C1E}
       <div class="trialbar" id="trialBar" hidden></div>
       <div class="catseg" id="catSeg" role="tablist" aria-label="Flokkar"></div>
       <div class="feat" id="featCard" hidden></div>
+      <h3 class="grouphead" id="headN">Nýjar sögur</h3>
+      <div class="cards newrow" id="cardsN"></div>
       <h3 class="grouphead" id="headK">Jólasögur</h3>
       <div class="cards" id="cardsK"></div>
       <h3 class="grouphead first" id="headP">Þú ert hetjan</h3>
@@ -9502,8 +9530,8 @@ function renderHome(){
   const all=Object.values(STORIES);
   const grp=g=>g==='h'?[]:all.filter(s=>s.age===PR.age&&dispG(s)===g);
   $('headM').textContent=`Sögur sem ${nm(S.profiles.p9)} skrifaði`;
-  for(const [g,c,hd] of [['k','cardsK','headK'],['p','cardsP','headP'],['h','cardsH','headH'],['a','cardsA','headA'],['b','cardsB','groupB'],['c','cardsC','headC'],['m','cardsM','headM']]){const L=grp(g);$(c).innerHTML=L.map(card).join('');$(c).hidden=!L.length;$(hd).hidden=!L.length}renderGameTiles();
-  const firstHead=['headK','headP','headH','headA','groupB','headC','headM'].find(x=>!$(x).hidden);['headK','headP','headH','headA','groupB','headC','headM'].forEach(x=>$(x).classList.toggle('first',x===firstHead));
+  for(const [g,c,hd] of LIBG){const L=g==='n'?newShelf():grp(g);$(c).innerHTML=L.map(card).join('');$(c).hidden=!L.length;$(hd).hidden=!L.length}renderGameTiles();
+  const heads=LIBG.map(x=>x[2]),firstHead=heads.find(x=>!$(x).hidden);heads.forEach(x=>$(x).classList.toggle('first',x===firstHead));
   const jo=jumpOpen(PR);$('jumpBox').hidden=!jo;$('cardsJ').innerHTML=jo?jumpStories().map(card).join(''):'';renderLib();renderLibAlt();
   if(jo&&!PR.jumpSeen&&PR.settings.jump!=='on'){PR.jumpSeen=true;save();setTimeout(()=>toast('Nýjar sögur opnuðust!','Þú lest svo vel að nú máttu prófa sögur fyrir 9–10 ára.',{kind:'done',ms:9000}),400)}
   $('shelf').innerHTML=shelfHTML(PR);
@@ -10342,7 +10370,9 @@ let CAT='all';
 /* jólasögur: frá 15. nóvember til þrettándans birtast þær saman undir „Jólasögur“, annars í sínum flokkum */
 function xmasSeason(d=new Date()){const m=d.getMonth(),day=d.getDate();return m===11||(m===10&&day>=15)||(m===0&&day<=6)}
 function dispG(s){return s.xmas&&xmasSeason()?'k':s.group}
-const LIBG=[['k','cardsK','headK'],['p','cardsP','headP'],['h','cardsH','headH'],['a','cardsA','headA'],['b','cardsB','groupB'],['c','cardsC','headC'],['m','cardsM','headM']];
+/* hillan „Nýjar sögur“: nýjasta viðbótin (LIBNEWS) fyrir aldur lesandans á meðan hún er ný, ef bækurnar eru tvær eða fleiri */
+function newShelf(){const L=newsFresh()?LIBNEWS.ids.map(id=>STORIES[id]).filter(s=>s&&s.age===PR.age):[];return L.length>1?L:[]}
+const LIBG=[['n','cardsN','headN'],['k','cardsK','headK'],['p','cardsP','headP'],['h','cardsH','headH'],['a','cardsA','headA'],['b','cardsB','groupB'],['c','cardsC','headC'],['m','cardsM','headM']];
 function featStory(){const s=featStory0();return s&&isLocked(s.id)?null:s}
 function featStory0(){
   const bk=Object.values(STORIES).find(s=>s.age===PR.age&&s.book&&s.group!=='h'&&((PR.books||{})[s.id]||0)>0&&(PR.books||{})[s.id]<s.len);
@@ -10353,7 +10383,7 @@ function featStory0(){
 function renderLib(){
   const vis=LIBG.filter(([g,c])=>$(c).children.length>0);
   if(CAT!=='all'&&!vis.some(([g])=>g===CAT))CAT='all';
-  $('catSeg').innerHTML=[['all','Allar']].concat(vis.map(([g,c,h])=>[g,({k:'Jólasögur',p:'Þú ert hetjan',h:'Bækur heima',a:'Ævintýri',b:'Íþróttir',c:'Náttúra',m:'Sögusmiðjan'})[g]||$(h).textContent])).map(([g,l])=>`<button type="button" role="tab" data-cat="${g}" aria-selected="${CAT===g}">${esc(l)}</button>`).join('');
+  $('catSeg').innerHTML=[['all','Allar']].concat(vis.map(([g,c,h])=>[g,({n:'Nýjar',k:'Jólasögur',p:'Þú ert hetjan',h:'Bækur heima',a:'Ævintýri',b:'Íþróttir',c:'Saga og náttúra',m:'Sögusmiðjan'})[g]||$(h).textContent])).map(([g,l])=>`<button type="button" role="tab" data-cat="${g}" aria-selected="${CAT===g}">${esc(l)}</button>`).join('');
   $('catSeg').hidden=vis.length<2;
   for(const [g,c,h] of vis){const on=CAT==='all'||CAT===g;$(c).hidden=!on;$(h).hidden=!on}
   $('jumpBox').hidden=CAT!=='all'||!jumpOpen(PR);
@@ -10376,7 +10406,7 @@ $('cardsH').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)
 $('cardsJ').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
 $('cardsP').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
 $('cardsC').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
-$('cardsK').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
+for(const id of ['cardsN','cardsK'])$(id).addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
 $('recBtn').addEventListener('click',()=>{if(REC.mr)recStop();else recStart()});
 $('writeText').addEventListener('focus',()=>{markRead()});
 $('writeText').addEventListener('input',()=>{const n=writeWords($('writeText').value);$('writeCount').textContent=n?`${n} orð`:''});
@@ -10559,10 +10589,17 @@ const SYLB=['ein|egg','grá|brún','korn|strá','agnar|smá','strætis|vagn','j�
  'þvöru|sleik','æsi|spenn','ör|smá','silki|þræð','bjúgna|kræk','ket|krók',
  'and|stæð','auka|spyrn','bíl|skúr','dökk|blá','gull|skó','gullin|brún','hveiti|spor','kyn|slóð','spor|öskju|lag','tvíbura|bróð','undan|úr','vasa|ljós',
  'bóka|flóð','fata|skáp','kattar|spor','kirkju|klukk','krydd|skúff','potta|skáp','skyr|slett','upp|skrift','sól|stöð',
- 'aftur|end','auga|bragð','blað|græn','blóm|str','krónu|blöð','lauf|blöð','lendingar|braut','odd|mjó','silfur|grá','suður|skaut','suður|átt','sér|stak','trjá|stubb','vatns|drop','vetrar|dval','ís|krist'];
+ 'aftur|end','auga|bragð','blað|græn','blóm|str','krónu|blöð','lauf|blöð','lendingar|braut','odd|mjó','silfur|grá','suður|skaut','suður|átt','sér|stak','trjá|stubb','vatns|drop','vetrar|dval','ís|krist',
+ /* seinni hlutar sem koma víða fyrir: orðamörkin eru alltaf á undan þeim */
+ '|fræð','|mjólk','|sleð','|stjór','|stjörn','|stjarn','|stykk','|stökk','|stöð','|stofu','|stofa','|straum','|storm','|strák','|strönd','|strand','|strend','|spyrn','|skeyt','|skrá','|skrift','|slétt','|blá','|græn','|brún','|blað','|blöð','|braut','|drop','|dreng','|drottn',
+ '|fljót','|flek','|frum','|gler','|glugg','|klukk','|krist','|kvöld','|ljós','|plant','|plönt','|trjá','|þjálf','|skó','|spýt','|stút','|spil','|skot','|skilt','|stöng','|stang','|skoð','|stofn','|skúff','|grein','|bréf','|flaug','|draum','|klapp','|frétt','|frú','|blett','|brauð','|brenn','|bræð',
+ 'að|stoð','al|þjóð','bessa|stað','bíl|flaut','blóð|flag','blóð|flög','bók|staf','bók|stöf','búðar|eigand','eggja|skurn','eld|flaug','fimmtugs|afmæl','fisk|eðl','fjár|sjóð','flug|drek','for|skot','fót|brot','fram|hjá','full|orð','garð|slang','gas|grím','geim|klós','geim|sjón','gróður|snau',
+ 'hallorms|stað','hálm|strá','happ|drætt','hlaupa|brett','heims|fræg','heim|skaut','hraun|drang','hraun|dröng','hring|stig','hrís|grjón','hvass|viðr','ís|breið','ís|jak','jóla|skraut','kaðal|stig','kapp|aksturs','kaup|skip','kaup|stað','klukku|stund','kórónu|skvett','krabba|sker','kinda|stekk','leiðangurs|áætl','leður|blak','lit|blind','loft|efn','loft|hjúp','loft|stein','lyktar|skyn',
+ 'dis|kótek','mammúta|stelp','mann|eskj','með|fram','mors|kóð','nafn|spjal','nátt|kjól','neðan|sjáv','niður|stað','ný|slök','norð|aust','ný|flutt','ofur|skjöld','ó|sann|gjarn','risa|smokk','rúllu|stig','rúna|staf|róf','sinu|flók','snjó|flygs','regn|stakk','sól|blett','sól|blóm','sólar|stein','smá|stund','stjórn|klef','stór|afmæl','stór|frétt','sumar|frí','surts|ey','sæ|skríms','skaftár|eld',
+ 'tíma|flakk','títu|prjóns','töfra|brögð','trjá|drumb','víkinga|skip','víta|skytt','vöru|skip','breiða|blik','tungl|grjót','tölvu|skjá','upp|þvott','út|breid','út|skor','út|slátt','vatns|brús','vatns|glas','vatns|strók','vatns|þrýst','veður|spá','vetrar|frí','viðvörunar|skila','vitn|eskj','von|brig','þorra|blót','ör|mjó'];
 const SYLF={liverpool:'li·ver·pool',haaland:'haa·land',stanway:'stan·way',chelsea:'chel·sea',manchester:'man·ches·ter',armstrong:'arm·strong',
  andorinha:'an·do·ri·nha',ronaldinho:'ro·nal·di·nho',
- charlie:'char·lie',greaves:'greaves',ridgeway:'ridge·way',leicester:'lei·cester',wythenshawe:'wy·then·shawe',labrador:'la·bra·dor',febrúar:'fe·brú·ar'};
+ charlie:'char·lie',greaves:'greaves',ridgeway:'ridge·way',leicester:'lei·cester',wythenshawe:'wy·then·shawe',labrador:'la·bra·dor',febrúar:'fe·brú·ar',montauciel:'mon·tau·ciel',fisléttur:'fis·lét·tur',fislétt:'fis·létt',vúú:'vúú',stourbridge:'stour·bridge',wembley:'wem·bley',wilfried:'wil·fried',bottle:'bot·tle',apple:'ap·ple',whistle:'whis·tle',people:'peo·ple',obrigado:'o·bri·ga·do'};
 function sylRule(L){const nuc=[];
   for(let i=0;i<L.length;i++){if(VOW.includes(L[i])){let j=i+1;if((L[i]==='a'&&L[j]==='u')||(L[i]==='e'&&(L[j]==='i'||L[j]==='y')))j++;nuc.push([i,j]);i=j-1}}
   const cuts=[];
@@ -11030,7 +11067,7 @@ const HB=[
 <li><b>Les og ræður framhaldinu.</b> Neðst á hverri síðu velur barnið hvað gerist næst. Flestar sögur eiga sér nokkra ólíka enda. Sögurnar fyrir byrjendur eru einfaldari og þar þarf ekki að velja.</li>
 <li><b>Klárar daginn.</b> Klukkan telur niður og hringurinn í kringum hana minnkar eftir því sem líður á. Þegar tíminn er búinn klárar barnið síðuna í rólegheitum og dagurinn telst sem lestrardagur.</li></ol>
 <h3>Hnapparnir efst</h3>
-<p><b>Pása</b> stöðvar klukkuna, til dæmis ef barnið þarf að fara frá. <b>Ég er búinn</b> lýkur lestrinum. Mínúturnar sem barnið las teljast samt með.</p>
+<p><b>Pása</b> stöðvar klukkuna, til dæmis ef barnið þarf að fara frá. <b>Búið í dag</b> lýkur lestrinum. Mínúturnar sem barnið las teljast samt með.</p>
 <h3>Sögurnar</h3>
 <p>Sögurnar skiptast í flokkana Þú ert hetjan, Ævintýri, Sannar sögur um íþróttastjörnur og Saga og náttúra. Undir Ævintýri eru líka gömul og sígild ævintýri, eins og sagan um Búkollu, myndskreytt í ólíkum stíl. Á byrjendastiginu heitir síðasti flokkurinn Stafir og hljóð. Í desember bætist jóladagatalið við ef það er opið.</p>
 <h3>Útlit bókasafnsins</h3>
@@ -11231,13 +11268,6 @@ $('wlGuide').addEventListener('click',()=>guideOpen('welcome'));
 
 
 /* ---------- Velkomin: persónur úr sögunum ---------- */
-function wlArt(){const lb=(x,y,r,t)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/><text x="${x}" y="${y+r*.42}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="${r*1.15}" fill="#fff">${t}</text>`;
-  const sp=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#fff" opacity=".55"/>`;
-  return `<svg viewBox="32 34 342 166" aria-hidden="true"><path d="M0 150 Q100 118 200 140 T400 128 V200 H0Z" fill="#fff" opacity=".12"/><path d="M0 172 Q120 150 230 168 T400 160 V200 H0Z" fill="#fff" opacity=".12"/>`
-   +sp(250,60,6)+sp(330,82,4)+sp(196,44,3.5)+sp(60,70,4)
-   +dragon(82,188,.66,{mouth:'blow'})+lb(134,110,10,'A')+lb(156,86,8,'B')+lb(172,64,6.5,'Ö')
-   +kid(206,194,.56,{arms:'wave'})+owl(258,152,.5)+puffin(296,186,.9)+fox(346,192,.6)+'</svg>'}
-try{$('wlArt').innerHTML=wlArt()}catch(e){}
 const WLTAGS=['Hver lestrardagur er nýtt ævintýri.','Lestu, veldu og ferðastu um heiminn.','Litlar lestrarstundir, stór ævintýri.','Þar sem lesturinn verður að ævintýri.','Sögur sem krakkar vilja klára.'];
 let WLI=0;try{WLI=(+localStorage.getItem('lestrarstund.tag')+1||0)%WLTAGS.length;localStorage.setItem('lestrarstund.tag',WLI)}catch(e){WLI=Math.floor(Math.random()*WLTAGS.length)}
 $('wlTag').textContent=WLTAGS[WLI];
@@ -11247,11 +11277,11 @@ setInterval(()=>{const w=$('welcome');if(!w||w.hidden||document.hidden)return;co
 let MAPBACK=false;
 /* ---------- Útlit bókasafnsins: B (sjálfgefið), D opin bók, E hringekja, F bókaskápurinn ---------- */
 const LIBSTYLES=[['B','Kápur og flipar'],['D','Opin bók'],['E','Hringekja'],['F','Bókaskápurinn']];
-const LIBLBL={k:'Jólasögur',p:'Þú ert hetjan',a:'Ævintýri',b:'Íþróttastjörnur',c:'Saga og náttúra',m:'Sögusmiðjan',j:'Stökk upp'};
+const LIBLBL={n:'Nýjar sögur',k:'Jólasögur',p:'Þú ert hetjan',a:'Ævintýri',b:'Íþróttastjörnur',c:'Saga og náttúra',m:'Sögusmiðjan',j:'Stökk upp'};
 const LA={cat:null,i:0};
 function libStyle(){return (PR&&PR.settings.lib)||'B'}
 function libCats(){const all=Object.values(STORIES),out=[];
-  for(const g of ['k','p','a','b','c','m']){const L=all.filter(s=>s.age===PR.age&&dispG(s)===g);if(L.length)out.push({g,label:g==='m'?$('headM').textContent:LIBLBL[g],L})}
+  for(const g of ['n','k','p','a','b','c','m']){const L=g==='n'?newShelf():all.filter(s=>s.age===PR.age&&dispG(s)===g);if(L.length)out.push({g,label:g==='m'?$('headM').textContent:LIBLBL[g],L})}
   if(jumpOpen(PR)){const J=jumpStories();if(J.length)out.push({g:'j',label:LIBLBL.j,L:J})}
   return out}
 function lcover(st,w,o={}){const bp=(PR.books||{})[st.id]||0,mark=st.book&&bp>0&&bp<st.len?'<span class="brib" aria-hidden="true"></span>':'';
@@ -11398,11 +11428,12 @@ function lockDlg(id){const st=id?STORIES[id]:null,busy=T.active&&!T.done;let d=$
    þó mest í NEWDAYS daga. Lesendur sem hafa aldrei lesið fá ekki tilkynninguna, því allt er nýtt fyrir þeim.
    Við næstu viðbót: færa núverandi LIBNEWS fremst í LIBNEWS_PREV og uppfæra id, date og ids.
    Bók sem fær nýjar myndir má líka kynna sem nýja: þá telst hún aðeins opnuð ef hún var opnuð eftir date.
-   h og txt (valkvætt) koma í stað almenna textans þegar tilkynningin sýnir bara þessa einu bók. */
-const LIBNEWS={id:'2026-12-20',date:'2026-12-20',ids:['refur7'],
-  h:'Ný bók bíður þín',txt:nm=>`${nm?nm+', s':'S'}jáðu! Litli refurinn er kominn með nýjar myndir, málaðar með vatnslitum. Ýttu á bókina til að byrja að lesa.`};
+   h og txt (valkvætt) koma í stað almenna textans þegar tilkynningin sýnir bara þessa einu bók, og all þegar þær eru fleiri. */
+const LIBNEWS={id:'2026-12-27',date:'2026-12-27',ids:['fra5','krummi5','snjokarl5','flytur5','lamb5','tungl5','bakka7','kindin7','bessadyr7','giraffi7','eldflaug7','selur7','flaska7','togo9','mary9','mammut9','mars9','hakarl9','kafbatur9','ormur9'],
+  all:nm=>`${nm?nm+', þ':'Þ'}ær eru allar með nýjum vatnslitamyndum og sumar eru dagsannar! Ýttu á bók til að byrja að lesa.`};
 /* fyrri viðbætur: merkið „Nýtt“ helst á þeim út sinn tíma og þær sem lesandinn hefur ekki opnað fylgja með í tilkynningunni ef hann sá hana ekki */
-const LIBNEWS_PREV=[{id:'2026-11-29',date:'2026-11-29',ids:['stekkjastaur7','piparkokur7','hreindyr7','skata7','jolapakki9','gryla9','solstodur9','threttandi9']},
+const LIBNEWS_PREV=[{id:'2026-12-20',date:'2026-12-20',ids:['refur7']},
+  {id:'2026-11-29',date:'2026-11-29',ids:['stekkjastaur7','piparkokur7','hreindyr7','skata7','jolapakki9','gryla9','solstodur9','threttandi9']},
   {id:'2026-11-22',date:'2026-11-22',ids:['litir5','telja5','arstidir5','matur5','jol5','fjara5','skoli7','utilega7','sund7','bokasafn9','hestar9','bakstur9']}];
 const dayTs=d=>new Date(d+'T00:00:00').getTime();
 const prevFresh=b=>Date.now()-dayTs(b.date)<NEWDAYS*DAY;
@@ -11422,7 +11453,7 @@ function newsDlg(p,L){let d=$('newsDlg');if(!d){d=document.createElement('div');
   const eigin=n===1&&LIBNEWS.ids.includes(L[0].id)&&LIBNEWS.h,nm=eigiNafn(p)?esc(eigiNafn(p)):'';
   d.innerHTML=`<div class="mbox nwbox" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="nwT" aria-describedby="nwD">
     <div class="nwhd"><span class="nwtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Nýtt í bókasafninu</span>
-    <h3 id="nwT">${eigin?LIBNEWS.h:cnt+' þín'}</h3><p id="nwD">${eigin?LIBNEWS.txt(nm):`${nm?nm+', v':'V'}ið vorum að bæta nýjum sögum í bókasafnið. Ýttu á bók til að byrja að lesa.`}</p></div>
+    <h3 id="nwT">${eigin?LIBNEWS.h:cnt+' þín'}</h3><p id="nwD">${eigin?LIBNEWS.txt(nm):LIBNEWS.all&&n>1&&L.every(x=>LIBNEWS.ids.includes(x.id))?LIBNEWS.all(nm):`${nm?nm+', v':'V'}ið vorum að bæta nýjum sögum í bókasafnið. Ýttu á bók til að byrja að lesa.`}</p></div>
     <div class="nwrow">${L.map(st=>`<button type="button" class="nwbk" data-nw="${st.id}" aria-label="Lesa ${esc(st.title)}"><span class="bcov" style="--c:${bkCol(st.id)}"><span class="bimg">${svgWrap(drawScene(st.thumb,st.id),'')}</span><span class="btb"><b>${esc(st.title)}</b></span></span></button>`).join('')}</div>
     <div class="actions"><button type="button" class="btn primary" data-nw="lib">Skoða bókasafnið</button><button type="button" class="btn ghost" data-nw="x">Seinna</button></div></div>`;
   const close=()=>{d.hidden=true;p.news=LIBNEWS.id;save();document.removeEventListener('keydown',onKey)};
