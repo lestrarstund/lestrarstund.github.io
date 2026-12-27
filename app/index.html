@@ -8550,9 +8550,10 @@ bokSC('giraffi7','gi1 gi2 gi3a gi3b gi4 gi5 gi6a gi6b gi7','#DED7CA',{
 bokSC('eldflaug7','el1 el2 el3 el4a el4b el5 el6','#CACEC0',{
   el1:()=>hitR('emma','Emma',122,112,44,76)+hitR('sami','Sami',292,112,50,74)+hitR('goal','Eldflaugin',203,131,34,64),
   el5:()=>hitR('eldflaug','Eldflaugin',153,42,23,27)+hitR('husid','Húsið',372,112,32,74)+hitR('krakkar','Sami og mamma',280,178,50,60)+hitR('goal','Froðan',86,138,92,25,-52)});
-bokSC('selur7','se1 se2 se3a se3b se4 se5 se6 se7','#DDDED6',{
+bokSC('selur7','se1 se2 se3a se3b se4 se5 se6 se7','#DEDED6',{
   se1:()=>hitR('hlynur','Hlynur',53,128,33,94)+hitR('birta','Birta',134,131,33,76)+hitR('steinn','Steinn',352,168,44,20)+hitR('pabbi','Pabbi',240,76,34,62)+hitR('goal','Selkópurinn',246,186,90,42),
-  se3b:()=>hitR('kopur','Selkópurinn',320,190,34,17)+hitR('steinn','Stóri steinninn',58,194,48,36)+hitR('pabbi','Pabbi',146,122,28,58)+hitR('goal','Kíkirinn',101,86,20,17)});
+  se3b:()=>hitR('kopur','Selkópurinn',320,190,34,17)+hitR('steinn','Stóri steinninn',58,194,48,36)+hitR('pabbi','Pabbi',146,122,28,58)+hitR('goal','Kíkirinn',101,86,20,17),
+  se5:()=>hitR('kopur','Kópurinn',278,164,68,40)+hitR('goal','Mamma kópsins',126,152,96,44)});
 bokSC('flaska7','fs1 fs2 fs3 fs4 fs5 fs6','#C2C6C8',{
   fs1:()=>hitR('lampi','Lampinn',141,28,26,22)+hitR('bref','Bréfið',152,178,24,17)+hitR('afi','Afi',280,75,40,55)+hitR('goal','Flaskan',202,154,24,36),
   fs3:()=>hitR('isjaki1','Ísjaki',98,82,40,62)+hitR('isjaki2','Ísjaki',368,96,30,36)+hitR('sol','Sólin',207,70,34,26)+hitR('goal','Flaskan í sjónum',198,164,20,26),
@@ -8563,12 +8564,14 @@ bokSC('mary9','ma1 ma2 ma3 ma4 ma5 ma6 ma7','#D1CDC6',{
   ma5:()=>hitR('karfa','Karfan',343,196,30,30)+hitR('mary','Mary',262,118,48,78)+hitR('steinn','Steinninn',162,170,48,48)+hitR('goal','Hundurinn Tray',92,176,46,38)});
 bokSC('togo9','to1 to2 to3 to4 to5 to6 to7','#E3E8DC');
 bokSC('mars9','mr1 mr2 mr3 mr4 mr5 mr6 mr7','#E3E8DC');
-bokSC('mammut9','mm1 mm2 mm3 mm4 mm5 mm6 mm7','#E3E8DC');
+bokSC('mammut9','mm1 mm2 mm3 mm4 mm5 mm6 mm7','#E3E8DC',{
+  mm3:()=>hitR('juri','Júrí',256,112,38,86)+hitR('synir','Synir Júrís',341,156,46,60)+hitR('dyr','Hreindýrin',176,94,42,17)+hitR('goal','Mammútakálfurinn',122,176,64,28),
+  mm4:()=>hitR('gluggi','Búðarglugginn',42,98,34,40)+hitR('hundur','Hundurinn',55,193,24,24)+hitR('kalfur','Mammútakálfurinn',122,174,46,44)+hitR('goal','Vélsleðinn',300,172,86,42)});
 bokSC('hakarl9','ha1 ha2 ha3 ha4 ha5 ha6 ha7','#E3E8DC');
 bokSC('kafbatur9','kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9','#E3E8DC');
 bokSC('ormur9','or1 or2 or3 or4 or5a or6a or5b or6b or7 or8','#E3E8DC');
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97]};
+const LIFA={rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_mm2:['snjor',18]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
