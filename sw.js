@@ -36,6 +36,7 @@ const BOOKS={
   messi:'kapa m_rosario m_celia m_newells m_small m_napkin m_masia m_piggy m_barca m_arg m_ballon m_wc22 m_miami',
   ronaldo:'kapa c_madeira c_bee c_birds c_lisbon c_train c_united c_siuu c_real c_portugal c_ballon c_euro c_nassr',
   salah:'kapa sa_village sa_bus sa_tv sa_europe sa_left sa_lfc sa_cl19 sa_2020 sa_egypt sa_2025 sa_nagrig sa_kneel',
+  vini:'kapa vi_brazil vi_futsal vi_fla vi_wait vi_mara vi_ucl22 vi_seven vi_ucl24 vi_dance vi_best vi_school vi_brasil',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));

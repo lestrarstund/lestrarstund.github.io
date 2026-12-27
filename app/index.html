@@ -5823,18 +5823,6 @@ const lander=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d
 Object.assign(SC,{
   /* Mohamed Salah */
   /* Vinícius Júnior */
-  vi_brazil:()=>bgTropic()+kid(190,232,.8,{...VINI_K,jersey:'gJersey',shorts:'gSailor'})+ball(240,228,8),
-  vi_futsal:()=>bgGym()+hit('fball','Litli futsal-boltinn',futsalBall(120,206,9),120,206,22)+hit('ball','Venjulegur fótbolti',ball(310,204,13),310,204,24)+kid(215,236,.78,{...VINI_K,jersey:'gWhite',arms:'wave'}),
-  vi_fla:()=>bgGarden()+clothesline(60)+hit('blue','Blá treyja',shirt(150,90,1.15,'url(#gSailor)'),150,92,32)+hit('fla','Rauð og svört treyja',shirt(240,92,1.15,'url(#pNewells)'),240,94,32)+hit('green','Græn treyja',shirt(330,90,1.15,'url(#gGreen)'),330,92,32)+kid(90,232,.55,{...VINI_K,jersey:'gWhite',arms:'wave'}),
-  vi_wait:()=>bgRoom()+tile9(300,60,'16 → 18',{w:120})+kid(150,232,.82,{...VINI_K})+suitcase(250,214),
-  vi_mara:()=>bgStadium()+banner(300,30,'VINI!',100)+kid(200,230,.9,{...VINI,jersey:'pNewells',shorts:'gBlack',arms:'up'}),
-  vi_ucl22:()=>bgStadium({night:true})+goal()+scoreBoard(90,40,'RMA','LIV','1–0','París 2022')+kid(210,230,.9,{...VINI,jersey:'gWhite',shorts:'gWhite',arms:'reach'})+hit('net','Boltinn í netinu',ball(344,160,9),344,160,24)+hit('lost','Bolti á vellinum',ball(60,226,9),60,224,20),
-  vi_seven:()=>bgLocker()+hit('s20','Treyja númer 20',shirt(80,96,1.15,'url(#gWhite)',20,'#C9A35A'),80,96,30)+hit('s7','Treyja númer 7',shirt(160,96,1.15,'url(#gWhite)',7,'#C9A35A'),160,96,30)+hit('s28','Treyja númer 28',shirt(240,96,1.15,'url(#gWhite)',28,'#C9A35A'),240,96,30)+kid(330,236,.75,{...VINI,jersey:'gWhite',shorts:'gWhite'}),
-  vi_ucl24:()=>bgStadium({night:true})+confetti(31,40)+scoreBoard(90,40,'RMA','BVB','2–0','London 2024')+cup(300,236,1.1)+kid(180,230,.9,{...VINI,jersey:'gWhite',shorts:'gWhite',arms:'up'}),
-  vi_dance:()=>bgStadium()+notes(200,56)+kid(140,230,.85,{...VINI,jersey:'gWhite',shorts:'gWhite',arms:'wave'})+kid(260,230,.85,{skin:'t',hair:'short',hairGrad:'gHairB',jersey:'gWhite',shorts:'gWhite',arms:'up',flip:true}),
-  vi_best:()=>bgStage()+banner(200,34,'BESTUR 2024',140)+cup(316,226,.9)+kid(200,228,.9,{...VINI,jersey:'gNavy',shorts:'gNavy',arms:'up'}),
-  vi_school:()=>`${sky()}${cloud(70,36,.7)}<rect y="190" width="400" height="50" fill="url(#gGrass)"/>`+schoolHouse(210,196,.95)+kid(70,236,.5,{child:true,skin:'d',hair:'braids',hairGrad:'gHairB',jersey:'gPink',pants:'#3E5A8A'})+kid(340,236,.5,{child:true,skin:'t',hair:'short',hairGrad:'gHairB',jersey:'gGreen',pants:'#3E5A8A'})+kid(120,236,.8,{...VINI,jersey:'gNavy',pants:'#2B2F3A',arms:'wave'}),
-  vi_brasil:()=>bgStadium()+hit('br','Fáni Brasilíu',flagB(40,116,1.1,FLG.br),60,130,30)+hit('eg','Fáni Egyptalands',flagB(320,116,1.1,FLG.eg),340,130,30)+kid(200,230,.9,{...VINI,jersey:'gJersey',shorts:'gSailor',arms:'up'}),
   /* Jude Bellingham */
   be_home:()=>bgSuburb()+kid(130,232,.78,{...BELL_K,arms:'wave'})+ball(196,228,8)+kid(280,232,.95,{skin:'l',hair:'short',hairGrad:'gHair',jersey:'gNavy',pants:'#2B2F3A',arms:'reach',flip:true}),
   be_bros:()=>bgGarden()+kid(120,232,.75,{...BELL_K,arms:'up'})+kid(270,232,.64,{...JOBE_K,arms:'up'})+hit('ball','Boltinn á lofti',ball(196,118,10),196,118,24)+hit('cat','Kisan',cat(356,150,1),360,134,24),
@@ -5887,7 +5875,7 @@ Object.assign(STORIES,{
   sa_e3:P('Þegar Mo skorar krýpur hann stundum á grasinu og snertir það með enninu, til að þakka fyrir sig. Stuðningsmennirnir syngja þá lagið hans. Hvernig myndir þú fagna ef þú skoraðir mark?','sa_kneel',
     null,['Hvað gerir Mo stundum þegar hann skorar?',['Krýpur á grasinu','Klifrar upp í mark','Dansar uppi á þaki']],'Mo fagnar markinu',{end:'Fagnið hans Mo'}),
  }},
- vini:{id:'vini',age:7,group:'b',title:'Vinícius Júnior',label:'Sönn saga',thumb:'vi_ucl22',start:'vi1',pages:{
+ vini:{id:'vini',age:7,group:'b',title:'Vinícius Júnior',label:'Sönn saga',thumb:'v_cv_vini',start:'vi1',pages:{
   vi1:P('Þetta er sönn saga um Vinícius Júnior. Hann fæddist árið 2000 í borginni São Gonçalo í Brasilíu. Allir kalla hann Vini. Þegar hann var lítill var hann alltaf með bolta á tánum.','vi_brazil',
     [['Lesa um litla boltann','vi2a'],['Lesa um Flamengo','vi2b']],['Í hvaða landi fæddist Vini?',['Brasilíu','Egyptalandi','Danmörku']],'Vini fæðist í Brasilíu'),
   vi2a:P('Fyrst æfði Vini {futsal|fótbolta inni í sal með minni og þyngri bolta}. Völlurinn er lítill og boltinn skoppar minna. Þar lærði hann að hreyfa fæturna ótrúlega hratt. Seinna valdi hann venjulegan fótbolta á grasi.','vi_futsal',
@@ -8529,8 +8517,14 @@ bokG('salah','sa_village sa_bus sa_tv sa_europe sa_left sa_lfc sa_cl19 sa_2020 s
   sa_left:()=>hitR('lost','Bolti á vellinum',354,205,26,26)+hitR('net','Boltinn í netinu',57,57,27,26),
   sa_cl19:()=>hitR('ball','Bolti',71,222,26,22)+hitR('cup','Bikarinn',302,36,36,30),
   sa_egypt:()=>hitR('br','Fáni Brasilíu',347,62,53,56)+hitR('eg','Fáni Egyptalands',67,60,60,56)});
+bokG('vini','vi_brazil vi_futsal vi_fla vi_wait vi_mara vi_ucl22 vi_seven vi_ucl24 vi_dance vi_best vi_school vi_brasil','#C3B9A4',{
+  vi_futsal:()=>hitR('ball','Venjulegur fótbolti',372,144,24,22)+hitR('fball','Litli futsal-boltinn',232,205,22,20),
+  vi_fla:()=>hitR('blue','Blá treyja',92,77,48,52)+hitR('green','Græn treyja',268,80,24,50)+hitR('fla','Rauð og svört treyja',198,77,48,52),
+  vi_ucl22:()=>hitR('lost','Bolti á vellinum',362,209,24,24)+hitR('net','Boltinn í netinu',109,180,22,22),
+  vi_seven:()=>hitR('s20','Treyja númer 20',66,90,50,52)+hitR('s28','Treyja númer 28',300,88,38,50)+hitR('s7','Treyja númer 7',201,90,50,52),
+  vi_brasil:()=>hitR('eg','Fáni Egyptalands',344,68,50,42)+hitR('br','Fáni Brasilíu',82,74,46,52)});
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
-const LIFA={sa_2025:['konfetti',14],sa_cl19:['konfetti',18],c_united:['regn',18],m_piggy:['konfetti',16],m_wc22:['gull',20],h_treble:['konfetti',16],h_leeds:['regn',20],b9_ligue:['konfetti',18],b9_cl:['regn',24],b9_wc22:['konfetti',14],b9_wc18:['regn',26],y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
+const LIFA={vi_ucl24:['konfetti',16],sa_2025:['konfetti',14],sa_cl19:['konfetti',18],c_united:['regn',18],m_piggy:['konfetti',16],m_wc22:['gull',20],h_treble:['konfetti',16],h_leeds:['regn',20],b9_ligue:['konfetti',18],b9_cl:['regn',24],b9_wc22:['konfetti',14],b9_wc18:['regn',26],y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
 Object.assign(STORIES,{
  fra5:{id:'fra5',age:5,group:'c',title:'Fræið hennar Unu',label:'Náttúran',thumb:'v_cv_fra5',start:'fr1',
   fact:['Prófaðu heima','Settu baun í blautan bómull í glasi og láttu glasið standa við glugga. Eftir nokkra daga kemur spíra!'],pages:{
