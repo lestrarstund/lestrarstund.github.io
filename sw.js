@@ -29,6 +29,7 @@ const BOOKS={
   hakarl9:'kapa ha1 ha2 ha3 ha4 ha5 ha6 ha7',
   kafbatur9:'kapa kb1 kb2 kb3 kb4 kb5a kb5b kb6 kb7 kb8a kb8b kb9',
   ormur9:'kapa or1 or2 or3 or4 or5a or6a or5b or6b or7 or8',
+  yamal:'kapa y9_mataro y9_photo y9_304 y9_masia y9_hotel y9_debut y9_euro y9_ten y9_wc y9_e1 y9_e2 y9_e3 y9_street y9_post y9_trivela y9_nico y9_tv y9_shirts',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));

@@ -8,7 +8,7 @@ Allur texti sem notendur sjá er á íslensku. Skrifaðu nýjan texta, athugasem
 
 - `index.html`: heimasíðan á lestrarstund.github.io, með „Opna appið“ og „Sækja appið“. Myndirnar hennar eru í `assets/`.
 - `app/index.html`: allt appið í einni skrá (útlit, sögur, myndir og virkni). Opnast á `/app/`.
-- `app/myndir/`: vatnslitamyndir (WebP, 1600×960 eða 1440×864), ein mappa fyrir hverja bók (`jol/` fyrir dagatalið, `velkomin/` fyrir velkomna- og upphafsskjáinn). Senan sýnir myndina með `mynd()` og snertisvæðin eru merkt með `hitR()`. Í nýrri bókum er líka `kapa.webp` (520×312) fyrir bókasafnið.
+- `app/myndir/`: vatnslitamyndir (WebP, 1600×960 eða 1440×864, og 1200×720 í eldri bókum sem fengu nýjar myndir), ein mappa fyrir hverja bók (`jol/` fyrir dagatalið, `velkomin/` fyrir velkomna- og upphafsskjáinn). Senan sýnir myndina með `mynd()` og snertisvæðin eru merkt með `hitR()`. Í nýrri bókum er líka `kapa.webp` (520×312) fyrir bókasafnið.
 - `sw.js`: service worker sem vistar heimasíðuna og appið svo þau virki án nets.
 - `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`: nafn, litir og tákn appsins á heimaskjá. Appið opnast í `app/`.
 - `tolfraedi.html`: vísar á tölfræðisíðuna í appinu (`#tolfraedi`).
@@ -45,6 +45,7 @@ Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara �
 - **Atkvæðaskipting:** löng orð skiptast sjálfkrafa eftir reglunum í `sylRule`. Samsett orð þurfa orðamörk í `SYLB` (t.d. `'bíl|skúr'`) og erlend nöfn fasta skiptingu í `SYLF`. Farðu yfir skiptingu allra langra orða í nýrri sögu áður en hún er gefin út.
 - **Bókartitlar:** orð með 11 stafi eða fleiri í titli fær orðamörk í `TTLB` (t.d. `'sleða|hundurinn'`) svo bandstrikið á kápunni lendi rétt. `fitTitles` minnkar letrið ef titillinn rúmast ekki.
 - **Vatnslitabækur:** `bokSC('mappa','síða1 síða2 …',litur,{síða:()=>hitR(…)})` skráir allar senur bókarinnar (`v_<síða>` og kápuna `v_cv_<mappa>`). `LIFA` gefur mynd létta hreyfingu (snjór, regn, stjörnur, loftbólur eða fræ). Rétta snertisvæðið heitir `goal` og þarf að koma síðast, á eftir minnst einu röngu.
+- **Eldri bækur með nýjum myndum:** `bokG('bók','sena1 sena2 …',litur,{…})` virkar eins og `bokSC` en senurnar halda gömlu nöfnunum (án `v_`) og svör verkefnanna haldast óbreytt. Myndin heitir eins og senan.
 - **Fróðleiksmoli:** `fact:['Vissir þú?','…']` á sögunni birtist á umbunarskjánum. Fyrirsögnin getur líka verið „Prófaðu heima“, „Prófaðu úti“ eða „Mundu“. Molarnir í eldri sögunum eru saman í einum lista á eftir sögulotunum.
 - **Sagnafjöldi:** tölurnar á heimasíðunni (`index.html`) telja ekki daga jóladagatalsins né Bankaránið.
 
