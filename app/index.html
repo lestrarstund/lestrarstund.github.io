@@ -8506,7 +8506,9 @@ bokSC('fra5','fr1 fr2 fr3 fr4 fr5 fr6','#D9D8C9',{
   fr2:()=>hitR('una','Una',146,56,42,50)+hitR('pottur','Potturinn',196,192,46,42)+hitR('kisa','Kisa',322,187,46,52)+hitR('goal','Kannan',164,137,30,24),
   fr4:()=>hitR('una','Una',196,58,70,48)+hitR('pottur','Potturinn',182,186,66,42)+hitR('kisa','Kisa',322,168,56,64)+hitR('goal','Græna spíran',181,126,38,25),
   fr5:()=>hitR('una','Una',300,150,52,82)+hitR('planta','Plantan',112,96,62,72)+hitR('pottur','Potturinn',110,206,40,30)+hitR('goal','Kisa',188,190,42,46)});
-bokSC('krummi5','kr1 kr2 kr3 kr4 kr5 kr6','#E3E8DC');
+bokSC('krummi5','kr1 kr2 kr3 kr4 kr5 kr6','#D3D1C6',{
+  kr2:()=>hitR('steinn','Steinninn',138,197,66,26)+hitR('krummi','Krummi',128,106,54,76)+hitR('goal','Krukkan',280,130,50,94),
+  kr4:()=>hitR('krukka','Krukkan',283,127,46,88)+hitR('steinn2','Steinninn á jörðinni',142,200,60,25)+hitR('goal','Steinninn í gogginum',206,67,25,25)});
 bokSC('snjokarl5','sn1 sn2 sn3 sn4 sn5 sn6','#E3E8DC');
 bokSC('flytur5','fl1 fl2 fl3 fl4 fl5 fl6','#E3E8DC');
 bokSC('lamb5','la1 la2 la3 la4 la5 la6','#E3E8DC');
@@ -8558,7 +8560,7 @@ Object.assign(STORIES,{
     [['Áfram','kr4']],['Af hverju nær Krummi ekki í vatnið?',['Krukkan er djúp','Krukkan er lokuð','Krukkan er tóm']],'Krummi nær ekki í vatnið'),
   kr4:P('Krummi hugsar og hugsar. Svo tekur hann stein í gogginn.','v_kr4',
     [['Áfram','kr5']],['Hvað tekur Krummi í gogginn?',['Stein','Ber','Fisk']],'Krummi tekur stein í gogginn',
-    XT('Ýttu á steininn í gogginum.','Steinninn er lítill og kringlóttur.','Rétt! Krummi er með góða hugmynd.')),
+    XT('Ýttu á steininn í gogginum.','Krummi heldur á honum. Hann er grár.','Rétt! Krummi er með góða hugmynd.')),
   kr5:P('Plask! Steinninn fer í krukkuna. Svo annar og enn annar. Vatnið hækkar!','v_kr5',
     [['Áfram','kr6']],['Hvað gerir vatnið?',['Það hækkar','Það hverfur','Það frýs']],'Krummi setur steina í krukkuna'),
   kr6:P('Nú nær Krummi í vatnið. Hann drekkur og drekkur. {Klóki|sem er sniðugur} Krummi!','v_kr6',
