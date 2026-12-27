@@ -32,6 +32,7 @@ const BOOKS={
   yamal:'kapa y9_mataro y9_photo y9_304 y9_masia y9_hotel y9_debut y9_euro y9_ten y9_wc y9_e1 y9_e2 y9_e3 y9_street y9_post y9_trivela y9_nico y9_tv y9_shirts',
   stafir1:'bak1 bak2 k_api k_blad k_el k_anamadkur k_is k_ostur k_thyrla k_bolti k_peysa k_diskur k_vettlingur k_gulrot k_ugla k_epli k_aer k_mus k_iglu k_tre k_sol k_fiskur k_hus k_jardarber k_lykill k_lax k_kottur k_nammi k_yddari k_olifa k_regnhlif k_ond k_ur k_ysa',
   mbappe:'kapa b9_bondy b9_poster b9_coach b9_academy b9_map b9_monaco b9_psg b9_wc18 b9_wc22 b9_real b9_boot b9_kids b9_speed b9_lang b9_france b9_celebrate b9_cl b9_ligue',
+  haaland:'kapa h_leeds h_jump h_bryne h_molde h_sports h_salzburg h_yellow h_city h_norway h_treble h_wc h_zen',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
