@@ -57,6 +57,7 @@ const BOOKS={
   skidi:'kapa ski_car ski_school ski_lift ski_run ski_snowman ski_steep ski_help ski_snowy ski_joi ski_cocoa ski_last ski_award',
   handbolti7:'kapa hb_hall hb_warm hb_court hb_def hb_corner hb_shot hb_pass hb_pen hb_bench hb_save hb_draw hb_friend',
   fyrirlidi:'kapa fy_band fy_pack fy_amma fy_ferry fy_island fy_halftime fy_rules fy_disa fy_rain fy_penalty fy_post fy_show fy_diary fy_board fy_bench fy_cup fy_fair fy_home',
+  fyrirlidi2:'kapa f2_gym f2_welcome f2_rules f2_trick f2_bench f2_loss f2_watch f2_signals f2_snow f2_goal f2_breathe f2_semi f2_fair f2_final f2_band f2_pens f2_mvp f2_letter',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
