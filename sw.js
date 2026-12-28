@@ -92,6 +92,7 @@ const BOOKS={
   dyr5:'kapa b5_d1 b5_d2 b5_d3 b5_d4 b5_d5',
   litir5:'kapa b5_li1 b5_li2 b5_li3 b5_li4 b5_li5',
   telja5:'kapa b5_t1 b5_t2 b5_t3 b5_t4 b5_t5',
+  arstidir5:'kapa b5_a1 b5_a2 b5_a3 b5_a4 b5_a5',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
