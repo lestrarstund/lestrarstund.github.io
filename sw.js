@@ -60,6 +60,7 @@ const BOOKS={
   fyrirlidi2:'kapa f2_gym f2_welcome f2_rules f2_trick f2_bench f2_loss f2_watch f2_signals f2_snow f2_goal f2_breathe f2_semi f2_fair f2_final f2_band f2_pens f2_mvp f2_letter',
   hvolpur:'kapa hp_street hp_gate hp_oli hp_play hp_shop hp_pond hp_listen hp_found hp_wet hp_hero hp_snack hp_bell',
   skoli7:'kapa sk_yard sk_swing sk_hook sk_draw sk_lib sk_gym sk_lunch sk_friends sk_home sk_note',
+  utilega7:'kapa ut_jeep ut_tent ut_river ut_peak ut_cave ut_grill ut_rain ut_sleep ut_photo ut_rainbow',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
