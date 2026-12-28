@@ -55,6 +55,7 @@ const BOOKS={
   fotbolti:'kapa f_room f_roomSearch f_gardenFind f_run f_bike f_warm f_amma f_dribble f_pass f_win f_winTeam f_header',
   danacup:'kapa dc_air dc_window dc_tomas dc_school dc_parade dc_dane dc_bra dc_train dc_canteen dc_nor dc_disa dc_capt dc_beach dc_award dc_disco dc_cup dc_home dc_letter',
   skidi:'kapa ski_car ski_school ski_lift ski_run ski_snowman ski_steep ski_help ski_snowy ski_joi ski_cocoa ski_last ski_award',
+  handbolti7:'kapa hb_hall hb_warm hb_court hb_def hb_corner hb_shot hb_pass hb_pen hb_bench hb_save hb_draw hb_friend',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
