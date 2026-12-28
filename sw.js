@@ -107,6 +107,7 @@ const BOOKS={
   hestar9:'kapa he_farm he_brush he_gaits he_river he_hill he_lead he_mare he_reunite he_tolt he_home',
   bakstur9:'kapa ba_kitchen ba_book ba_invent ba_oven ba_burnt ba_deco ba_box ba_win ba_pretty ba_jon',
   stekkjastaur7:'kapa jx_ss1 jx_ss2 jx_ss3 jx_ss4 jx_ss5 jx_ss6',
+  piparkokur7:'kapa jx_pk1 jx_pk2 jx_pk3 jx_pk4 jx_pk5 jx_pk6',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
