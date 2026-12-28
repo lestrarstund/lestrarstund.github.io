@@ -50,6 +50,7 @@ const BOOKS={
   risa:'kapa r_barn r_hatchAfi r_hatch r_food r_hide r_hills r_map r_fog r_falls r_mom r_visit r_ride',
   lundar:'kapa s_beach s_lasi s_map s_row s_whale s_holes s_cliffX s_dig s_crab s_choco s_captain s_shells',
   draugur:'kapa d9_sleep d9_teacher d9_hall d9_attic d9_clues d9_organ d9_jon d9_kittens d9_window d9_e1 d9_e2 d9_e3 d9_story d9_clock d9_floor d9_staff d9_brave d9_shadows',
+  leikur7:'kapa lk_room lk_kitchen lk_garden lk_team lk_field lk_defend lk_pass lk_goal lk_lilja lk_huddle lk_medal lk_car',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
