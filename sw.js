@@ -110,6 +110,7 @@ const BOOKS={
   piparkokur7:'kapa jx_pk1 jx_pk2 jx_pk3 jx_pk4 jx_pk5 jx_pk6',
   hreindyr7:'kapa jx_hr1 jx_hr2 jx_hr3 jx_hr4 jx_hr5 jx_hr6',
   skata7:'kapa jx_sk1 jx_sk2 jx_sk3 jx_sk4 jx_sk5 jx_sk6',
+  jolapakki9:'kapa jx_pp1 jx_pp2 jx_pp3 jx_pp4 jx_pp5 jx_pp6',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
