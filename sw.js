@@ -48,6 +48,7 @@ const BOOKS={
   dreki:'kapa d_sad d_hide d_owl d_twoCaves d_paths d_cave d_caveTalk d_caveBubbles d_dragonsCome d_caveWin d_friends d_glow',
   geimur:'kapa g_yardTorch g_panel g_yardBibi g_wish g_rocks g_crater g_rabbit g_bulbDrag g_rocksSwitch g_win g_torchWin g_winJump',
   risa:'kapa r_barn r_hatchAfi r_hatch r_food r_hide r_hills r_map r_fog r_falls r_mom r_visit r_ride',
+  lundar:'kapa s_beach s_lasi s_map s_row s_whale s_holes s_cliffX s_dig s_crab s_choco s_captain s_shells',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
