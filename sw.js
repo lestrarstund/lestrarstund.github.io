@@ -83,6 +83,7 @@ const BOOKS={
   sveppanet9:'kapa sci_sv1 sci_sv2 sci_sv3 sci_sv4 sci_sv5 sci_sv6',
   kria7:'kapa sci_kr1 sci_kr2 sci_kr3 sci_kr4 sci_kr5',
   hverir7:'kapa sci_hk1 sci_hk2 sci_hk3 sci_hk4 sci_hk5',
+  dna9:'kapa sci_dn1 sci_dn2 sci_dn3 sci_dn4 sci_dn5 sci_dn6',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
