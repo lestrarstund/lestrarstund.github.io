@@ -105,6 +105,7 @@ const BOOKS={
   grisir9:'kapa ft_pg7 ft_pg8 ft_pg9 ft_pg10 ft_pg11 ft_pg12',
   bokasafn9:'kapa bs_note bs_rosa bs_think bs_clock bs_pc bs_shelf bs_rosa2 bs_chest bs_reveal bs_capsule',
   hestar9:'kapa he_farm he_brush he_gaits he_river he_hill he_lead he_mare he_reunite he_tolt he_home',
+  bakstur9:'kapa ba_kitchen ba_book ba_invent ba_oven ba_burnt ba_deco ba_box ba_win ba_pretty ba_jon',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
