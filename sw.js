@@ -47,6 +47,7 @@ const BOOKS={
   stelpur:'kapa sk_first sk_goal1 sk_comeback sk_euro09 sk_margret sk_2013 sk_dagny sk_sara sk_2017 sk_comebacksara sk_sveindis sk_2022 sk_penalty sk_glodis sk_2025 sk_flowers sk_five sk_kids',
   dreki:'kapa d_sad d_hide d_owl d_twoCaves d_paths d_cave d_caveTalk d_caveBubbles d_dragonsCome d_caveWin d_friends d_glow',
   geimur:'kapa g_yardTorch g_panel g_yardBibi g_wish g_rocks g_crater g_rabbit g_bulbDrag g_rocksSwitch g_win g_torchWin g_winJump',
+  risa:'kapa r_barn r_hatchAfi r_hatch r_food r_hide r_hills r_map r_fog r_falls r_mom r_visit r_ride',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
