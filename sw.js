@@ -54,6 +54,7 @@ const BOOKS={
   velmenni:'kapa r9_robot r9_code r9_sensor r9_bonk r9_paint r9_gym r9_wire r9_run r9_think r9_silver r9_gold r9_fast r9_dance r9_battery r9_amma r9_video r9_card r9_night',
   fotbolti:'kapa f_room f_roomSearch f_gardenFind f_run f_bike f_warm f_amma f_dribble f_pass f_win f_winTeam f_header',
   danacup:'kapa dc_air dc_window dc_tomas dc_school dc_parade dc_dane dc_bra dc_train dc_canteen dc_nor dc_disa dc_capt dc_beach dc_award dc_disco dc_cup dc_home dc_letter',
+  skidi:'kapa ski_car ski_school ski_lift ski_run ski_snowman ski_steep ski_help ski_snowy ski_joi ski_cocoa ski_last ski_award',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
