@@ -67,6 +67,7 @@ const BOOKS={
   geimstod:'kapa s9_arrive s9_float s9_window s9_food s9_lab s9_walk s9_control s9_sleep s9_call s9_tall s9_aurora s9_splash s9_gym s9_water s9_spin s9_flame s9_letter s9_iceland',
   vitinn:'kapa v_night v_amma v_book v_door v_harbor v_stones v_window v_stairs v_dusk v_silja v_gunnar v_raven v_plan v_sigga v_scope v_radio v_boots v_night2',
   leifur:'kapa le_greenland le_ice le_farm le_bjarni le_ship le_horse le_knorr le_helluland le_markland le_salmon le_houses le_tyrkir le_explore le_vinland le_skerry le_lucky le_canada le_statue',
+  bankaranid:'kapa bk_c1 bk_c2 bk_c3 bk_c4 bk_c5',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
