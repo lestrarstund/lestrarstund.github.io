@@ -70,6 +70,7 @@ const BOOKS={
   bankaranid:'kapa bk_c1 bk_c2 bk_c3 bk_c4 bk_c5',
   solkerfi:'kapa so_balc so_sun so_earth so_hot so_mars so_jup so_sat so_ice so_moon so_light so_steps so_eight',
   askja:'kapa as_road as_amma as_pumice as_moonlike as_geo as_neil as_lake as_apollo as_rocks as_play as_hut as_artemis as_mars as_museum as_think as_book as_skip as_photo',
+  nordurljos:'kapa nl_out nl_sun nl_cam nl_field nl_colors nl_amma nl_south nl_dark nl_listen nl_corona nl_flare nl_snow nl_cocoa nl_letter nl_late nl_school nl_phone nl_magnet',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
