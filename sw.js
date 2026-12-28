@@ -86,6 +86,7 @@ const BOOKS={
   dna9:'kapa sci_dn1 sci_dn2 sci_dn3 sci_dn4 sci_dn5 sci_dn6',
   flekar9:'kapa sci_fl1 sci_fl2 sci_fl3 sci_fl4 sci_fl5 sci_fl6',
   refur7b:'kapa mv_white mv_mouse mv_cache mv_ptarmigan mv_seal mv_aurora mv_storm mv_paws mv_loa mv_spring mv_home mv_newden',
+  kisa5:'kapa b5_k1 b5_k2 b5_k3 b5_k4 b5_k5',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
