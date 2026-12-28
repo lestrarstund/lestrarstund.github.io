@@ -69,6 +69,7 @@ const BOOKS={
   leifur:'kapa le_greenland le_ice le_farm le_bjarni le_ship le_horse le_knorr le_helluland le_markland le_salmon le_houses le_tyrkir le_explore le_vinland le_skerry le_lucky le_canada le_statue',
   bankaranid:'kapa bk_c1 bk_c2 bk_c3 bk_c4 bk_c5',
   solkerfi:'kapa so_balc so_sun so_earth so_hot so_mars so_jup so_sat so_ice so_moon so_light so_steps so_eight',
+  askja:'kapa as_road as_amma as_pumice as_moonlike as_geo as_neil as_lake as_apollo as_rocks as_play as_hut as_artemis as_mars as_museum as_think as_book as_skip as_photo',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
