@@ -99,6 +99,7 @@ const BOOKS={
   geitur7:'kapa ft_gt1 ft_gt2 ft_gt3 ft_gt4 ft_gt5 ft_gt6',
   raudhetta7:'kapa ft_rh1 ft_rh2 ft_rh3 ft_rh4 ft_rh5 ft_rh6',
   grisir7:'kapa ft_pg1 ft_pg2 ft_pg3 ft_pg4 ft_pg5 ft_pg6',
+  mjallhvit7:'kapa ft_mj1 ft_mj2 ft_mj3 ft_mj4 ft_mj5 ft_mj6',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
