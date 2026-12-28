@@ -64,6 +64,7 @@ const BOOKS={
   sund7:'kapa sn_pool sn_warm sn_coach sn_race sn_relay sn_cheer sn_board sn_hug sn_podium sn_ice',
   sjo:'kapa k_deck k_sail k_bassi k_storm k_octo k_palms k_cave k_dig k_monkey k_gold k_book k_pearl',
   eldfjall:'kapa f9_quake f9_seis f9_map f9_drone f9_control f9_erupt f9_wall f9_dronefly f9_sample f9_sheep f9_school f9_newland f9_moss f9_lagoon f9_gps f9_pack f9_nightdog f9_stones kria',
+  geimstod:'kapa s9_arrive s9_float s9_window s9_food s9_lab s9_walk s9_control s9_sleep s9_call s9_tall s9_aurora s9_splash s9_gym s9_water s9_spin s9_flame s9_letter s9_iceland',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
