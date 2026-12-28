@@ -76,6 +76,7 @@ const BOOKS={
   vatnsdropi7:'kapa sci_vd1 sci_vd2 sci_vd3 sci_vd4 sci_vd5 sci_vd6',
   landnam:'kapa l_museum l_ship l_beach l_pillars l_carry l_steam l_house l_runes l_sunstone l_e1 l_e2 l_e3 l_horses l_night l_falcon l_rain l_ship2 l_beach2',
   hvalir:'kapa hv_boat hv_blow hv_mom hv_tail hv_minke hv_song hv_jump hv_blue hv_puff hv_krill hv_orca hv_museum',
+  byfluga7:'kapa sci_bf1 sci_bf2 sci_bf3 sci_bf4 sci_bf5 sci_bf6',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
