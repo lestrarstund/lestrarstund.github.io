@@ -3095,27 +3095,6 @@ const MESSI={skin:'l',hair:'short',hairGrad:'gHair',beard:'#7A4422',iris:'#4A2A1
 const DINHO={skin:'d',hair:'curly',hairGrad:'gHairB',band:'#FFFFFF',jersey:'pBarca',shorts:'gSailor',iris:'#3A2414',shoeColor:'#2B2F3A'};
 const SC={
   /* Fótbolti */
-  f_room:()=>bgRoom()+kid(140,214,.9,{...SARA,shoes:false,mouth:'worry'}),
-  f_roomSearch:()=>bgRoom({search:true}),
-  f_gardenFind:()=>bgGarden()
-    +hit('bucket','Fata',bucket(112,216,1),112,200,26)
-    +hit('ball','Bolti',ball(248,220,11),248,220,24)
-    +hit('shoe2','Skór hjá blómunum',`<ellipse cx="350" cy="224" rx="48" ry="12" fill="#7A4A26"/><g transform="translate(346 222)"><path d="M-12 -6 h12 q10 0 10 8 h-22z" fill="#FF5A4E"/><rect x="-12" y="1" width="22" height="3" fill="#fff"/></g>${[[312,214,'#FF8BC7'],[328,206,'#FFE45C'],[370,206,'#C3B0FF'],[388,214,'#FF8BC7'],[360,212,'#FFE45C']].map(([a,b,c])=>`<path d="M${a} ${b+16} V${b}" stroke="#3E9E4A" stroke-width="2.5"/><circle cx="${a}" cy="${b}" r="6" fill="${c}"/><circle cx="${a}" cy="${b}" r="2.2" fill="#fff"/>`).join('')}`,350,214,36)
-    +dog(178,208,.9,{shoe:true}),
-  f_run:()=>bgTown()+`<path d="M108 170 h-34 M112 186 h-44 M104 200 h-30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>`+kid(150,224,.78,{...SARA,arms:'up'}),
-  f_bike:()=>bgTown()+bike(84,226,1)+kid(150,228,.72,SARA)+duck(250,226,1)+[0,1,2,3,4].map(i=>duck(282+i*22,228,.55,true)).join(''),
-  f_warm:()=>bgStadium()
-    +dropZ('tinna','Tinna',200,170,40,kid(200,214,.62,{hair:'pony',hairGrad:'gHairR',bolt:true}))
-    +dropZ('loa','Lóa',280,166,40,kid(280,210,.62,LOA))
-    +dropZ('disa','Dísa',354,172,40,kid(354,216,.62,{skin:'l',hair:'short',hairGrad:'gHair',bolt:true}))
-    +kid(80,228,.8,SARA)+dragI('ball','Bolti',ball(122,222,11),122,222),
-  f_amma:()=>bgStadium({noCrowd:false})+`<rect x="196" y="56" width="90" height="44" rx="5" fill="#fff" stroke="#E8604E" stroke-width="3"/><text x="241" y="75" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="#E8483A">ÁFRAM</text><text x="241" y="94" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="#E8483A">SARA!</text>`
-    +kid(306,146,.6,{...AMMA,arms:'up'})+`<rect y="132" width="400" height="8" fill="#2F3A80"/>`+kid(110,232,.74,SARA)+kid(186,232,.72,LOA),
-  f_dribble:()=>bgStadium({noLines:true})+goal()+kid(336,204,.8,{skin:'l',hair:'short',jersey:'gGreen',shorts:'gGreen',gloves:true,arms:'up',shoeColor:'#2B2F45',mouth:'o'})+kid(108,230,.9,SARA)+ball(160,222,10),
-  f_pass:()=>bgStadium({noLines:true})+goal()+`<path d="M120 150 Q170 104 222 150" stroke="#fff" stroke-width="3" stroke-dasharray="6 7" fill="none" opacity=".9"/>`+kid(104,228,.84,SARA)+kid(232,224,.8,{...LOA,arms:'wave'})+ball(170,124,9),
-  f_win:()=>bgStadium()+confetti(3,44)+kid(146,224,.86,{...SARA,arms:'up',medal:true})+kid(246,224,.8,{...LOA,arms:'up'})+dog(330,228,.7),
-  f_winTeam:()=>bgStadium()+confetti(5,44)+kid(156,224,.84,{...LOA,arms:'up'})+kid(250,224,.84,{...SARA,arms:'up'})+ball(330,226,10),
-  f_header:()=>bgStadium({noLines:true})+goal()+confetti(8,20)+`<path d="M250 104 Q280 96 316 140" stroke="#fff" stroke-width="3" stroke-dasharray="5 6" fill="none"/>`+ball(318,146,10)+kid(230,226,.78,{...SARA,arms:'up',lift:46}),
   /* Drekar */
   /* Geimurinn */
   /* Risaeðlur */
@@ -3792,7 +3771,7 @@ Object.assign(SC,{
 /* ================= Sögurnar ================= */
 const P=(text,scene,choices,q,ev,x={})=>({text,scene,choices,q,ev,...x});
 const STORIES={
- fotbolti:{id:'fotbolti',title:'Stóri leikurinn',label:'Fótbolti',thumb:'f_win',start:'f1',pages:{
+ fotbolti:{id:'fotbolti',title:'Stóri leikurinn',label:'Fótbolti',thumb:'v_cv_fotbolti',start:'f1',pages:{
   f1:P('Sara er sjö ára og elskar fótbolta. Í dag er stóri leikurinn. Liðið hennar heitir Eldingarnar. Sara klæðir sig í gulu treyjuna. En æ, æ! Hvar eru takkaskórnir hennar?','f_room',
     [['Leita í herberginu','f2a'],['Spyrja hundinn Snata','f2b']],['Hvað heitir liðið hennar Söru?',['Eldingarnar','Ljónin','Stjörnurnar']],'Sara finnur ekki skóna sína'),
   f2a:P('Sara leitar í herberginu. Skórnir eru ekki í skápnum. Þeir eru ekki á hillunni. Þeir eru ekki heldur í dótakassanum. En sjáðu! Það {glittir|sést bara örlítið} í eitthvað rautt undir rúminu.','f_roomSearch',
@@ -8323,6 +8302,10 @@ bokG('velmenni','r9_robot r9_code r9_sensor r9_bonk r9_paint r9_gym r9_wire r9_r
   r9_code:()=>hitR('c2','Spjald: áfram hægri áfram áfram',83,70,51,50)+hitR('c3','Spjald: áfram áfram vinstri áfram',322,70,50,50)+hitR('c1','Spjald: áfram áfram hægri áfram',204,70,52,50),
   r9_sensor:()=>hitR('owl','Ugla',46,67,42,44)+hitR('cat','Köttur',346,63,42,40)+hitR('bat','Leðurblaka',201,65,60,46),
   r9_wire:()=>hitR('wheel','Hjól',80,122,46,52)+hitR('eye','Auga úr flöskutappa',308,121,28,32)+hitR('wire','Laus vír',218,152,40,38)});
+bokG('fotbolti','f_room f_roomSearch f_gardenFind f_run f_bike f_warm f_amma f_dribble f_pass f_win f_winTeam f_header','#E3DFCD',{
+  f_roomSearch:()=>hitR('closet','Skápur',52,82,44,66)+hitR('shelf','Hilla',196,46,56,32)+hitR('box','Dótakassi',54,205,46,30)+hitR('shoes','Skór undir rúminu',350,210,34,28),
+  f_gardenFind:()=>hitR('bucket','Fata',22,186,22,30)+hitR('ball','Bolti',52,212,24,25)+hitR('shoe2','Skór hjá blómunum',350,206,42,27),
+  f_warm:()=>dropZ('tinna','Tinna',119,120,38)+dropZ('loa','Lóa',201,120,40)+dropZ('disa','Dísa',278,120,38)+dragI('ball','Bolti',`<ellipse cx="44" cy="219" rx="15" ry="3.5" fill="#4E6B3A" fill-opacity=".35"/><g transform="translate(44 205)"><circle r="14" fill="#FBFAF5" stroke="#2B2F3A" stroke-width="1.5"/><path d="M-13.4 4 A14 14 0 0 0 11 8.6 Q0 13 -13.4 4Z" fill="#9FB0C0" fill-opacity=".5"/><path d="M0 -5.6 L5.4 -1.7 L3.3 4.6 H-3.3 L-5.4 -1.7Z M-4.6 -13.1 L4.6 -13.1 L0 -10.2Z M12.8 -5.4 L13.9 1.6 L10.4 -2.6Z M-12.8 -5.4 L-13.9 1.6 L-10.4 -2.6Z M8.9 10.8 L4 13.3 L6 8.8Z M-8.9 10.8 L-4 13.3 L-6 8.8Z" fill="#2E3340"/><path d="M0 -5.6 V-10.2 M5.4 -1.7 L10.4 -2.6 M3.3 4.6 L6 8.8 M-3.3 4.6 L-6 8.8 M-5.4 -1.7 L-10.4 -2.6" stroke="#2E3340" stroke-width="1.1" fill="none"/></g>`,44,205)});
 /* Hreyfing ofan á myndum: [tegund, fjöldi, efst %, neðst %] */
 const LIFA={r9_card:['regn',10],r9_gold:['konfetti',16],r9_silver:['konfetti',12],lk_garden:['frae',10],lk_medal:['konfetti',12],d9_jon:['stjornur',10],d9_kittens:['frae',12],d9_attic:['frae',10],s_dig:['frae',10],s_holes:['frae',10],r_ride:['frae',10],r_hills:['frae',16],r_hatchAfi:['frae',8],r_hatch:['frae',10],r_barn:['frae',12],g_winJump:['stjornur',16],g_torchWin:['stjornur',16],g_win:['stjornur',18],g_rocksSwitch:['stjornur',18],g_bulbDrag:['stjornur',16],g_rabbit:['stjornur',14],g_crater:['stjornur',14],g_rocks:['stjornur',16],g_wish:['stjornur',20],g_yardBibi:['stjornur',12],d_friends:['bolur',18],d_caveWin:['bolur',14],d_caveBubbles:['bolur',18],d_glow:['stjornur',16],d_owl:['stjornur',16],sk_sara:['konfetti',16],sk_2017:['regn',24],sk_dagny:['regn',26],sk_first:['regn',26],sj_trophy:['konfetti',18],sj_title:['konfetti',16],k9_cup:['konfetti',14],k9_qualify:['konfetti',16],h9_gisli:['konfetti',12],h9_bronze:['konfetti',16],i9_france:['regn',18],ka_never:['regn',18],ka_no:['regn',18],ka_title:['konfetti',18],ka_euros:['konfetti',14],ka_ucl19:['konfetti',14],be_never:['regn',18],be_pokal:['konfetti',18],pa_cold:['snjor',16],pa_mutd:['regn',18],pa_cwc:['konfetti',14],pa_ecl:['konfetti',16],vi_ucl24:['konfetti',16],sa_2025:['konfetti',14],sa_cl19:['konfetti',18],c_united:['regn',18],m_piggy:['konfetti',16],m_wc22:['gull',20],h_treble:['konfetti',16],h_leeds:['regn',20],b9_ligue:['konfetti',18],b9_cl:['regn',24],b9_wc22:['konfetti',14],b9_wc18:['regn',26],y9_e1:['gull',20],y9_nico:['konfetti',20],rf_snow:['snjor',20],rf_white:['snjor',14],v_sn1:['snjor',18],v_sn2:['snjor',24],v_la6:['frae',12,20,70],v_tu2:['stjornur',12,2,28,60,38],v_tu3:['stjornur',11,2,19,66,38],v_tu4:['stjornur',12,2,24,62,36],v_tu5:['stjornur',12,3,36,32,98],v_ba7b:['regn',24],v_be6:['stjornur',12,4,62,92,27],v_be7:['stjornur',6,3,20,40,62],v_el6:['stjornur',6,3,24,60,75],v_fs4:['stjornur',12,3,28,42,97],v_to5:['bylur',26,0,100,-2,100,1],v_mm2:['snjor',18],v_ha1:['bolur',9,34,94],v_ha2:['bolur',8,30,84],v_ha4:['stjornur',12,3,26,82,14],v_ha5:['bolur',10,40,96],v_ha7:['stjornur',12,3,22],v_kb5a:['stjornur',14,6,36,8,92],v_or4:['bolur',7,46,80,39,68]};
 Object.assign(STORIES,{

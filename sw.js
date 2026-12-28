@@ -52,6 +52,7 @@ const BOOKS={
   draugur:'kapa d9_sleep d9_teacher d9_hall d9_attic d9_clues d9_organ d9_jon d9_kittens d9_window d9_e1 d9_e2 d9_e3 d9_story d9_clock d9_floor d9_staff d9_brave d9_shadows',
   leikur7:'kapa lk_room lk_kitchen lk_garden lk_team lk_field lk_defend lk_pass lk_goal lk_lilja lk_huddle lk_medal lk_car',
   velmenni:'kapa r9_robot r9_code r9_sensor r9_bonk r9_paint r9_gym r9_wire r9_run r9_think r9_silver r9_gold r9_fast r9_dance r9_battery r9_amma r9_video r9_card r9_night',
+  fotbolti:'kapa f_room f_roomSearch f_gardenFind f_run f_bike f_warm f_amma f_dribble f_pass f_win f_winTeam f_header',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
