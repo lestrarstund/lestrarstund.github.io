@@ -74,6 +74,7 @@ const BOOKS={
   surtsey:'kapa su_boat su_radio su_under su_name su_lava su_plant su_sci su_birds su_tomato su_seal su_spider su_shrink su_unesco su_heimaey su_chain su_eldh su_count su_future',
   ovedrid:'kapa ov_radio ov_sheep ov_prep ov_count ov_dark ov_storm ov_phone ov_fence ov_eyes ov_free ov_jeep ov_kitchen ov_barn ov_night ov_morning ov_name ov_rescue ov_igloo',
   vatnsdropi7:'kapa sci_vd1 sci_vd2 sci_vd3 sci_vd4 sci_vd5 sci_vd6',
+  landnam:'kapa l_museum l_ship l_beach l_pillars l_carry l_steam l_house l_runes l_sunstone l_e1 l_e2 l_e3 l_horses l_night l_falcon l_rain l_ship2 l_beach2',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
