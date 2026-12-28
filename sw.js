@@ -80,6 +80,7 @@ const BOOKS={
   tre7:'kapa sci_tr1 sci_tr2 sci_tr3 sci_tr4 sci_tr5 sci_tr6',
   kolkrabbi9:'kapa sci_kk1 sci_kk2 sci_kk3 sci_kk4 sci_kk5 sci_kk6',
   solskjoldur9:'kapa sci_ss1 sci_ss2 sci_ss3 sci_ss4 sci_ss5 sci_ss6',
+  sveppanet9:'kapa sci_sv1 sci_sv2 sci_sv3 sci_sv4 sci_sv5 sci_sv6',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
