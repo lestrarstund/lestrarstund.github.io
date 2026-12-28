@@ -103,6 +103,7 @@ const BOOKS={
   hans7:'kapa ft_hg1 ft_hg2 ft_hg3 ft_hg4 ft_hg5 ft_hg6',
   geitur9:'kapa ft_gt7 ft_gt8 ft_gt9 ft_gt10 ft_gt11 ft_gt12',
   grisir9:'kapa ft_pg7 ft_pg8 ft_pg9 ft_pg10 ft_pg11 ft_pg12',
+  bokasafn9:'kapa bs_note bs_rosa bs_think bs_clock bs_pc bs_shelf bs_rosa2 bs_chest bs_reveal bs_capsule',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
