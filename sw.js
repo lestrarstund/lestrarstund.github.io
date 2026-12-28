@@ -62,6 +62,7 @@ const BOOKS={
   skoli7:'kapa sk_yard sk_swing sk_hook sk_draw sk_lib sk_gym sk_lunch sk_friends sk_home sk_note',
   utilega7:'kapa ut_jeep ut_tent ut_river ut_peak ut_cave ut_grill ut_rain ut_sleep ut_photo ut_rainbow',
   sund7:'kapa sn_pool sn_warm sn_coach sn_race sn_relay sn_cheer sn_board sn_hug sn_podium sn_ice',
+  sjo:'kapa k_deck k_sail k_bassi k_storm k_octo k_palms k_cave k_dig k_monkey k_gold k_book k_pearl',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
