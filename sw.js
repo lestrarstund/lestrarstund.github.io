@@ -78,6 +78,7 @@ const BOOKS={
   hvalir:'kapa hv_boat hv_blow hv_mom hv_tail hv_minke hv_song hv_jump hv_blue hv_puff hv_krill hv_orca hv_museum',
   byfluga7:'kapa sci_bf1 sci_bf2 sci_bf3 sci_bf4 sci_bf5 sci_bf6',
   tre7:'kapa sci_tr1 sci_tr2 sci_tr3 sci_tr4 sci_tr5 sci_tr6',
+  kolkrabbi9:'kapa sci_kk1 sci_kk2 sci_kk3 sci_kk4 sci_kk5 sci_kk6',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
