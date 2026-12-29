@@ -72,6 +72,7 @@ p{margin:0}
 .btn svg{flex:none}
 @media (max-width:980px){.navlinks{display:none}}
 @media (max-width:520px){.top nav{padding:10px 16px;gap:10px}.brand{font-size:17px}.btn.sm{padding:9px 13px;font-size:14px}.corner .dl span{display:none}.corner .dl{width:44px;padding:0}}
+@media (max-width:345px){.corner .dl{display:none}}
 
 /* ----- almennt ----- */
 section{padding:clamp(72px,9vw,120px) 0 0}
@@ -179,7 +180,7 @@ h1{font-size:clamp(44px,6.4vw,80px);line-height:.98;letter-spacing:-.045em}
 .nytop p:not(.eyebrow){color:var(--ink2);margin-top:16px;max-width:520px}
 .nytop>img{width:100%;border-radius:var(--r);box-shadow:0 24px 50px -24px rgba(20,60,110,.45)}
 @media (min-width:900px){.nytop{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
-.hillur{margin-top:48px;display:grid;gap:30px}
+.hillur{margin-top:48px;display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
 .hilla h3{font-size:19px;margin-bottom:14px}
 .hrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-24px;padding:2px 24px 14px;scroll-padding-inline:24px;scrollbar-width:none}
 .hrow::-webkit-scrollbar{display:none}
@@ -450,7 +451,7 @@ dialog::backdrop{background:rgba(20,24,32,.45);-webkit-backdrop-filter:blur(4px)
       <div>
         <p class="eyebrow">Nýjar bækur<span class="new">NÝTT</span></p>
         <h2>Tuttugu nýjar sögur með vatnslitamyndum</h2>
-        <p>Kindin sem flaug í loftbelg, jeppinn sem gafst ekki upp á Mars og hrafninn sem leysti þrautina. Sumar sögurnar eru dagsannar, aðrar eru vísindi eða tilraunir sem má prófa heima.</p>
+        <p>Kindin sem flaug í loftbelg, jeppinn sem gafst ekki upp á Mars og hrafninn sem leysti þrautina. Sumar sögurnar eru dagsannar, aðrar eru vísindi eða tilraunir sem má prófa heima. Allar eldri bækurnar hafa líka fengið nýjar vatnslitamyndir.</p>
         <p>Barnið getur skoðað hverja mynd í fullri stærð og á mörgum þeirra er eitthvað sem það þarf að finna.</p>
       </div>
       <img src="app/myndir/velkomin/flug_b.webp" loading="lazy" width="1120" height="672" alt="Vatnslitamynd: tvö börn, köttur og hvolpur fljúga á opinni bók yfir íslenskt landslag">
@@ -514,7 +515,7 @@ dialog::backdrop{background:rgba(20,24,32,.45);-webkit-backdrop-filter:blur(4px)
     <p class="eyebrow" style="color:var(--orange)">Vísindasögur</p>
     <div class="sechead">
       <h2>Frá vatnsdropa á himninum að fljótandi járni í kjarna jarðar</h2>
-      <p>Tíu sögur þar sem barnið kannar heiminn. Myndirnar eru í sínum eigin stíl, eins og skýringarmyndir í fallegri fræðibók.</p>
+      <p>Tíu sögur þar sem barnið kannar heiminn. Vatnslitamyndirnar sýna það sem augað sér ekki, til dæmis segulsvið jarðar og sveppaþræðina undir skóginum.</p>
     </div>
     <div class="tiles">
       <div class="tile"><img src="assets/sci-vatnsdropi7.webp" loading="lazy" width="800" height="480" alt=""><b>Ferðalag vatnsdropans</b><small>7–8 ára</small></div>
@@ -537,7 +538,7 @@ dialog::backdrop{background:rgba(20,24,32,.45);-webkit-backdrop-filter:blur(4px)
     <p class="eyebrow">Jólin í Lestrarstund<span class="new">NÝTT</span></p>
     <div class="sechead">
       <h2 style="color:#fff">Jólasögur með jólasveinum, Grýlu og álfum</h2>
-      <p>Tólf jólasögur fyrir öll aldursstig, flestar myndskreyttar eins og klipptar úr pappír. Í desember birtast þær saman efst í bókasafninu.</p>
+      <p>Tólf jólasögur fyrir öll aldursstig, allar með vatnslitamyndum af snjó, kertaljósi og íslenskum jólasveinum. Í desember birtast þær saman efst í bókasafninu.</p>
     </div>
     <div class="tiles">
       <div class="tile"><img src="assets/xmas-stekkjastaur7.webp" loading="lazy" width="800" height="480" alt=""><b>Stekkjastaur svaf yfir sig</b><small>7–8 ára</small></div>

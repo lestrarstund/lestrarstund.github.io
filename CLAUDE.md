@@ -6,7 +6,7 @@ Allur texti sem notendur sjá er á íslensku. Skrifaðu nýjan texta, athugasem
 
 ## Skrár
 
-- `index.html`: heimasíðan á lestrarstund.github.io, með „Opna appið“ og „Sækja appið“. Myndirnar hennar eru í `assets/`.
+- `index.html`: heimasíðan á lestrarstund.github.io, með „Opna appið“ og „Sækja appið“. Myndirnar hennar eru í `assets/` (`sci-*` og `xmas-*` eru kápumyndir bókanna, 800×480).
 - `app/index.html`: allt appið í einni skrá (útlit, sögur, myndir og virkni). Opnast á `/app/`.
 - `app/myndir/`: vatnslitamyndir (WebP, 1600×960 eða 1440×864, og 1200×720 í eldri bókum sem fengu nýjar myndir), ein mappa fyrir hverja bók (`jol/` fyrir dagatalið, `velkomin/` fyrir velkomna- og upphafsskjáinn). Senan sýnir myndina með `mynd()` og snertisvæðin eru merkt með `hitR()`. Í nýrri bókum er líka `kapa.webp` (520×312) fyrir bókasafnið.
 - `sw.js`: service worker sem vistar heimasíðuna og appið svo þau virki án nets.
@@ -28,7 +28,7 @@ grep -n '^/\* [=-]\{5,\}' app/index.html
 Helstu kaflar, í þessari röð:
 
 - CSS, þar á meðal útlit A–D á lesskjánum og hreyfingar.
-- Myndir teiknaðar með kóða: persónur, bakgrunnar, senur og persónubankinn.
+- Myndir teiknaðar með kóða: persónubankinn, leikirnir og eldri senur. Allar bækur eru komnar með vatnslitamyndir, svo `bokG` og `bokSC` neðar í skránni koma í stað gömlu senanna.
 - `const STORIES={...}` (kaflinn „Sögurnar“) og síðan fleiri sögulotur sem bætast við á eftir. Hver síða er búin til með `P(text, scene, choices, q, ev, x)`.
 - Geymsla, aðgangar (PIN, samstilling, Firebase) og nafnlaus talning.
 - Viðmótið: Heim, Lestur, Spurningar, Foreldrasvæði og viðbætur (krukka, orðabanki, upptökur, heimalestur o.fl.).
