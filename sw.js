@@ -112,6 +112,7 @@ const BOOKS={
   skata7:'kapa jx_sk1 jx_sk2 jx_sk3 jx_sk4 jx_sk5 jx_sk6',
   jolapakki9:'kapa jx_pp1 jx_pp2 jx_pp3 jx_pp4 jx_pp5 jx_pp6',
   solstodur9:'kapa jx_so1 jx_so2 jx_so3 jx_so4 jx_so5 jx_so6',
+  threttandi9:'kapa jx_th1 jx_th2 jx_th3 jx_th4 jx_th5 jx_th6',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
