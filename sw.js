@@ -116,6 +116,7 @@ const BOOKS={
   jolakottur7:'kapa jx_jk1 jx_jk2 jx_jk3 jx_jk4 jx_jk5 jx_jk6',
   laufabraud9:'kapa jx_lb1 jx_lb2 jx_lb3 jx_lb4 jx_lb5 jx_lb6 jx_lb7',
   raudhetta9:'kapa ft_rh7 ft_rh8 ft_rh9 ft_rh10 ft_rh11 ft_rh12',
+  mjallhvit9:'kapa ft_mj7 ft_mj8 ft_mj9 ft_mj10 ft_mj11 ft_mj12',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
