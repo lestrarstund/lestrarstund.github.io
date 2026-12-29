@@ -118,6 +118,7 @@ const BOOKS={
   raudhetta9:'kapa ft_rh7 ft_rh8 ft_rh9 ft_rh10 ft_rh11 ft_rh12',
   mjallhvit9:'kapa ft_mj7 ft_mj8 ft_mj9 ft_mj10 ft_mj11 ft_mj12',
   hans9:'kapa ft_hg7 ft_hg8 ft_hg9 ft_hg10 ft_hg11 ft_hg12',
+  bukolla7:'kapa ft_bk1 ft_bk2 ft_bk3 ft_bk4 ft_bk5 ft_bk6',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
