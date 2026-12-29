@@ -46,6 +46,7 @@ Fylgdu mynstrinu sem er fyrir í kaflanum sem þú breytir. Nýjar sögur fara �
 - **Bókartitlar:** orð með 11 stafi eða fleiri í titli fær orðamörk í `TTLB` (t.d. `'sleða|hundurinn'`) svo bandstrikið á kápunni lendi rétt. `fitTitles` minnkar letrið ef titillinn rúmast ekki.
 - **Vatnslitabækur:** `bokSC('mappa','síða1 síða2 …',litur,{síða:()=>hitR(…)})` skráir allar senur bókarinnar (`v_<síða>` og kápuna `v_cv_<mappa>`). `LIFA` gefur mynd létta hreyfingu (snjór, regn, stjörnur, loftbólur eða fræ). Rétta snertisvæðið heitir `goal` og þarf að koma síðast, á eftir minnst einu röngu.
 - **Eldri bækur með nýjum myndum:** `bokG('bók','sena1 sena2 …',litur,{…})` virkar eins og `bokSC` en senurnar halda gömlu nöfnunum (án `v_`) og svör verkefnanna haldast óbreytt. Myndin heitir eins og senan.
+- **Jólasögur:** `xmas:true` á sögunni. Þær sjást aðeins frá 1. desember til og með 6. janúar, eins og jóladagatalið (`xmasSeason`, `xmasHid`). Í nóvember lætur appið hvern lesanda vita einu sinni að þær séu væntanlegar (`xmasNews`). Notaðu `xmasHid(st)` þegar sögur eru taldar upp á nýjum stað fyrir börnin.
 - **Fróðleiksmoli:** `fact:['Vissir þú?','…']` á sögunni birtist á umbunarskjánum. Fyrirsögnin getur líka verið „Prófaðu heima“, „Prófaðu úti“ eða „Mundu“. Molarnir í eldri sögunum eru saman í einum lista á eftir sögulotunum.
 - **Sagnafjöldi:** tölurnar á heimasíðunni (`index.html`) telja ekki daga jóladagatalsins né Bankaránið.
 
