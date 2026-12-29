@@ -114,6 +114,7 @@ const BOOKS={
   solstodur9:'kapa jx_so1 jx_so2 jx_so3 jx_so4 jx_so5 jx_so6',
   threttandi9:'kapa jx_th1 jx_th2 jx_th3 jx_th4 jx_th5 jx_th6',
   jolakottur7:'kapa jx_jk1 jx_jk2 jx_jk3 jx_jk4 jx_jk5 jx_jk6',
+  laufabraud9:'kapa jx_lb1 jx_lb2 jx_lb3 jx_lb4 jx_lb5 jx_lb6 jx_lb7',
 };
 const BID=3500;
 const PICS=Object.entries(BOOKS).flatMap(([b,n])=>n.split(' ').map(x=>`./app/myndir/${b}/${x}.webp`));
