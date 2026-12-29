@@ -1,4 +1,4 @@
-const V='lestrarstund-v72';
+const V='lestrarstund-v73';
 // Heimasíðan er í ./ og appið í ./app/
 const CORE=['./','./index.html','./app/','./app/index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 // Teiknaðar myndir í bókunum og jóladagatalinu, ein lína fyrir hverja möppu í app/myndir/. Þær eru geymdar í sérstöku

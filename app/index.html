@@ -1559,8 +1559,8 @@ body.rl-C .endbox,body.rl-C .task,body.rl-C .wordtip{color:#1C1C1E}
 .nwbox:focus,.mbox:focus,.qtext:focus{outline:none}
 .nwrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,128px));justify-content:center;gap:14px;padding:14px 24px 8px;overflow:auto}
 .nwrow.margar{display:flex;flex-wrap:wrap;gap:14px 12px}.nwrow.margar .nwbk{width:min(124px,calc((100% - 36px)/4))}   /* sjö bækur eða fleiri: fjórar í röð svo allt sjáist */
-.nwbk{border:0;background:none;padding:0;cursor:pointer;border-radius:12px;transition:transform .15s}
-.nwbk:hover{transform:translateY(-3px) rotate(-1deg)}
+.nwbk{border:0;background:none;padding:0;cursor:pointer;border-radius:12px;transition:transform .15s}span.nwbk{cursor:default}
+button.nwbk:hover{transform:translateY(-3px) rotate(-1deg)}
 .nwbk:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .nwbk .bcov{box-shadow:0 1px 1px rgba(0,0,0,.12),0 10px 18px -8px rgba(20,30,60,.45)}
 .nwbox .actions{padding:12px 24px 22px;margin:0;justify-content:flex-end;border-top:1px solid var(--line)}
@@ -2374,7 +2374,7 @@ body.rl-A #read .illus.vatns .pbtn{bottom:17%;right:18px}
         <div class="ngh">Sameiginlegt</div><div class="ngrp" id="pNavShared"></div>
         <div class="ngh">Gögn</div><div class="ngrp" id="pNavData"></div>
         <div class="ngh">Hjálp</div><div class="ngrp" id="pNavHelp"></div>
-        <p class="pver" id="pVer">Lestrarstund · útgáfa 72</p>
+        <p class="pver" id="pVer">Lestrarstund · útgáfa 73</p>
       </nav>
       <div class="pmain">
         <button class="pback pback2" id="pBack2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stillingar</button>
@@ -2530,7 +2530,7 @@ body.rl-A #read .illus.vatns .pbtn{bottom:17%;right:18px}
         <div class="ppane" data-pane="xmas">
         <div class="pcard">
           <h3>Jóladagatalið</h3>
-          <p class="pmuted">Jóladagatalið er falið þangað til þú kveikir á því. Það gildir fyrir alla lesendur.</p>
+          <p class="pmuted">Þegar kveikt er á jóladagatalinu sjá krakkarnir það frá 1. desember til og með 6. janúar. Það gildir fyrir alla lesendur og kemur aftur með lokuðum gluggum á hverju ári. Jólasögurnar birtast á sama tíma.</p>
           <label class="chk"><input type="checkbox" id="xmasOn"> Sýna jóladagatalið hjá krökkunum</label>
           <label class="chk"><input type="checkbox" id="xmasEarly"> Leyfa að opna alla glugga strax (annars einn á dag frá 1. desember)</label>
           <p class="pfeed" id="xmasInfo"></p>
@@ -8397,7 +8397,7 @@ function dimSession(min){try{dimMark('ses');dimMark('m'+(min<=5?5:min<=10?10:min
    Ef villa kemur upp í appinu er send stutt tilkynning í errors/: villuboðin, skrá og lína, útgáfa appsins,
    tegund vafra (t.d. Safari), gerð tækis (sími/spjald/tölva), dagsetning og skjámynd. Ekkert um notandann.
    Mest 5 tilkynningar í hverri heimsókn og hver villa aðeins einu sinni. */
-const APPV='72';
+const APPV='73';
 {const e=document.getElementById('wlVer');if(e)e.textContent='Útgáfa '+APPV}
 const ERRSEEN=new Set();
 function errBrowser(){const u=navigator.userAgent||'';return /Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/Firefox\//.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Annað'}
@@ -8858,7 +8858,7 @@ function renderHome(){
   const nw=wordList(PR).length;$('wordCnt').textContent=nw;$('wordDueDot').hidden=!wordsDue(PR);
   if(PR.homeNote){const h=PR.homeNote;PR.homeNote=null;save();setTimeout(()=>toast('Heimalesturinn þinn var skráður!',(h.n?`Þú fékkst ${stjornurTf(h.n)} fyrir ${h.min} mínútur.`:`${h.min} mínútur bættust við.`)+(h.day?(worldOpen(PR)?' Þú flaugst líka til næsta lands.':' Þú færðist líka á næsta stað á Íslandskortinu.'):''),{kind:'done',ms:9000}),700)}
   if(PR.gift>0){const n=PR.gift;PR.gift=0;save();toast(`Þú fékkst ${stjornurTf(n)} frá mömmu eða pabba!`,'Vel gert að lesa!',{kind:'done',ms:9000})}
-  $('advCard').hidden=!S.xmas.on;if(S.xmas.on){$('advCount').textContent=`${advCount(PR)} af 24 gluggum opnaðir`;if(!$('advThumb').firstChild)$('advThumb').innerHTML=svgWrap(drawScene('adv_thumb',null,false),'')}
+  const adv=S.xmas.on&&xmasSeason();if(adv)advNew(PR);$('advCard').hidden=!adv;if(adv){$('advCount').textContent=`${advCount(PR)} af 24 gluggum opnaðir`;if(!$('advThumb').firstChild)$('advThumb').innerHTML=svgWrap(drawScene('adv_thumb',null,false),'')}
   worldNote();$('tripCard').innerHTML=worldOpen(PR)?worldCardHTML(PR):tripHTML(PR);$('tripOpen').onclick=()=>{if(worldOpen(PR)){renderWorld();show('world')}else{renderTrip();show('trip')}};{const b=$('wCurBtn');if(b)b.onclick=()=>openCountry(wpos(PR)-1,'home')}worldIntro();
   const nine=PR.age===9;$('buddyOpen').hidden=!nine||!!S.profiles.p7.off;$('mkOpen').hidden=!nine;$('buddyLbl').textContent='Lesa fyrir litla bróður';
   if(PR.bud>0){const n=PR.bud;PR.bud=0;save();setTimeout(()=>toast(`${PR.budFrom||'Stóri bróðir'} las fyrir þig!`,`Þú færð ${stjornurTf(n)}.`,{kind:'done',ms:9000}),600)}
@@ -8960,7 +8960,7 @@ function nextPics(st,p){const go=()=>(p.choices||[]).forEach(c=>{const n=st.page
 if('serviceWorker' in navigator)window.addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.ready.then(r=>{
   const n=navigator.connection;if(!r.active||(n&&n.saveData))return;
   const a=PR&&PR.age,bara=!!n&&n.type==='cellular',ids=Object.values(STORIES).filter(s=>!bara||s.age===a).sort((x,y)=>(y.age===a)-(x.age===a)).map(s=>s.id);
-  r.active.postMessage({bara,pics:['velkomin',...(xmasSeason()?['jol']:[]),...ids]})}).catch(()=>{}),4000));
+  r.active.postMessage({bara,pics:['velkomin',...(xmasSeason()||xmasSoon()?['jol']:[]),...ids]})}).catch(()=>{}),4000));
 $('choices').addEventListener('click',e=>{
   const pb=e.target.closest('[data-pred]');if(pb){const o=run.predOpts[+pb.dataset.pred],right=run.predOpts.find(x=>x.ok);run.pred={page:run.predNext,ok:o.ok,guess:o.t,actual:right.t};run.path.push(run.predNext);renderPage();return}
   const b=e.target.closest('.choice');if(!b)return;commitPage();
@@ -9134,7 +9134,7 @@ function finishQuiz(){
     $('rTotal').textContent=`Stjörnusafnið þitt: ${stjornur(PR.stars)}`;rJarSet();
     show('reward');return}
   const earned=Q.score+1;addStars(PR,earned);const fst=STORIES[run.story];if(fst.book)(PR.books=PR.books||{})[run.story]=0;
-  if(fst.advent){PR.advent[fst.advent]=true;Q.advent=true;$('rAgain').hidden=true;$('rPick').textContent='Aftur í jóladagatalið';if(advCount(PR)===24&&!PR.certs.some(c=>c.what==='Jóladagatalið'))lastCert=addCert(PR,'Jóladagatalið','fyrir að hjálpa Kertasníki að finna leyniorðið JÓLALJÓS og kveikja á jólaluktinni.')}
+  if(fst.advent){advNew(PR);PR.advent[fst.advent]=true;PR.advY=xmasYear();Q.advent=true;$('rAgain').hidden=true;$('rPick').textContent='Aftur í jóladagatalið';if(advCount(PR)===24&&!PR.certs.some(c=>c.what==='Jóladagatalið'&&c.t>=+new Date(xmasYear(),10,1)))lastCert=addCert(PR,'Jóladagatalið','fyrir að hjálpa Kertasníki að finna leyniorðið JÓLALJÓS og kveikja á jólaluktinni.')}
   else if(fst.book)lastCert=addCert(PR,fst.title,'fyrir að lesa alla bókina og svara spurningum úr henni.');
   else if(run.allEnds)lastCert=addCert(PR,fst.title,'fyrir að finna alla endana í sögunni.');
   if(fst.made&&PR.age===7){const au=S.profiles[fst.author];if(au&&au!==PR){addStars(au,1);au.madeNote={from:eigiNafn(PR),title:fst.title}}}
@@ -9669,14 +9669,14 @@ function renderDash(){const h=new Date().getHours(),now=new Date();renderWeekSum
     if(a.home>0)pr.push([1,'home',`${nm} las heima í ${a.home} mínútur í vikunni.`]);}
   pr.sort((x,y)=>y[0]-x[0]);
   $('dPraise').innerHTML=pr.length?pr.slice(0,4).map(([,i,t])=>`<div class="dpr">${pic(i,30)}<p>${t}</p></div>`).join(''):'<p class="pmuted">Hér birtist það sem vert er að hrósa fyrir þegar börnin hafa lesið í nokkra daga.</p>';
-  $('dQuick').innerHTML=[['home','home','Skrá heimalestur','Mínútur og stjörnur'],['give','gift','Gefa stjörnur','+1, +3 eða +5'],['kv','printer','Prenta kvittun','Fyrir skólann'],['xmas','snow','Jóladagatal',S.xmas.on?'Sýnilegt krökkunum':'Falið krökkunum']]
+  $('dQuick').innerHTML=[['home','home','Skrá heimalestur','Mínútur og stjörnur'],['give','gift','Gefa stjörnur','+1, +3 eða +5'],['kv','printer','Prenta kvittun','Fyrir skólann'],['xmas','snow','Jóladagatal',S.xmas.on?(xmasSeason()?'Sýnilegt krökkunum':'Birtist 1. desember'):'Falið krökkunum']]
     .map(([q,i,t,sub])=>`<button type="button" class="pcard dq" data-q="${q}">${pic(i,34)}<b>${t}</b><span>${sub}</span></button>`).join('');
 }
 function renderNav(){const ids=visIds(),inR=PV.view==='set'&&PV.pane==='reader';
   $('pTabs').innerHTML=ids.map(id=>{const p=S.profiles[id],on=inR&&p===PP;return `<button type="button" class="nrow ptab" role="tab" data-pp="${id}" aria-selected="${on}"><span class="navav">${avatarSVG(avId(p,id))}</span><span class="nt">${esc(p.name)}</span><em>${p.yrs||p.age} ára</em>${CHEV}</button>`}).join('')
     +(ids.length<5?`<button type="button" class="nrow" id="pAddBtn" aria-selected="${PV.view==='set'&&PV.pane==='add'}"><span class="nplus">+</span><span class="nt" style="color:var(--accent)">Bæta við lesanda</span></button>`:'');
   const row=(pane,i,t,v)=>`<button type="button" class="nrow" data-pane="${pane}" aria-selected="${PV.view==='set'&&PV.pane===pane}">${pic(i,28)}<span class="nt">${t}</span><em>${v}</em>${CHEV}</button>`;
-  $('pNavShared').innerHTML=row('jar','gift','Stjörnukrukkan',jarMode()==='off'?'Falin':jarMode()==='each'?'Hver sína':`${nf(Math.min(S.jar.n,S.jar.goal))}/${nf(S.jar.goal)}`)+row('xmas','snow','Jóladagatalið',S.xmas.on?'Sýnilegt':'Falið')+row('first','ear','Mamma eða pabbi les fyrst','');
+  $('pNavShared').innerHTML=row('jar','gift','Stjörnukrukkan',jarMode()==='off'?'Falin':jarMode()==='each'?'Hver sína':`${nf(Math.min(S.jar.n,S.jar.goal))}/${nf(S.jar.goal)}`)+row('xmas','snow','Jóladagatalið',S.xmas.on?(xmasSeason()?'Sýnilegt':'Birtist 1. des.'):'Falið')+row('first','ear','Mamma eða pabbi les fyrst','');
   const bk=S.backup?(Date.now()-S.backup<DAY?'Í dag':Date.now()-S.backup<2*DAY?'Í gær':`${Math.floor((Date.now()-S.backup)/DAY)} d.`):'Aldrei';
   $('pNavData').innerHTML=row('acct','shield','Aðgangur',AC.mode==='cloud'&&AC.fid?'Tengt':'Ekki tengt')+row('backup','cloud','Afrit',bk);
   $('pNavHelp').innerHTML=row('hb','hbook','Handbók','')+row('faq','help','Algengar spurningar','');
@@ -9699,17 +9699,23 @@ $('pSet').addEventListener('click',e=>{const n=e.target.closest('.pnav [data-pan
 
 /* ---------- Bókasafnið (B) ---------- */
 let CAT='all';
-/* jólasögur: frá 15. nóvember til þrettándans birtast þær saman undir „Jólasögur“, annars í sínum flokkum */
-function xmasSeason(d=new Date()){const m=d.getMonth(),day=d.getDate();return m===11||(m===10&&day>=15)||(m===0&&day<=6)}
-function dispG(s){return s.xmas&&xmasSeason()?'k':s.group}
+/* Jólasögurnar (xmas:true) og jóladagatalið sjást aðeins frá 1. desember til og með þrettándanum, 6. janúar (útgáfa 73).
+   Í nóvember sér hver lesandi einu sinni tilkynningu um að þau séu væntanleg (xmasNews). Lestur og endar geymast á milli ára. */
+STORIES.jol5.xmas=true;
+function xmasSeason(d=new Date()){const m=d.getMonth();return m===11||(m===0&&d.getDate()<=6)}
+function xmasSoon(d=new Date()){return d.getMonth()===10}
+/* ártal jólanna: janúar telst með desember á undan */
+function xmasYear(d=new Date()){return d.getFullYear()-(d.getMonth()===0?1:0)}
+function xmasHid(s){return !!s.xmas&&!xmasSeason()}
+function dispG(s){return s.xmas?(xmasSeason()?'k':'falin'):s.group}
 /* hillan „Nýjar sögur“: nýjasta viðbótin (LIBNEWS) fyrir aldur lesandans á meðan hún er ný, ef bækurnar eru tvær eða fleiri */
-function newShelf(){const L=newsFresh()?LIBNEWS.ids.map(id=>STORIES[id]).filter(s=>s&&s.age===PR.age):[];return L.length>1?L:[]}
+function newShelf(){const L=newsFresh()?LIBNEWS.ids.map(id=>STORIES[id]).filter(s=>s&&s.age===PR.age&&!xmasHid(s)):[];return L.length>1?L:[]}
 const LIBG=[['n','cardsN','headN'],['k','cardsK','headK'],['p','cardsP','headP'],['h','cardsH','headH'],['a','cardsA','headA'],['b','cardsB','groupB'],['c','cardsC','headC'],['m','cardsM','headM']];
 function featStory(){const s=featStory0();return s&&isLocked(s.id)?null:s}
 function featStory0(){
   const bk=Object.values(STORIES).find(s=>s.age===PR.age&&s.book&&s.group!=='h'&&((PR.books||{})[s.id]||0)>0&&(PR.books||{})[s.id]<s.len);
   if(bk)return bk;
-  for(let i=PR.sessions.length-1;i>=0;i--){const ss=PR.sessions[i].stories||[];for(let j=ss.length-1;j>=0;j--){const st=STORIES[ss[j].s];if(st&&st.group!=='x'&&!st.book&&(st.age===PR.age||st.group==='m')){const L=storyLast(PR,st.id);if(!L.end&&!(PR.marked||{})[st.id]){st._fm='cont';return st}i=-1;break}}}
+  for(let i=PR.sessions.length-1;i>=0;i--){const ss=PR.sessions[i].stories||[];for(let j=ss.length-1;j>=0;j--){const st=STORIES[ss[j].s];if(st&&st.group!=='x'&&!xmasHid(st)&&!st.book&&(st.age===PR.age||st.group==='m')){const L=storyLast(PR,st.id);if(!L.end&&!(PR.marked||{})[st.id]){st._fm='cont';return st}i=-1;break}}}
   const ag=againStory();if(ag){ag.st._fm='again';return ag.st}
   return null}
 function renderLib(){
@@ -9733,7 +9739,7 @@ $('featCard').addEventListener('click',e=>{const z=e.target.closest('[data-snooz
 $('openWords').addEventListener('click',openWords);
 $('wordsClose').addEventListener('click',()=>{renderHome();show('home')});
 $('wordsReview').addEventListener('click',startWordReview);
-$('shelf').addEventListener('click',e=>{const c=e.target.closest('.spine');if(c)startStory(c.dataset.story)});
+$('shelf').addEventListener('click',e=>{const c=e.target.closest('.spine');if(!c)return;const st=STORIES[c.dataset.story];if(xmasHid(st)){toast('Þetta er jólabók',`„${st.title}“ kemur aftur 1. desember.`,{ms:5000});return}startStory(st.id)});
 $('cardsH').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
 $('cardsJ').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
 $('cardsP').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
@@ -9787,6 +9793,8 @@ const nm=p=>p&&p.name&&!/\d/.test(p.name)?p.name:(p&&p.age===7?'litli bróðir':
 
 /* ---------- Jóladagatal ---------- */
 function advOpenable(n){if(S.xmas.early)return true;const d=new Date(),m=d.getMonth();if(m===11)return n<=d.getDate();if(m===0)return true;return false}
+/* Gluggarnir byrja lokaðir á hverju ári. Gögn án ártals eru frá jólunum 2026. */
+function advNew(p){const y=xmasYear();if((p.advY||2026)>=y)return;p.advent={};p.advY=y;save()}
 function advCount(p){return Object.keys(p.advent||{}).length}
 function renderAdvent(){
   const now=new Date(),m=now.getMonth(),today=m===11?now.getDate():0;
@@ -10424,7 +10432,7 @@ const HB=[
 <h3>Hnapparnir efst</h3>
 <p><b>Pása</b> stöðvar klukkuna, til dæmis ef barnið þarf að fara frá. <b>Búið í dag</b> lýkur lestrinum. Mínúturnar sem barnið las teljast samt með.</p>
 <h3>Sögurnar</h3>
-<p>Sögurnar skiptast í flokkana Þú ert hetjan, Ævintýri, Sannar sögur um íþróttastjörnur og Saga og náttúra. Undir Ævintýri eru líka gömul og sígild ævintýri, eins og sagan um Búkollu. Á byrjendastiginu heitir síðasti flokkurinn Stafir og hljóð. Í desember bætist jóladagatalið við ef það er opið.</p>
+<p>Sögurnar skiptast í flokkana Þú ert hetjan, Ævintýri, Sannar sögur um íþróttastjörnur og Saga og náttúra. Undir Ævintýri eru líka gömul og sígild ævintýri, eins og sagan um Búkollu. Á byrjendastiginu heitir síðasti flokkurinn Stafir og hljóð. Jólasögurnar og jóladagatalið birtast 1. desember og fara aftur í geymslu eftir þrettándann. Það þarf að kveikja á dagatalinu í foreldrasvæðinu.</p>
 <h3>Útlit bókasafnsins</h3>
 <p>Sögurnar geta birst á fjóra vegu: sem kápur í flipum, sem opin bók með efnisyfirliti, sem hringekja þar sem flett er á milli bóka eða sem bókaskápur með hillu fyrir hvern flokk. Þið veljið útlitið fyrir hvert barn undir Stillingar → barnið → Stillingar → Útlit bókasafnsins. Allt annað á heimasíðunni helst eins.</p>
 <h3>Útlit lesskjásins</h3>
@@ -10709,7 +10717,7 @@ function storyLast(p,id){let t=0,end=null;for(const se of p.sessions)for(const o
 function isRead(p,id){return (p.endings[id]||[]).length>0||!!(p.marked||{})[id]}
 const AGAIN_DAYS=14;
 function againStory(){const now=Date.now(),sn=PR.reinv||{};let best=null;
-  for(const st of Object.values(STORIES)){if(st.age!==PR.age||st.group==='x'||st.book||st.made||!isRead(PR,st.id))continue;
+  for(const st of Object.values(STORIES)){if(st.age!==PR.age||st.group==='x'||xmasHid(st)||st.book||st.made||!isRead(PR,st.id))continue;
     const f=(PR.endings[st.id]||[]).length,tot=(st.endings||[]).length;if(tot&&f>=tot)continue;
     const L=storyLast(PR,st.id);if(now-L.t<AGAIN_DAYS*DAY||(sn[st.id]&&now-sn[st.id]<AGAIN_DAYS*DAY))continue;
     if(!best||L.t<best.t)best={st,t:L.t}}
@@ -10735,10 +10743,10 @@ const LOCKG=['p','a','b','c'],FREE_PER=3;let FREEC=null;
 const LOCKSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Zm3 4a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14Z"/></svg>';
 function trialOn(){return !window.__LS_ALL&&AC.mode!=='cloud'}
 function freeSet(){const n=Object.keys(STORIES).length;if(FREEC&&FREEC.n===n&&FREEC.x===xmasSeason())return FREEC.s;const s=new Set(),seen={};
-  for(const st of Object.values(STORIES)){if(!LOCKG.includes(st.group))continue;const k=st.age+dispG(st);if((seen[k]||0)<FREE_PER){seen[k]=(seen[k]||0)+1;s.add(st.id)}}
+  for(const st of Object.values(STORIES)){if(!LOCKG.includes(st.group)||xmasHid(st))continue;const k=st.age+dispG(st);if((seen[k]||0)<FREE_PER){seen[k]=(seen[k]||0)+1;s.add(st.id)}}
   FREEC={n,s,x:xmasSeason()};return s}
 function isLocked(id){const st=STORIES[id];if(!st||!trialOn()||!LOCKG.includes(st.group))return false;return !freeSet().has(id)}
-function trialCount(age){const L=Object.values(STORIES).filter(s=>s.age===age&&LOCKG.includes(s.group));return {free:L.filter(s=>!isLocked(s.id)).length,all:L.length}}
+function trialCount(age){const L=Object.values(STORIES).filter(s=>s.age===age&&LOCKG.includes(s.group)&&!xmasHid(s));return {free:L.filter(s=>!isLocked(s.id)).length,all:L.length}}
 function applyLocks(){document.querySelectorAll('[data-story]').forEach(el=>{if(el.closest('#shelf'))return;const lk=isLocked(el.dataset.story),has=el.classList.contains('locked');if(lk===has)return;
   el.classList.toggle('locked',lk);
   if(lk){if(el.classList.contains('btn')){el.dataset.lkt=el.innerHTML;el.innerHTML=LOCKSVG+'<span>Þarf aðgang</span>';return}
@@ -10796,11 +10804,24 @@ const newsFresh=()=>Date.now()-dayTs(LIBNEWS.date)<NEWDAYS*DAY;
 function storyStarted(p,id,since=0){return (p.sessions||[]).some(se=>(se.t||0)>=since&&(se.stories||[]).some(o=>o.s===id))}
 function isNewBook(id){return !!PR&&((newsFresh()&&LIBNEWS.ids.includes(id)&&!storyStarted(PR,id,dayTs(LIBNEWS.date)))||LIBNEWS_PREV.some(b=>prevFresh(b)&&b.ids.includes(id)&&!storyStarted(PR,id,dayTs(b.date))))}
 const NEWBADGE=id=>isNewBook(id)?'<span class="nwbadge">Nýtt</span>':'';
-function newsMaybe(){const p=PR;if(!p||!newsFresh()||p.news===LIBNEWS.id||$('home').hidden)return;
-  const L=LIBNEWS.ids.concat(...LIBNEWS_PREV.filter(b=>prevFresh(b)&&(p.news||'')<b.id).map(b=>b.ids.filter(id=>!storyStarted(p,id,dayTs(b.date))))).map(id=>STORIES[id]).filter((st,i,a)=>st&&st.age===p.age&&a.indexOf(st)===i);
+function newsMaybe(){if(!newsBooks())xmasNews()}
+function newsBooks(){const p=PR;if(!p||!newsFresh()||p.news===LIBNEWS.id||$('home').hidden)return false;
+  const L=LIBNEWS.ids.concat(...LIBNEWS_PREV.filter(b=>prevFresh(b)&&(p.news||'')<b.id).map(b=>b.ids.filter(id=>!storyStarted(p,id,dayTs(b.date))))).map(id=>STORIES[id]).filter((st,i,a)=>st&&st.age===p.age&&!xmasHid(st)&&a.indexOf(st)===i);
   const neverRead=!(p.sessions||[]).some(se=>se.pages&&se.pages.length);
-  if(!L.length||neverRead){p.news=LIBNEWS.id;save();return}
-  newsDlg(p,L)}
+  if(!L.length||neverRead){p.news=LIBNEWS.id;save();return false}
+  newsDlg(p,L);return true}
+/* Í nóvember: jólabækurnar og dagatalið eru væntanleg. Hver lesandi sér þetta einu sinni á ári (p.xnews = ártalið). */
+function xmasNews(){const p=PR,now=new Date(),y=now.getFullYear();if(!p||!xmasSoon(now)||p.xnews===y||$('home').hidden)return;
+  let d=$('xmasDlg');if(!d){d=document.createElement('div');d.id='xmasDlg';d.className='mdlg';document.body.appendChild(d)}
+  const n=31-now.getDate(),ein=n%10===1&&n!==11,nm=eigiNafn(p)?esc(eigiNafn(p)):'',L=Object.values(STORIES).filter(s=>s.xmas&&s.age===p.age).slice(0,6);
+  d.innerHTML=`<div class="mbox nwbox" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="xnT" aria-describedby="xnD">
+    <div class="nwhd"><span class="nwtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Væntanlegt</span>
+    <h3 id="xnT">Jólin nálgast!</h3><p id="xnD">${nm?nm+', j':'J'}ólabækurnar og jóladagatalið koma í appið 1. desember. Það ${ein?'er':'eru'} ${n} ${ein?'dagur':'dagar'} þangað til.${S.xmas.on?'':' Mamma eða pabbi geta kveikt á dagatalinu í foreldrasvæðinu.'}</p></div>
+    <div class="nwrow" aria-hidden="true">${L.map(st=>`<span class="nwbk"><span class="bcov" style="--c:${bkCol(st.id)}"><span class="bimg">${svgWrap(drawScene(st.thumb,st.id),'')}</span><span class="btb"><b>${esc(st.title)}</b></span></span></span>`).join('')}</div>
+    <div class="actions"><button type="button" class="btn primary" data-xn="1">Ég hlakka til!</button></div></div>`;
+  const close=()=>{d.hidden=true;p.xnews=y;save();document.removeEventListener('keydown',onKey)},onKey=e=>{if(e.key==='Escape')close()};
+  d.hidden=false;document.addEventListener('keydown',onKey);d.onclick=e=>{if(e.target===d||e.target.closest('[data-xn]'))close()};
+  setTimeout(()=>{const b=d.querySelector('.nwbox');if(b)b.focus({preventScroll:true})},60)}
 function newsDlg(p,L){let d=$('newsDlg');if(!d){d=document.createElement('div');d.id='newsDlg';d.className='mdlg';document.body.appendChild(d)}
   const n=L.length,cnt=n===1?'Ein ný saga bíður':`${['','','Tvær','Þrjár','Fjórar','Fimm','Sex','Sjö','Átta','Níu','Tíu'][n]||n} nýjar sögur bíða`;
   const eigin=n===1&&LIBNEWS.ids.includes(L[0].id)&&LIBNEWS.h,nm=eigiNafn(p)?esc(eigiNafn(p)):'';
@@ -10819,7 +10840,7 @@ function newsDlg(p,L){let d=$('newsDlg');if(!d){d=document.createElement('div');
 
 /* ---------- Lestrarvinir ---------- */
 function renderBuddy(){const kid7=S.profiles.p7;$('buddyLead').textContent=`Veldu sögu til að lesa upphátt fyrir litla bróður þinn. Taktu upp lesturinn, þá getur ${nm(kid7)} hlustað á hann seinna. Þið fáið báðir stjörnur.`;
-  $('cardsBud').innerHTML=Object.values(STORIES).filter(s=>s.age===7&&!s.book&&s.group!=='x').map(card).join('')}
+  $('cardsBud').innerHTML=Object.values(STORIES).filter(s=>s.age===7&&!s.book&&s.group!=='x'&&!xmasHid(s)).map(card).join('')}
 $('buddyOpen').addEventListener('click',()=>{renderBuddy();show('buddy')});
 $('buddyBack').addEventListener('click',()=>{renderHome();show('home')});
 $('cardsM').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)startStory(c.dataset.story)});
@@ -10877,7 +10898,7 @@ $('mkList').addEventListener('click',e=>{const ed=e.target.closest('[data-mkedit
 /* ---------- Stillingar foreldra ---------- */
 function renderParent2(){
   $('xmasOn').checked=!!S.xmas.on;$('xmasEarly').checked=!!S.xmas.early;
-  $('xmasInfo').textContent=S.xmas.on?(S.xmas.early?'Jóladagatalið sést og allir gluggar eru opnir.':'Jóladagatalið sést. Einn gluggi opnast á dag frá 1. desember.'):'Jóladagatalið er falið hjá krökkunum.';
+  $('xmasInfo').textContent=S.xmas.on&&!xmasSeason()?'Kveikt er á jóladagatalinu. Það birtist krökkunum 1. desember.':S.xmas.on?(S.xmas.early?'Jóladagatalið sést og allir gluggar eru opnir.':'Jóladagatalið sést. Einn gluggi opnast á dag frá 1. desember.'):'Jóladagatalið er falið hjá krökkunum.';
   const ch=(id,k,def)=>{const v=PP.settings[k]!==undefined?PP.settings[k]:def;$(id).innerHTML=[['1','Á'],['0','Af']].map(([x,l])=>`<button type="button" class="chip" role="radio" aria-checked="${(x==='1')===!!v}" data-set="${k}" data-v="${x}">${l}</button>`).join('')};
   ch('sylChips','syl',true);$('sylSet').hidden=PP.age!==7;ch('predChips','pred',true);
   renderNav();ubRender();kvWeek=kvWeek||0;$('kvName').value=S.kvName||'';kvRender();prRender();
@@ -11124,7 +11145,7 @@ $('pauseIc').innerHTML=PAUSE;
 if(location.hash==='#tolfraedi'){window.__LS_NOSTAT=true;openStats()}else if(FRESH)showWelcome();else{renderStart();show('start')}
 if(AC.mode==='cloud'&&AC.fid)setTimeout(()=>syncNow(true),800);
 setTimeout(usageBoot,2500);setTimeout(usageBoot,20000);
-for(const fn of ['renderHome','renderLib','renderLibAlt','newsDlg']){const o=window[fn];if(typeof o!=='function')continue;window[fn]=function(){const r=o.apply(this,arguments);fitTitles();return r}}
+for(const fn of ['renderHome','renderLib','renderLibAlt','newsDlg','xmasNews']){const o=window[fn];if(typeof o!=='function')continue;window[fn]=function(){const r=o.apply(this,arguments);fitTitles();return r}}
 {let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitTitles,150)})}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitTitles());
 </script>
